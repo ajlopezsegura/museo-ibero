@@ -30,10 +30,10 @@ export default function AppShell() {
       transition={{ duration: 0.8, ease: [0.43, 0.13, 0.23, 0.96] }}
       className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-8 py-3 sm:py-5"
       style={{
-        backgroundColor: scrolled ? 'rgba(37,45,58,0.94)' : 'transparent',
+        backgroundColor: scrolled ? 'rgba(var(--color-bg-card-rgb),0.94)' : 'transparent',
         backdropFilter: scrolled ? 'blur(16px)' : 'none',
         transition: 'background-color 0.6s ease, backdrop-filter 0.6s ease',
-        borderBottom: scrolled ? '1px solid rgba(184,152,72,0.15)' : 'none',
+        borderBottom: scrolled ? '1px solid rgba(var(--color-accent-rgb),0.15)' : 'none',
         minHeight: 'var(--header-h)',
       }}
     >

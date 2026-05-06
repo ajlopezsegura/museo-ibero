@@ -35,9 +35,9 @@ function PrintLayout({ unit, project, lang, selMats, matConfig, today }) {
     <div style={{ fontFamily: "'Montserrat','Inter',sans-serif", backgroundColor: 'white', color: '#1a1a1a', width: '100%' }}>
 
       {/* Header */}
-      <div style={{ borderBottom: '2px solid #B89848', paddingBottom: 12, marginBottom: 20, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+      <div style={{ borderBottom: '2px solid var(--color-accent)', paddingBottom: 12, marginBottom: 20, display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
         <div>
-          <p style={{ fontSize: 7, letterSpacing: '0.25em', color: '#B89848', marginBottom: 4, textTransform: 'uppercase', margin: '0 0 4px 0' }}>
+          <p style={{ fontSize: 7, letterSpacing: '0.25em', color: 'var(--color-accent)', marginBottom: 4, textTransform: 'uppercase', margin: '0 0 4px 0' }}>
             {project.architect ?? 'The Visuals Boutique'}
           </p>
           <h1 style={{ fontSize: 20, fontWeight: 700, letterSpacing: '0.12em', color: '#1a1a1a', textTransform: 'uppercase', margin: 0 }}>
@@ -67,7 +67,7 @@ function PrintLayout({ unit, project, lang, selMats, matConfig, today }) {
 
       {/* Price row */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20, paddingBottom: 14, borderBottom: '1px solid #e8e0d0' }}>
-        <p style={{ fontSize: 18, fontWeight: 700, letterSpacing: '0.08em', color: '#B89848', margin: 0 }}>
+        <p style={{ fontSize: 18, fontWeight: 700, letterSpacing: '0.08em', color: 'var(--color-accent)', margin: 0 }}>
           {unit.status === 'sold' ? '—' : unit.price.toLocaleString('es-ES') + ' €'}
         </p>
         <div style={{ display: 'flex', gap: 12 }}>
@@ -88,7 +88,7 @@ function PrintLayout({ unit, project, lang, selMats, matConfig, today }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px 16px', marginBottom: 20, paddingBottom: 20, borderBottom: '1px solid #e8e0d0' }}>
         {specs.map(s => (
           <div key={s.label} style={{ borderBottom: '1px solid #e8e0d0', paddingBottom: 8 }}>
-            <p style={{ fontSize: 6, letterSpacing: '0.18em', color: '#B89848', textTransform: 'uppercase', margin: '0 0 4px 0' }}>{s.label}</p>
+            <p style={{ fontSize: 6, letterSpacing: '0.18em', color: 'var(--color-accent)', textTransform: 'uppercase', margin: '0 0 4px 0' }}>{s.label}</p>
             <p style={{ fontSize: 11, fontWeight: 600, color: '#1a1a1a', margin: 0 }}>{s.value}</p>
           </div>
         ))}
@@ -97,7 +97,7 @@ function PrintLayout({ unit, project, lang, selMats, matConfig, today }) {
       {/* Plan + highlights */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20, marginBottom: 20 }}>
         <div>
-          <p style={{ fontSize: 6.5, letterSpacing: '0.2em', color: '#B89848', textTransform: 'uppercase', margin: '0 0 8px 0' }}>
+          <p style={{ fontSize: 6.5, letterSpacing: '0.2em', color: 'var(--color-accent)', textTransform: 'uppercase', margin: '0 0 8px 0' }}>
             {t('PLANO', 'FLOOR PLAN')}
           </p>
           {unit.plan_image ? (
@@ -114,13 +114,13 @@ function PrintLayout({ unit, project, lang, selMats, matConfig, today }) {
           )}
         </div>
         <div>
-          <p style={{ fontSize: 6.5, letterSpacing: '0.2em', color: '#B89848', textTransform: 'uppercase', margin: '0 0 8px 0' }}>
+          <p style={{ fontSize: 6.5, letterSpacing: '0.2em', color: 'var(--color-accent)', textTransform: 'uppercase', margin: '0 0 8px 0' }}>
             {t('DESTACADOS', 'HIGHLIGHTS')}
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {(unit.highlights ?? []).map(h => (
               <div key={h} style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
-                <span style={{ color: '#B89848', flexShrink: 0, fontSize: 9, marginTop: 1 }}>✓</span>
+                <span style={{ color: 'var(--color-accent)', flexShrink: 0, fontSize: 9, marginTop: 1 }}>✓</span>
                 <p style={{ fontSize: 8, color: '#555', lineHeight: 1.4, margin: 0 }}>{h}</p>
               </div>
             ))}
@@ -131,7 +131,7 @@ function PrintLayout({ unit, project, lang, selMats, matConfig, today }) {
       {/* Description */}
       {unit.short_description && (
         <div style={{ marginBottom: 20, paddingBottom: 16, borderBottom: '1px solid #e8e0d0' }}>
-          <p style={{ fontSize: 6.5, letterSpacing: '0.2em', color: '#B89848', textTransform: 'uppercase', margin: '0 0 8px 0' }}>
+          <p style={{ fontSize: 6.5, letterSpacing: '0.2em', color: 'var(--color-accent)', textTransform: 'uppercase', margin: '0 0 8px 0' }}>
             {t('DESCRIPCIÓN', 'DESCRIPTION')}
           </p>
           <p style={{ fontSize: 8.5, color: '#555', lineHeight: 1.75, margin: 0 }}>
@@ -143,7 +143,7 @@ function PrintLayout({ unit, project, lang, selMats, matConfig, today }) {
       {/* Materials */}
       {matEntries.length > 0 && (
         <div style={{ marginBottom: 20, paddingBottom: 16, borderBottom: '1px solid #e8e0d0' }}>
-          <p style={{ fontSize: 6.5, letterSpacing: '0.2em', color: '#B89848', textTransform: 'uppercase', margin: '0 0 10px 0' }}>
+          <p style={{ fontSize: 6.5, letterSpacing: '0.2em', color: 'var(--color-accent)', textTransform: 'uppercase', margin: '0 0 10px 0' }}>
             {t('MATERIALES SELECCIONADOS', 'SELECTED MATERIALS')}
           </p>
           <div style={{ display: 'flex', gap: 20 }}>
@@ -151,7 +151,7 @@ function PrintLayout({ unit, project, lang, selMats, matConfig, today }) {
               <div key={cat} style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
                 <div style={{ width: 16, height: 16, backgroundColor: item.swatch, border: '1px solid #ddd', flexShrink: 0 }} />
                 <div>
-                  <p style={{ fontSize: 6, color: '#B89848', letterSpacing: '0.12em', margin: '0 0 2px 0', textTransform: 'uppercase' }}>
+                  <p style={{ fontSize: 6, color: 'var(--color-accent)', letterSpacing: '0.12em', margin: '0 0 2px 0', textTransform: 'uppercase' }}>
                     {catLabel(cat)}
                   </p>
                   <p style={{ fontSize: 8, fontWeight: 500, color: '#1a1a1a', margin: 0 }}>
@@ -248,9 +248,9 @@ export default function SummaryPage() {
           </p>
           <button onClick={() => navigate('/availability')} data-cursor="hover"
             className="label-luxury px-6 py-3 transition-all duration-300"
-            style={{ border: '1px solid rgba(184,152,72,0.3)', color: 'rgba(184,152,72,0.6)', fontSize: '0.58rem' }}
+            style={{ border: '1px solid rgba(var(--color-accent-rgb),0.3)', color: 'rgba(var(--color-accent-rgb),0.6)', fontSize: '0.58rem' }}
             onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)' }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.3)'; e.currentTarget.style.color = 'rgba(184,152,72,0.6)' }}>
+            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.3)'; e.currentTarget.style.color = 'rgba(var(--color-accent-rgb),0.6)' }}>
             {lang === 'es' ? '← Volver a disponibilidad' : '← Back to availability'}
           </button>
         </div>
@@ -285,12 +285,12 @@ export default function SummaryPage() {
 
         {/* ── Header ── */}
         <div className="flex-shrink-0 flex items-center justify-between px-6 sm:px-10 py-4"
-          style={{ borderBottom: '1px solid rgba(184,152,72,0.12)' }}>
+          style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.12)' }}>
           <button onClick={() => navigate(`/availability/${unit.slug}`)} data-cursor="hover"
             className="flex items-center gap-2 label-luxury transition-colors duration-300"
-            style={{ color: 'rgba(244,241,234,0.45)', fontSize: '0.6rem' }}
+            style={{ color: 'rgba(var(--color-text-rgb),0.45)', fontSize: '0.6rem' }}
             onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-            onMouseLeave={e => e.currentTarget.style.color = 'rgba(244,241,234,0.45)'}>
+            onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.45)'}>
             <ChevronLeft size={14} />
             {lang === 'es' ? 'Ficha' : 'Unit detail'}
           </button>
@@ -299,9 +299,9 @@ export default function SummaryPage() {
           </span>
           <button onClick={toggle} data-cursor="hover"
             className="flex items-center gap-2 label-luxury" style={{ fontSize: '0.6rem' }}>
-            <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>ES</span>
+            <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>ES</span>
             <span style={{ color: 'var(--color-accent)' }}>|</span>
-            <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>EN</span>
+            <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>EN</span>
           </button>
         </div>
 
@@ -319,16 +319,16 @@ export default function SummaryPage() {
                   <img src={gallery[0]} alt={unit.title}
                     className="w-full h-full object-cover" style={{ opacity: 0.88 }} />
                 ) : (
-                  <div className="w-full h-full" style={{ backgroundColor: 'rgba(184,152,72,0.05)' }} />
+                  <div className="w-full h-full" style={{ backgroundColor: 'rgba(var(--color-accent-rgb),0.05)' }} />
                 )}
                 <div className="absolute inset-0"
-                  style={{ background: 'linear-gradient(to bottom, transparent 50%, rgba(13,17,23,0.65) 100%)' }} />
+                  style={{ background: 'linear-gradient(to bottom, transparent 50%, rgba(var(--color-overlay-rgb),0.65) 100%)' }} />
                 <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
                   <div>
                     <h2 className="display-heading text-text" style={{ fontSize: 'clamp(1rem,3vw,1.5rem)', letterSpacing: '0.1em', lineHeight: 1.1 }}>
                       {unit.title ?? unit.name}
                     </h2>
-                    <p className="label-luxury mt-1" style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.65)' }}>
+                    <p className="label-luxury mt-1" style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.65)' }}>
                       {unit.typology} · {lang === 'es' ? 'Planta' : 'Floor'} {unit.floor} · {unit.orientation}
                     </p>
                   </div>
@@ -341,14 +341,14 @@ export default function SummaryPage() {
 
               {/* Specs */}
               <div>
-                <p className="label-luxury mb-4" style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(184,152,72,0.5)' }}>
+                <p className="label-luxury mb-4" style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(var(--color-accent-rgb),0.5)' }}>
                   {lang === 'es' ? 'ESPECIFICACIONES' : 'SPECIFICATIONS'}
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {specs.map(s => (
                     <div key={s.label} className="flex flex-col gap-1 py-3 px-3"
-                      style={{ borderBottom: '1px solid rgba(184,152,72,0.1)' }}>
-                      <span className="label-luxury" style={{ fontSize: '0.44rem', color: 'rgba(184,152,72,0.45)' }}>{s.label}</span>
+                      style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.1)' }}>
+                      <span className="label-luxury" style={{ fontSize: '0.44rem', color: 'rgba(var(--color-accent-rgb),0.45)' }}>{s.label}</span>
                       <span className="label-luxury text-text" style={{ fontSize: '0.7rem' }}>{s.value}</span>
                     </div>
                   ))}
@@ -356,14 +356,14 @@ export default function SummaryPage() {
                 <div className="flex flex-wrap gap-3 mt-4">
                   {unit.parking_included && (
                     <div className="flex items-center gap-1.5 label-luxury"
-                      style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.6)' }}>
+                      style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.6)' }}>
                       <Car size={11} style={{ color: 'var(--color-accent)' }} />
                       {lang === 'es' ? 'Garaje incluido' : 'Parking included'}
                     </div>
                   )}
                   {unit.storage_included && (
                     <div className="flex items-center gap-1.5 label-luxury"
-                      style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.6)' }}>
+                      style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.6)' }}>
                       <Package size={11} style={{ color: 'var(--color-accent)' }} />
                       {lang === 'es' ? 'Trastero incluido' : 'Storage included'}
                     </div>
@@ -374,7 +374,7 @@ export default function SummaryPage() {
               {/* Description */}
               {unit.short_description && (
                 <div>
-                  <p className="label-luxury mb-3" style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(184,152,72,0.5)' }}>
+                  <p className="label-luxury mb-3" style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(var(--color-accent-rgb),0.5)' }}>
                     {lang === 'es' ? 'DESCRIPCIÓN' : 'DESCRIPTION'}
                   </p>
                   <p className="font-sans font-light text-text/55" style={{ fontSize: '0.82rem', lineHeight: 1.75 }}>
@@ -386,7 +386,7 @@ export default function SummaryPage() {
               {/* Materials (from immersion flow) */}
               {Object.keys(selMats).length > 0 && (
                 <div>
-                  <p className="label-luxury mb-4" style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(184,152,72,0.5)' }}>
+                  <p className="label-luxury mb-4" style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(var(--color-accent-rgb),0.5)' }}>
                     {lang === 'es' ? 'MATERIALES SELECCIONADOS' : 'SELECTED MATERIALS'}
                   </p>
                   <div className="flex flex-wrap gap-5">
@@ -396,9 +396,9 @@ export default function SummaryPage() {
                       return (
                         <div key={cat} className="flex items-center gap-2.5">
                           <div className="flex-shrink-0"
-                            style={{ width: 20, height: 20, backgroundColor: item.swatch, border: '1px solid rgba(244,241,234,0.15)' }} />
+                            style={{ width: 20, height: 20, backgroundColor: item.swatch, border: '1px solid rgba(var(--color-text-rgb),0.15)' }} />
                           <div>
-                            <p className="label-luxury" style={{ fontSize: '0.42rem', color: 'rgba(184,152,72,0.45)', letterSpacing: '0.12em' }}>
+                            <p className="label-luxury" style={{ fontSize: '0.42rem', color: 'rgba(var(--color-accent-rgb),0.45)', letterSpacing: '0.12em' }}>
                               {lang === 'es'
                                 ? (cat === 'floor' ? 'Suelo' : cat === 'walls' ? 'Paredes' : 'Cocina')
                                 : (cat === 'floor' ? 'Floor' : cat === 'walls' ? 'Walls'   : 'Kitchen')}
@@ -422,7 +422,7 @@ export default function SummaryPage() {
               {/* Highlights */}
               {unit.highlights?.length > 0 && (
                 <div>
-                  <p className="label-luxury mb-4" style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(184,152,72,0.5)' }}>
+                  <p className="label-luxury mb-4" style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(var(--color-accent-rgb),0.5)' }}>
                     {lang === 'es' ? 'DESTACADOS' : 'HIGHLIGHTS'}
                   </p>
                   <div className="flex flex-col gap-3">
@@ -438,16 +438,16 @@ export default function SummaryPage() {
 
               {/* Floor plan */}
               <div>
-                <p className="label-luxury mb-4" style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(184,152,72,0.5)' }}>
+                <p className="label-luxury mb-4" style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(var(--color-accent-rgb),0.5)' }}>
                   {lang === 'es' ? 'PLANO' : 'FLOOR PLAN'}
                 </p>
                 <div className="flex items-center justify-center"
-                  style={{ height: 220, border: '1px solid rgba(184,152,72,0.12)', backgroundColor: 'rgba(184,152,72,0.02)' }}>
+                  style={{ height: 220, border: '1px solid rgba(var(--color-accent-rgb),0.12)', backgroundColor: 'rgba(var(--color-accent-rgb),0.02)' }}>
                   {unit.plan_image ? (
                     <img src={unit.plan_image} alt={`Plano ${unit.name}`}
                       className="w-full h-full object-contain p-4" style={{ opacity: 0.85 }} />
                   ) : (
-                    <p className="label-luxury" style={{ fontSize: '0.52rem', color: 'rgba(184,152,72,0.35)' }}>
+                    <p className="label-luxury" style={{ fontSize: '0.52rem', color: 'rgba(var(--color-accent-rgb),0.35)' }}>
                       {lang === 'es' ? 'Plano disponible próximamente' : 'Floor plan coming soon'}
                     </p>
                   )}
@@ -455,8 +455,8 @@ export default function SummaryPage() {
               </div>
 
               {/* CTAs */}
-              <div className="flex flex-col gap-3 pt-4" style={{ borderTop: '1px solid rgba(184,152,72,0.1)' }}>
-                <p className="label-luxury mb-1" style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(184,152,72,0.5)' }}>
+              <div className="flex flex-col gap-3 pt-4" style={{ borderTop: '1px solid rgba(var(--color-accent-rgb),0.1)' }}>
+                <p className="label-luxury mb-1" style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(var(--color-accent-rgb),0.5)' }}>
                   DOSSIER
                 </p>
                 <button onClick={handlePrint} data-cursor="hover"
@@ -469,9 +469,9 @@ export default function SummaryPage() {
                 </button>
                 <button onClick={() => navigate(`/availability/${unit.slug}`)} data-cursor="hover"
                   className="w-full label-luxury py-3 flex items-center justify-center gap-2 transition-all duration-300"
-                  style={{ border: '1px solid rgba(184,152,72,0.25)', color: 'rgba(244,241,234,0.5)', fontSize: '0.55rem' }}
+                  style={{ border: '1px solid rgba(var(--color-accent-rgb),0.25)', color: 'rgba(var(--color-text-rgb),0.5)', fontSize: '0.55rem' }}
                   onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-text)' }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.25)'; e.currentTarget.style.color = 'rgba(244,241,234,0.5)' }}>
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.25)'; e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.5)' }}>
                   {lang === 'es' ? '← Volver a la ficha' : '← Back to unit detail'}
                 </button>
               </div>

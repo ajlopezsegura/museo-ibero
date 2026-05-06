@@ -22,7 +22,7 @@ export default function LandingPage() {
         />
         <div
           className="absolute inset-0"
-          style={{ background: 'linear-gradient(to top, rgba(26,33,48,0.92) 0%, rgba(26,33,48,0.3) 50%, rgba(26,33,48,0.5) 100%)' }}
+          style={{ background: 'linear-gradient(to top, rgba(var(--color-overlay-rgb),0.92) 0%, rgba(var(--color-overlay-rgb),0.3) 50%, rgba(var(--color-overlay-rgb),0.5) 100%)' }}
         />
 
         {/* Content — bottom left */}
@@ -67,9 +67,9 @@ export default function LandingPage() {
             onClick={() => navigate('/map')}
             data-cursor="hover"
             className="label-luxury border transition-all duration-700 min-h-[44px] px-8 flex items-center self-start md:self-auto whitespace-nowrap"
-            style={{ borderColor: 'rgba(184,152,72,0.5)', color: 'var(--color-text)' }}
-            onMouseEnter={e => { e.currentTarget.style.borderColor='var(--color-accent)'; e.currentTarget.style.backgroundColor='rgba(184,152,72,0.08)' }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor='rgba(184,152,72,0.5)'; e.currentTarget.style.backgroundColor='transparent' }}
+            style={{ borderColor: 'rgba(var(--color-accent-rgb),0.5)', color: 'var(--color-text)' }}
+            onMouseEnter={e => { e.currentTarget.style.borderColor='var(--color-accent)'; e.currentTarget.style.backgroundColor='rgba(var(--color-accent-rgb),0.08)' }}
+            onMouseLeave={e => { e.currentTarget.style.borderColor='rgba(var(--color-accent-rgb),0.5)'; e.currentTarget.style.backgroundColor='transparent' }}
           >
             {t('cta_explore')}
           </motion.button>

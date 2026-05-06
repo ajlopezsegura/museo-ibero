@@ -7,9 +7,9 @@ import { useProject } from '../context/ProjectContext'
 import { useLang } from '../context/LangContext'
 
 const STATUS_LABEL = {
-  available: { es: 'Disponible', en: 'Available',  color: 'var(--color-accent)',          bg: 'rgba(184,152,72,0.12)' },
+  available: { es: 'Disponible', en: 'Available',  color: 'var(--color-accent)',          bg: 'rgba(var(--color-accent-rgb),0.12)' },
   reserved:  { es: 'Reservada',  en: 'Reserved',   color: 'rgba(255,200,80,0.9)',          bg: 'rgba(255,200,80,0.10)' },
-  sold:      { es: 'Vendida',    en: 'Sold',        color: 'rgba(244,241,234,0.3)',         bg: 'rgba(244,241,234,0.05)' },
+  sold:      { es: 'Vendida',    en: 'Sold',        color: 'rgba(var(--color-text-rgb),0.3)',         bg: 'rgba(var(--color-text-rgb),0.05)' },
 }
 
 const FILTERS = [
@@ -36,12 +36,12 @@ export default function SelectionPage() {
 
         {/* Header */}
         <div className="flex-shrink-0 flex items-center justify-between px-6 sm:px-10 py-4"
-          style={{ borderBottom: '1px solid rgba(184,152,72,0.12)' }}>
+          style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.12)' }}>
           <button onClick={() => navigate('/proyecto')} data-cursor="hover"
             className="flex items-center gap-2 label-luxury transition-colors duration-300"
-            style={{ color: 'rgba(244,241,234,0.45)', fontSize: '0.6rem' }}
+            style={{ color: 'rgba(var(--color-text-rgb),0.45)', fontSize: '0.6rem' }}
             onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-            onMouseLeave={e => e.currentTarget.style.color = 'rgba(244,241,234,0.45)'}>
+            onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.45)'}>
             <ChevronLeft size={14} />
             {lang === 'es' ? 'Volver' : 'Back'}
           </button>
@@ -49,9 +49,9 @@ export default function SelectionPage() {
           <button onClick={toggle} data-cursor="hover"
             className="flex items-center gap-2 label-luxury"
             style={{ fontSize: '0.6rem' }}>
-            <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>ES</span>
+            <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>ES</span>
             <span style={{ color: 'var(--color-accent)' }}>|</span>
-            <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>EN</span>
+            <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>EN</span>
           </button>
         </div>
 
@@ -74,9 +74,9 @@ export default function SelectionPage() {
                   style={{
                     fontSize: '0.58rem',
                     border: '1px solid',
-                    borderColor: isActive ? 'var(--color-accent)' : 'rgba(184,152,72,0.2)',
-                    color: isActive ? 'var(--color-accent)' : 'rgba(244,241,234,0.45)',
-                    backgroundColor: isActive ? 'rgba(184,152,72,0.08)' : 'transparent',
+                    borderColor: isActive ? 'var(--color-accent)' : 'rgba(var(--color-accent-rgb),0.2)',
+                    color: isActive ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.45)',
+                    backgroundColor: isActive ? 'rgba(var(--color-accent-rgb),0.08)' : 'transparent',
                   }}>
                   {lang === 'es' ? f.es : f.en}
                   {f.id !== 'all' && (
@@ -96,7 +96,7 @@ export default function SelectionPage() {
           {/* Column headers — desktop */}
           <div className="hidden sm:grid label-luxury mb-2"
             style={{ gridTemplateColumns: '80px 60px 70px 90px 110px 110px 40px', gap: '0 1rem',
-              fontSize: '0.5rem', color: 'rgba(184,152,72,0.5)', letterSpacing: '0.15em' }}>
+              fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.5)', letterSpacing: '0.15em' }}>
             <span>{lang === 'es' ? 'VIVIENDA' : 'UNIT'}</span>
             <span>{lang === 'es' ? 'PLANTA' : 'FLOOR'}</span>
             <span>{lang === 'es' ? 'DORM.' : 'BEDS'}</span>
@@ -105,7 +105,7 @@ export default function SelectionPage() {
             <span>{lang === 'es' ? 'ESTADO' : 'STATUS'}</span>
             <span></span>
           </div>
-          <div className="h-px mb-3" style={{ backgroundColor: 'rgba(184,152,72,0.1)' }} />
+          <div className="h-px mb-3" style={{ backgroundColor: 'rgba(var(--color-accent-rgb),0.1)' }} />
 
           <AnimatePresence mode="popLayout">
             {filtered.map((unit, i) => {
@@ -118,14 +118,14 @@ export default function SelectionPage() {
                   initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }} transition={{ duration: 0.25, delay: i * 0.03 }}
                   className="mb-1"
-                  style={{ border: '1px solid', borderColor: isOpen ? 'rgba(184,152,72,0.35)' : 'rgba(184,152,72,0.1)', transition: 'border-color 0.3s' }}>
+                  style={{ border: '1px solid', borderColor: isOpen ? 'rgba(var(--color-accent-rgb),0.35)' : 'rgba(var(--color-accent-rgb),0.1)', transition: 'border-color 0.3s' }}>
 
                   {/* Row */}
                   <button
                     onClick={() => setOpenUnit(isOpen ? null : unit.id)}
                     data-cursor="hover"
                     className="w-full text-left px-4 py-3 transition-colors duration-300"
-                    style={{ backgroundColor: isOpen ? 'rgba(184,152,72,0.04)' : 'transparent' }}>
+                    style={{ backgroundColor: isOpen ? 'rgba(var(--color-accent-rgb),0.04)' : 'transparent' }}>
 
                     {/* Desktop layout */}
                     <div className="hidden sm:grid items-center"
@@ -141,7 +141,7 @@ export default function SelectionPage() {
                         style={{ fontSize: '0.52rem', color: st.color, backgroundColor: st.bg, border: `1px solid ${st.color}`, opacity: 0.9 }}>
                         {lang === 'es' ? st.es : st.en}
                       </span>
-                      <ChevronDown size={13} color="rgba(184,152,72,0.4)"
+                      <ChevronDown size={13} color="rgba(var(--color-accent-rgb),0.4)"
                         style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s', justifySelf: 'end' }} />
                     </div>
 
@@ -158,7 +158,7 @@ export default function SelectionPage() {
                           style={{ fontSize: '0.5rem', color: st.color, backgroundColor: st.bg, border: `1px solid ${st.color}` }}>
                           {lang === 'es' ? st.es : st.en}
                         </span>
-                        <ChevronDown size={12} color="rgba(184,152,72,0.4)"
+                        <ChevronDown size={12} color="rgba(var(--color-accent-rgb),0.4)"
                           style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.3s' }} />
                       </div>
                     </div>
@@ -173,12 +173,12 @@ export default function SelectionPage() {
                         exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeInOut' }}
                         style={{ overflow: 'hidden' }}>
                         <div className="px-4 pb-4 flex flex-col sm:flex-row gap-4 pt-1"
-                          style={{ borderTop: '1px solid rgba(184,152,72,0.1)' }}>
+                          style={{ borderTop: '1px solid rgba(var(--color-accent-rgb),0.1)' }}>
 
                           {/* Thumbnail */}
                           {unit.thumbnail && (
                             <img src={unit.thumbnail} alt={`Vivienda ${unit.id}`}
-                              className="w-full sm:w-48 h-32 object-contain flex-shrink-0 bg-[#0d1117]"
+                              className="w-full sm:w-48 h-32 object-contain flex-shrink-0 bg-[var(--color-bg-deep)]"
                               style={{ opacity: 0.85 }} />
                           )}
 
@@ -186,11 +186,11 @@ export default function SelectionPage() {
                           {unit.floorPlan ? (
                             <img src={unit.floorPlan} alt={`Plano ${unit.id}`}
                               className="w-full sm:w-40 h-32 object-contain flex-shrink-0"
-                              style={{ backgroundColor: 'rgba(244,241,234,0.04)', padding: 8 }} />
+                              style={{ backgroundColor: 'rgba(var(--color-text-rgb),0.04)', padding: 8 }} />
                           ) : (
                             <div className="w-full sm:w-40 h-32 flex-shrink-0 flex items-center justify-center"
-                              style={{ backgroundColor: 'rgba(184,152,72,0.04)', border: '1px dashed rgba(184,152,72,0.2)' }}>
-                              <span className="label-luxury text-center" style={{ fontSize: '0.52rem', color: 'rgba(184,152,72,0.4)' }}>
+                              style={{ backgroundColor: 'rgba(var(--color-accent-rgb),0.04)', border: '1px dashed rgba(var(--color-accent-rgb),0.2)' }}>
+                              <span className="label-luxury text-center" style={{ fontSize: '0.52rem', color: 'rgba(var(--color-accent-rgb),0.4)' }}>
                                 {lang === 'es' ? 'Plano\npronto disponible' : 'Floor plan\ncoming soon'}
                               </span>
                             </div>
@@ -206,7 +206,7 @@ export default function SelectionPage() {
                                 { label: lang === 'es' ? 'Precio' : 'Price',            value: unit.status === 'sold' ? '—' : unit.price.toLocaleString('es-ES') + ' €' },
                               ].map(d => (
                                 <div key={d.label} className="flex gap-3">
-                                  <span className="label-luxury" style={{ fontSize: '0.52rem', color: 'rgba(184,152,72,0.5)', minWidth: 72 }}>{d.label}</span>
+                                  <span className="label-luxury" style={{ fontSize: '0.52rem', color: 'rgba(var(--color-accent-rgb),0.5)', minWidth: 72 }}>{d.label}</span>
                                   <span className="label-luxury text-text" style={{ fontSize: '0.58rem' }}>{d.value}</span>
                                 </div>
                               ))}
@@ -218,7 +218,7 @@ export default function SelectionPage() {
                                 data-cursor="hover"
                                 className="label-luxury flex items-center gap-2 px-4 py-2 transition-all duration-300 self-start min-h-[36px]"
                                 style={{ border: '1px solid var(--color-accent)', color: 'var(--color-accent)', fontSize: '0.58rem' }}
-                                onMouseEnter={e => e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.1)'}
+                                onMouseEnter={e => e.currentTarget.style.backgroundColor = 'rgba(var(--color-accent-rgb),0.1)'}
                                 onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}>
                                 {lang === 'es' ? 'Explorar vivienda' : 'Explore unit'}
                                 <ArrowRight size={12} />
@@ -236,7 +236,7 @@ export default function SelectionPage() {
 
           {filtered.length === 0 && (
             <div className="flex items-center justify-center py-16">
-              <p className="label-luxury" style={{ color: 'rgba(184,152,72,0.35)', fontSize: '0.6rem' }}>
+              <p className="label-luxury" style={{ color: 'rgba(var(--color-accent-rgb),0.35)', fontSize: '0.6rem' }}>
                 {lang === 'es' ? 'No hay viviendas con ese filtro' : 'No units match that filter'}
               </p>
             </div>

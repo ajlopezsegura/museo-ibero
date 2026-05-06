@@ -65,7 +65,7 @@ export default function AppFooter() {
             position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 30,
             height: 52,
             backgroundColor: 'var(--color-bg)',
-            borderTop: '1px solid rgba(184,152,72,0.12)',
+            borderTop: '1px solid rgba(var(--color-accent-rgb),0.12)',
           }}>
 
           {/* ── Journey progress — absolutely left-aligned ── */}
@@ -90,8 +90,8 @@ export default function AppFooter() {
                       width: mob ? 10 : 18,
                       height: 1,
                       backgroundColor: (isPast || isCurrent)
-                        ? 'rgba(184,152,72,0.4)'
-                        : 'rgba(184,152,72,0.1)',
+                        ? 'rgba(var(--color-accent-rgb),0.4)'
+                        : 'rgba(var(--color-accent-rgb),0.1)',
                       transition: 'background-color 0.4s',
                     }} />
                   )}
@@ -105,9 +105,9 @@ export default function AppFooter() {
                       backgroundColor: isCurrent
                         ? 'var(--color-accent)'
                         : isPast
-                          ? 'rgba(184,152,72,0.45)'
-                          : 'rgba(184,152,72,0.15)',
-                      boxShadow: isCurrent ? '0 0 6px rgba(184,152,72,0.5)' : 'none',
+                          ? 'rgba(var(--color-accent-rgb),0.45)'
+                          : 'rgba(var(--color-accent-rgb),0.15)',
+                      boxShadow: isCurrent ? '0 0 6px rgba(var(--color-accent-rgb),0.5)' : 'none',
                       transition: 'all 0.4s',
                       flexShrink: 0,
                     }} />
@@ -123,10 +123,10 @@ export default function AppFooter() {
                         whiteSpace: 'nowrap',
                         lineHeight: 1,
                         color: isCurrent
-                          ? 'rgba(184,152,72,0.75)'
+                          ? 'rgba(var(--color-accent-rgb),0.75)'
                           : isPast
-                            ? 'rgba(184,152,72,0.35)'
-                            : 'rgba(184,152,72,0.18)',
+                            ? 'rgba(var(--color-accent-rgb),0.35)'
+                            : 'rgba(var(--color-accent-rgb),0.18)',
                         transition: 'color 0.4s',
                       }}>
                         {lang === 'es' ? step.es : step.en}
@@ -150,8 +150,8 @@ export default function AppFooter() {
               data-cursor="hover"
               className="label-luxury flex items-center gap-2.5 transition-all duration-300"
               style={{
-                border: '1px solid rgba(184,152,72,0.7)',
-                backgroundColor: 'rgba(184,152,72,0.10)',
+                border: '1px solid rgba(var(--color-accent-rgb),0.7)',
+                backgroundColor: 'rgba(var(--color-accent-rgb),0.10)',
                 color: 'var(--color-accent)',
                 fontSize: mob ? '0.52rem' : '0.58rem',
                 letterSpacing: '0.22em',
@@ -159,13 +159,13 @@ export default function AppFooter() {
                 whiteSpace: 'nowrap',
               }}
               onMouseEnter={e => {
-                e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.18)'
+                e.currentTarget.style.backgroundColor = 'var(--color-accent)'
                 e.currentTarget.style.borderColor = 'var(--color-accent)'
-                e.currentTarget.style.color = '#ffffff'
+                e.currentTarget.style.color = 'var(--color-on-accent)'
               }}
               onMouseLeave={e => {
-                e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.10)'
-                e.currentTarget.style.borderColor = 'rgba(184,152,72,0.7)'
+                e.currentTarget.style.backgroundColor = 'rgba(var(--color-accent-rgb),0.10)'
+                e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.7)'
                 e.currentTarget.style.color = 'var(--color-accent)'
               }}
             >

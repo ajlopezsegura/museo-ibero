@@ -24,12 +24,12 @@ export default function MapPage() {
 
         {/* Header */}
         <div className="flex-shrink-0 flex items-center justify-between px-6 sm:px-10 py-4"
-          style={{ borderBottom: '1px solid rgba(184,152,72,0.12)' }}>
+          style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.12)' }}>
           <button onClick={() => navigate(-1)} data-cursor="hover"
             className="flex items-center gap-2 label-luxury transition-colors duration-300"
-            style={{ color: 'rgba(244,241,234,0.45)', fontSize: '0.6rem' }}
+            style={{ color: 'rgba(var(--color-text-rgb),0.45)', fontSize: '0.6rem' }}
             onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-            onMouseLeave={e => e.currentTarget.style.color = 'rgba(244,241,234,0.45)'}>
+            onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.45)'}>
             <ChevronLeft size={14} />
             {lang === 'es' ? 'Volver' : 'Back'}
           </button>
@@ -55,7 +55,7 @@ export default function MapPage() {
 
         {/* Footer */}
         <div className="flex-shrink-0 text-center pb-4">
-          <p className="label-luxury" style={{ fontSize: '0.48rem', letterSpacing: '0.2em', color: 'rgba(184,152,72,0.3)' }}>
+          <p className="label-luxury" style={{ fontSize: '0.48rem', letterSpacing: '0.2em', color: 'rgba(var(--color-accent-rgb),0.3)' }}>
             {lang === 'es' ? 'PLANO ORIENTATIVO · SUJETO A CAMBIOS' : 'INDICATIVE PLAN · SUBJECT TO CHANGES'}
           </p>
         </div>

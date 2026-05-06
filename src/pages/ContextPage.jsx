@@ -53,14 +53,14 @@ function ItemRow({ item, isSelected, onClick, lang, showDist }) {
     <button onClick={onClick} data-cursor="hover"
       className="w-full flex items-center gap-3 px-4 py-3 transition-all duration-200 text-left"
       style={{
-        border: `1px solid ${isSelected ? 'rgba(184,152,72,0.5)' : 'rgba(184,152,72,0.12)'}`,
-        backgroundColor: isSelected ? 'rgba(184,152,72,0.07)' : 'transparent',
+        border: `1px solid ${isSelected ? 'rgba(var(--color-accent-rgb),0.5)' : 'rgba(var(--color-accent-rgb),0.12)'}`,
+        backgroundColor: isSelected ? 'rgba(var(--color-accent-rgb),0.07)' : 'transparent',
         marginBottom: 4,
       }}
-      onMouseEnter={e => { if (!isSelected) e.currentTarget.style.borderColor = 'rgba(184,152,72,0.28)' }}
-      onMouseLeave={e => { if (!isSelected) e.currentTarget.style.borderColor = 'rgba(184,152,72,0.12)' }}>
+      onMouseEnter={e => { if (!isSelected) e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.28)' }}
+      onMouseLeave={e => { if (!isSelected) e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.12)' }}>
       <Icon size={14} strokeWidth={1.2}
-        color={isSelected ? 'var(--color-accent)' : 'rgba(244,241,234,0.45)'}
+        color={isSelected ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.45)'}
         style={{ flexShrink: 0 }} />
       <span className="flex-1 label-luxury"
         style={{ fontSize: '0.6rem', color: isSelected ? 'var(--color-accent)' : 'var(--color-text-muted)' }}>
@@ -68,7 +68,7 @@ function ItemRow({ item, isSelected, onClick, lang, showDist }) {
       </span>
       {showDist && item.dist && (
         <span className="label-luxury flex-shrink-0"
-          style={{ fontSize: '0.48rem', color: 'rgba(184,152,72,0.55)', letterSpacing: '0.1em' }}>
+          style={{ fontSize: '0.48rem', color: 'rgba(var(--color-accent-rgb),0.55)', letterSpacing: '0.1em' }}>
           {item.dist}
         </span>
       )}
@@ -95,7 +95,7 @@ function Lightbox({ images, startIndex = 0, onClose }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
       onClick={onClose}
-      style={{ position: 'fixed', inset: 0, zIndex: 100, backgroundColor: 'rgba(10,12,18,0.97)',
+      style={{ position: 'fixed', inset: 0, zIndex: 100, backgroundColor: 'rgba(var(--color-bg-deepest-rgb),0.97)',
         display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
 
       {/* Image */}
@@ -111,10 +111,10 @@ function Lightbox({ images, startIndex = 0, onClose }) {
       {len > 1 && (
         <button onClick={e => { e.stopPropagation(); setIdx(i => (i - 1 + len) % len) }}
           style={{ position: 'absolute', left: 20, top: '50%', transform: 'translateY(-50%)',
-            color: 'rgba(184,152,72,0.7)', background: 'rgba(18,16,12,0.6)', border: '1px solid rgba(184,152,72,0.2)',
+            color: 'rgba(var(--color-accent-rgb),0.7)', background: 'rgba(var(--color-bg-deepest-rgb),0.6)', border: '1px solid rgba(var(--color-accent-rgb),0.2)',
             padding: '10px 8px', cursor: 'pointer' }}
           onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-          onMouseLeave={e => e.currentTarget.style.color = 'rgba(184,152,72,0.7)'}>
+          onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-accent-rgb),0.7)'}>
           <ChevronLeft size={18} />
         </button>
       )}
@@ -123,10 +123,10 @@ function Lightbox({ images, startIndex = 0, onClose }) {
       {len > 1 && (
         <button onClick={e => { e.stopPropagation(); setIdx(i => (i + 1) % len) }}
           style={{ position: 'absolute', right: 20, top: '50%', transform: 'translateY(-50%)',
-            color: 'rgba(184,152,72,0.7)', background: 'rgba(18,16,12,0.6)', border: '1px solid rgba(184,152,72,0.2)',
+            color: 'rgba(var(--color-accent-rgb),0.7)', background: 'rgba(var(--color-bg-deepest-rgb),0.6)', border: '1px solid rgba(var(--color-accent-rgb),0.2)',
             padding: '10px 8px', cursor: 'pointer' }}
           onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-          onMouseLeave={e => e.currentTarget.style.color = 'rgba(184,152,72,0.7)'}>
+          onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-accent-rgb),0.7)'}>
           <ChevronRight size={18} />
         </button>
       )}
@@ -134,17 +134,17 @@ function Lightbox({ images, startIndex = 0, onClose }) {
       {/* Counter */}
       <div style={{ position: 'absolute', bottom: 24, left: '50%', transform: 'translateX(-50%)' }}
         onClick={e => e.stopPropagation()}>
-        <span className="label-luxury" style={{ fontSize: '0.48rem', color: 'rgba(184,152,72,0.5)', letterSpacing: '0.2em' }}>
+        <span className="label-luxury" style={{ fontSize: '0.48rem', color: 'rgba(var(--color-accent-rgb),0.5)', letterSpacing: '0.2em' }}>
           {idx + 1} / {len}
         </span>
       </div>
 
       {/* Close */}
       <button onClick={onClose}
-        style={{ position: 'absolute', top: 20, right: 20, color: 'rgba(184,152,72,0.6)',
+        style={{ position: 'absolute', top: 20, right: 20, color: 'rgba(var(--color-accent-rgb),0.6)',
           background: 'none', border: 'none', cursor: 'pointer', padding: 4 }}
         onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-        onMouseLeave={e => e.currentTarget.style.color = 'rgba(184,152,72,0.6)'}>
+        onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-accent-rgb),0.6)'}>
         <X size={20} />
       </button>
     </motion.div>
@@ -160,7 +160,7 @@ function DetailPanel({ item, lang, onClose, onOpenGallery }) {
     <motion.div
       initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 4 }} transition={{ duration: 0.25 }}
-      style={{ border: '1px solid rgba(184,152,72,0.2)', borderTop: 'none', padding: '16px 16px 14px', backgroundColor: 'rgba(184,152,72,0.03)' }}>
+      style={{ border: '1px solid rgba(var(--color-accent-rgb),0.2)', borderTop: 'none', padding: '16px 16px 14px', backgroundColor: 'rgba(var(--color-accent-rgb),0.03)' }}>
 
       <div className="flex items-start justify-between gap-4 mb-3">
         <p className="font-sans font-light flex-1"
@@ -168,9 +168,9 @@ function DetailPanel({ item, lang, onClose, onOpenGallery }) {
           {desc ?? (lang === 'es' ? 'Sin descripción disponible.' : 'No description available.')}
         </p>
         <button onClick={onClose} data-cursor="hover"
-          style={{ color: 'rgba(184,152,72,0.4)', flexShrink: 0, marginTop: 2 }}
+          style={{ color: 'rgba(var(--color-accent-rgb),0.4)', flexShrink: 0, marginTop: 2 }}
           onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-          onMouseLeave={e => e.currentTarget.style.color = 'rgba(184,152,72,0.4)'}>
+          onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-accent-rgb),0.4)'}>
           <X size={14} />
         </button>
       </div>
@@ -178,9 +178,9 @@ function DetailPanel({ item, lang, onClose, onOpenGallery }) {
       {hasImgs && (
         <button onClick={onOpenGallery} data-cursor="hover"
           className="label-luxury flex items-center gap-1.5 transition-colors duration-200"
-          style={{ fontSize: '0.48rem', color: 'rgba(184,152,72,0.55)', letterSpacing: '0.15em', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+          style={{ fontSize: '0.48rem', color: 'rgba(var(--color-accent-rgb),0.55)', letterSpacing: '0.15em', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
           onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-          onMouseLeave={e => e.currentTarget.style.color = 'rgba(184,152,72,0.55)'}>
+          onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-accent-rgb),0.55)'}>
           <Images size={11} />
           {lang === 'es' ? `VER GALERÍA →` : `SEE GALLERY →`}
         </button>
@@ -192,7 +192,7 @@ function DetailPanel({ item, lang, onClose, onOpenGallery }) {
 // ─── OBRA tab ─────────────────────────────────────────────────────────────────
 function ObraTab({ construction, lang }) {
   if (!construction) return (
-    <p className="label-luxury" style={{ fontSize: '0.55rem', color: 'rgba(244,241,234,0.3)' }}>
+    <p className="label-luxury" style={{ fontSize: '0.55rem', color: 'rgba(var(--color-text-rgb),0.3)' }}>
       {lang === 'es' ? 'Información de obra no disponible.' : 'Build info not available.'}
     </p>
   )
@@ -210,26 +210,26 @@ function ObraTab({ construction, lang }) {
         }}>● {status?.toUpperCase()}</span>
       </div>
       <div>
-        <p className="label-luxury mb-1.5" style={{ fontSize: '0.48rem', color: 'rgba(184,152,72,0.5)', letterSpacing: '0.18em' }}>
+        <p className="label-luxury mb-1.5" style={{ fontSize: '0.48rem', color: 'rgba(var(--color-accent-rgb),0.5)', letterSpacing: '0.18em' }}>
           {lang === 'es' ? 'FASE ACTUAL' : 'CURRENT PHASE'}
         </p>
         <p className="font-sans font-light text-text" style={{ fontSize: '0.85rem', lineHeight: 1.6 }}>{phase}</p>
       </div>
       <div>
         <div className="flex items-center justify-between mb-2">
-          <p className="label-luxury" style={{ fontSize: '0.48rem', color: 'rgba(184,152,72,0.5)', letterSpacing: '0.18em' }}>
+          <p className="label-luxury" style={{ fontSize: '0.48rem', color: 'rgba(var(--color-accent-rgb),0.5)', letterSpacing: '0.18em' }}>
             {lang === 'es' ? 'AVANCE DE OBRA' : 'BUILD PROGRESS'}
           </p>
           <p className="label-luxury" style={{ fontSize: '0.52rem', color: 'var(--color-accent)' }}>{pct}%</p>
         </div>
-        <div style={{ height: 3, backgroundColor: 'rgba(184,152,72,0.12)', borderRadius: 2 }}>
+        <div style={{ height: 3, backgroundColor: 'rgba(var(--color-accent-rgb),0.12)', borderRadius: 2 }}>
           <motion.div initial={{ width: 0 }} animate={{ width: `${pct}%` }}
             transition={{ duration: 1.2, ease: [0.43, 0.13, 0.23, 0.96] }}
             style={{ height: '100%', backgroundColor: 'var(--color-accent)', borderRadius: 2 }} />
         </div>
       </div>
       <div>
-        <p className="label-luxury mb-1.5" style={{ fontSize: '0.48rem', color: 'rgba(184,152,72,0.5)', letterSpacing: '0.18em' }}>
+        <p className="label-luxury mb-1.5" style={{ fontSize: '0.48rem', color: 'rgba(var(--color-accent-rgb),0.5)', letterSpacing: '0.18em' }}>
           {lang === 'es' ? 'ENTREGA ESTIMADA' : 'ESTIMATED DELIVERY'}
         </p>
         <p className="font-sans font-light text-text" style={{ fontSize: '0.9rem' }}>{construction.delivery}</p>
@@ -287,7 +287,7 @@ export default function ContextPage() {
 
         {/* Header */}
         <div className="flex-shrink-0 flex items-center justify-between px-6 sm:px-10 py-4"
-          style={{ borderBottom: '1px solid rgba(184,152,72,0.12)' }}>
+          style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.12)' }}>
           <div className="flex flex-col gap-0.5">
             <span className="display-heading text-text" style={{ fontSize: 'clamp(0.6rem, 2vw, 0.75rem)', letterSpacing: '0.12em' }}>THE VISUALS</span>
             <span className="label-luxury text-accent" style={{ fontSize: '0.45rem', letterSpacing: '0.22em' }}>BOUTIQUE·STUDIO</span>
@@ -301,9 +301,9 @@ export default function ContextPage() {
           </button>
           <button onClick={toggle} data-cursor="hover"
             className="flex items-center gap-2 label-luxury" style={{ fontSize: '0.6rem' }}>
-            <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>ES</span>
+            <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>ES</span>
             <span style={{ color: 'var(--color-accent)' }}>|</span>
-            <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>EN</span>
+            <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>EN</span>
           </button>
         </div>
 
@@ -319,8 +319,8 @@ export default function ContextPage() {
               {selectedItem && (
                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                   className="absolute bottom-6 left-6 label-luxury"
-                  style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(184,152,72,0.8)',
-                    backgroundColor: 'rgba(13,17,23,0.7)', padding: '4px 10px', backdropFilter: 'blur(8px)' }}>
+                  style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(var(--color-accent-rgb),0.8)',
+                    backgroundColor: 'rgba(var(--color-bg-deepest-rgb),0.7)', padding: '4px 10px', backdropFilter: 'blur(8px)' }}>
                   {lang === 'es'
                     ? (selectedItem.item.label ?? selectedItem.item.es)
                     : (selectedItem.item.labelEN ?? selectedItem.item.en)}
@@ -347,7 +347,7 @@ export default function ContextPage() {
 
             {/* Key data */}
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}>
-              <div className="h-px mb-5" style={{ backgroundColor: 'rgba(184,152,72,0.15)' }} />
+              <div className="h-px mb-5" style={{ backgroundColor: 'rgba(var(--color-accent-rgb),0.15)' }} />
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {[
                   { label: lang === 'es' ? 'Unidades'   : 'Units',      value: building?.totalUnits },
@@ -361,7 +361,7 @@ export default function ContextPage() {
                   </div>
                 ))}
               </div>
-              <div className="h-px mt-5" style={{ backgroundColor: 'rgba(184,152,72,0.15)' }} />
+              <div className="h-px mt-5" style={{ backgroundColor: 'rgba(var(--color-accent-rgb),0.15)' }} />
             </motion.div>
 
             {/* ── 3 Tabs ── */}
@@ -369,14 +369,14 @@ export default function ContextPage() {
               className="flex flex-col gap-4">
 
               {/* Tab headers */}
-              <div className="flex" style={{ borderBottom: '1px solid rgba(184,152,72,0.12)' }}>
+              <div className="flex" style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.12)' }}>
                 {TABS.map(tab => {
                   const isActive = activeTab === tab.id
                   return (
                     <button key={tab.id} onClick={() => switchTab(tab.id)} data-cursor="hover"
                       className="label-luxury px-4 py-2.5 transition-all duration-200 relative"
                       style={{ fontSize: '0.65rem', letterSpacing: '0.18em',
-                        color: isActive ? 'var(--color-accent)' : 'rgba(244,241,234,0.35)' }}>
+                        color: isActive ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.35)' }}>
                       {lang === 'es' ? tab.es : tab.en}
                       {isActive && (
                         <motion.div layoutId="tab-underline" className="absolute bottom-0 left-0 right-0 h-px"
@@ -442,16 +442,16 @@ export default function ContextPage() {
               className="flex-shrink-0 pb-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <button onClick={() => navigate('/availability')} data-cursor="hover"
                 className="label-luxury border transition-all duration-500 min-h-[44px] px-8 flex items-center gap-2 justify-center sm:justify-start"
-                style={{ borderColor: 'rgba(184,152,72,0.45)', color: 'var(--color-text)' }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.08)' }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.45)'; e.currentTarget.style.backgroundColor = 'transparent' }}>
+                style={{ borderColor: 'rgba(var(--color-accent-rgb),0.45)', color: 'var(--color-text)' }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.backgroundColor = 'rgba(var(--color-accent-rgb),0.08)' }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.45)'; e.currentTarget.style.backgroundColor = 'transparent' }}>
                 {lang === 'es' ? 'Ver viviendas disponibles →' : 'View available residences →'}
               </button>
               <button onClick={() => navigate('/map')} data-cursor="hover"
                 className="label-luxury border transition-all duration-500 min-h-[44px] px-6 flex items-center gap-2 justify-center sm:justify-start"
-                style={{ borderColor: 'rgba(184,152,72,0.2)', color: 'rgba(244,241,234,0.45)', fontSize: '0.52rem' }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.45)'; e.currentTarget.style.color = 'var(--color-text)' }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.2)'; e.currentTarget.style.color = 'rgba(244,241,234,0.45)' }}>
+                style={{ borderColor: 'rgba(var(--color-accent-rgb),0.2)', color: 'rgba(var(--color-text-rgb),0.45)', fontSize: '0.52rem' }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.45)'; e.currentTarget.style.color = 'var(--color-text)' }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.2)'; e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.45)' }}>
                 {lang === 'es' ? 'Ver plano →' : 'Floor plan →'}
               </button>
             </motion.div>

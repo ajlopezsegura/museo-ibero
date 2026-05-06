@@ -10,7 +10,7 @@ const PROJECT_SLUG   = (import.meta.env.VITE_PROJECT_SLUG   ?? 'las-conchas').tr
 const ADMIN_PASSWORD = (import.meta.env.VITE_ADMIN_PASSWORD ?? 'admin').trim()
 
 const STATUS = {
-  available: { es: 'Disponible', color: 'var(--color-accent)',   bg: 'rgba(184,152,72,0.10)' },
+  available: { es: 'Disponible', color: 'var(--color-accent)',   bg: 'rgba(var(--color-accent-rgb),0.10)' },
   reserved:  { es: 'Reservada',  color: 'rgba(255,200,80,0.9)',  bg: 'rgba(255,200,80,0.09)' },
   sold:      { es: 'Vendida',    color: 'rgba(180,180,180,0.5)', bg: 'rgba(180,180,180,0.06)' },
 }
@@ -76,14 +76,14 @@ function StatusSelect({ value, onChange, disabled }) {
           <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.12 }} style={{
               position: 'absolute', right: 0, top: 'calc(100% + 4px)', zIndex: 50, minWidth: '100%',
-              background: 'rgba(18,16,12,0.97)', border: '1px solid rgba(184,152,72,0.18)',
+              background: 'rgba(var(--color-bg-deepest-rgb),0.97)', border: '1px solid rgba(var(--color-accent-rgb),0.18)',
               backdropFilter: 'blur(12px)',
             }}>
             {Object.entries(STATUS).map(([key, s]) => (
               <button key={key} onClick={() => { onChange(key); setOpen(false) }} style={{
                 display: 'block', width: '100%', padding: '9px 14px',
                 background: key === value ? s.bg : 'transparent', border: 'none',
-                borderBottom: '1px solid rgba(184,152,72,0.07)', color: s.color,
+                borderBottom: '1px solid rgba(var(--color-accent-rgb),0.07)', color: s.color,
                 fontSize: '0.62rem', letterSpacing: '0.14em', fontFamily: 'inherit',
                 cursor: 'pointer', textAlign: 'left', transition: 'background 0.1s',
               }}
@@ -103,7 +103,7 @@ function StatusSelect({ value, onChange, disabled }) {
 const INTENT_LABEL = {
   info:  { label: 'INFORMACIÓN', color: 'rgba(140,180,255,0.8)', bg: 'rgba(140,180,255,0.08)' },
   visit: { label: 'VISITA',      color: 'rgba(255,140,0,0.9)',   bg: 'rgba(255,140,0,0.08)'   },
-  call:  { label: 'LLAMADA',     color: 'rgba(184,152,72,0.9)',  bg: 'rgba(184,152,72,0.08)'  },
+  call:  { label: 'LLAMADA',     color: 'rgba(var(--color-accent-rgb),0.9)',  bg: 'rgba(var(--color-accent-rgb),0.08)'  },
 }
 
 const MATERIAL_LABELS = {
@@ -152,8 +152,8 @@ function LeadCard({ lead, index, mob }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.04 }}
       style={{
-        border: `1px solid ${isHot ? 'rgba(255,140,0,0.2)' : 'rgba(184,152,72,0.08)'}`,
-        background: isHot ? 'rgba(255,140,0,0.03)' : 'rgba(184,152,72,0.015)',
+        border: `1px solid ${isHot ? 'rgba(255,140,0,0.2)' : 'rgba(var(--color-accent-rgb),0.08)'}`,
+        background: isHot ? 'rgba(255,140,0,0.03)' : 'rgba(var(--color-accent-rgb),0.015)',
         marginBottom: 8,
       }}>
 
@@ -173,7 +173,7 @@ function LeadCard({ lead, index, mob }) {
               {isHot
                 ? <Flame size={13} style={{ color: 'rgba(255,140,0,0.8)' }} />
                 : <Snowflake size={13} style={{ color: 'rgba(140,180,255,0.6)' }} />}
-              <span style={{ fontSize: '0.75rem', color: 'rgba(244,241,234,0.85)', flex: 1 }}>{contact.name ?? '—'}</span>
+              <span style={{ fontSize: '0.75rem', color: 'rgba(var(--color-text-rgb),0.85)', flex: 1 }}>{contact.name ?? '—'}</span>
               {intentMeta && (
                 <span style={{
                   fontSize: '0.42rem', letterSpacing: '0.14em',
@@ -181,13 +181,13 @@ function LeadCard({ lead, index, mob }) {
                   color: intentMeta.color, backgroundColor: intentMeta.bg,
                 }}>{intentMeta.label}</span>
               )}
-              {trail.length > 0 && <ChevronRight size={12} style={{ color: 'rgba(184,152,72,0.4)', transform: expanded ? 'rotate(90deg)' : 'rotate(0)', transition: 'transform 0.2s' }} />}
+              {trail.length > 0 && <ChevronRight size={12} style={{ color: 'rgba(var(--color-accent-rgb),0.4)', transform: expanded ? 'rotate(90deg)' : 'rotate(0)', transition: 'transform 0.2s' }} />}
             </div>
-            <div style={{ fontSize: '0.6rem', color: 'rgba(244,241,234,0.65)', marginBottom: 3 }}>{contact.email ?? ''}</div>
+            <div style={{ fontSize: '0.6rem', color: 'rgba(var(--color-text-rgb),0.65)', marginBottom: 3 }}>{contact.email ?? ''}</div>
             <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.6rem', color: 'rgba(244,241,234,0.65)' }}>{contact.phone ?? '—'}</span>
-              {unit && <span style={{ padding: '2px 8px', border: '1px solid rgba(184,152,72,0.25)', fontSize: '0.5rem', letterSpacing: '0.12em', color: 'rgba(184,152,72,0.7)' }}>VIV. {unit}</span>}
-              <span style={{ fontSize: '0.5rem', color: 'rgba(244,241,234,0.4)', marginLeft: 'auto' }}>{formatDate(lead.created_at).split(' · ')[0]}</span>
+              <span style={{ fontSize: '0.6rem', color: 'rgba(var(--color-text-rgb),0.65)' }}>{contact.phone ?? '—'}</span>
+              {unit && <span style={{ padding: '2px 8px', border: '1px solid rgba(var(--color-accent-rgb),0.25)', fontSize: '0.5rem', letterSpacing: '0.12em', color: 'rgba(var(--color-accent-rgb),0.7)' }}>VIV. {unit}</span>}
+              <span style={{ fontSize: '0.5rem', color: 'rgba(var(--color-text-rgb),0.4)', marginLeft: 'auto' }}>{formatDate(lead.created_at).split(' · ')[0]}</span>
             </div>
           </>
         ) : (
@@ -200,7 +200,7 @@ function LeadCard({ lead, index, mob }) {
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 3 }}>
-                <div style={{ fontSize: '0.72rem', color: 'rgba(244,241,234,0.85)', letterSpacing: '0.04em' }}>{contact.name ?? '—'}</div>
+                <div style={{ fontSize: '0.72rem', color: 'rgba(var(--color-text-rgb),0.85)', letterSpacing: '0.04em' }}>{contact.name ?? '—'}</div>
                 {intentMeta && (
                   <span style={{
                     fontSize: '0.42rem', letterSpacing: '0.14em',
@@ -209,18 +209,18 @@ function LeadCard({ lead, index, mob }) {
                   }}>{intentMeta.label}</span>
                 )}
               </div>
-              <div style={{ fontSize: '0.62rem', color: 'rgba(244,241,234,0.68)', letterSpacing: '0.06em' }}>{contact.email ?? ''}</div>
+              <div style={{ fontSize: '0.62rem', color: 'rgba(var(--color-text-rgb),0.68)', letterSpacing: '0.06em' }}>{contact.email ?? ''}</div>
             </div>
             <div>
-              <div style={{ fontSize: '0.62rem', color: 'rgba(244,241,234,0.78)', marginBottom: 3 }}>{contact.phone ?? '—'}</div>
-              {unit && <div style={{ display: 'inline-block', padding: '2px 8px', border: '1px solid rgba(184,152,72,0.25)', fontSize: '0.45rem', letterSpacing: '0.12em', color: 'rgba(184,152,72,0.7)' }}>VIVIENDA {unit}</div>}
+              <div style={{ fontSize: '0.62rem', color: 'rgba(var(--color-text-rgb),0.78)', marginBottom: 3 }}>{contact.phone ?? '—'}</div>
+              {unit && <div style={{ display: 'inline-block', padding: '2px 8px', border: '1px solid rgba(var(--color-accent-rgb),0.25)', fontSize: '0.45rem', letterSpacing: '0.12em', color: 'rgba(var(--color-accent-rgb),0.7)' }}>VIVIENDA {unit}</div>}
             </div>
-            <div style={{ fontSize: '0.6rem', letterSpacing: '0.08em', color: 'rgba(244,241,234,0.65)' }}>
+            <div style={{ fontSize: '0.6rem', letterSpacing: '0.08em', color: 'rgba(var(--color-text-rgb),0.65)' }}>
               <div style={{ marginBottom: 2 }}>VÍA {(lead.source_page ?? 'unknown').toUpperCase()}</div>
               <div>{views.length} páginas visitadas</div>
             </div>
-            <div style={{ fontSize: '0.6rem', color: 'rgba(244,241,234,0.65)', letterSpacing: '0.04em' }}>{formatDate(lead.created_at)}</div>
-            {trail.length > 0 && <ChevronRight size={12} style={{ color: 'rgba(184,152,72,0.4)', transform: expanded ? 'rotate(90deg)' : 'rotate(0)', transition: 'transform 0.2s' }} />}
+            <div style={{ fontSize: '0.6rem', color: 'rgba(var(--color-text-rgb),0.65)', letterSpacing: '0.04em' }}>{formatDate(lead.created_at)}</div>
+            {trail.length > 0 && <ChevronRight size={12} style={{ color: 'rgba(var(--color-accent-rgb),0.4)', transform: expanded ? 'rotate(90deg)' : 'rotate(0)', transition: 'transform 0.2s' }} />}
           </>
         )}
       </div>
@@ -236,13 +236,13 @@ function LeadCard({ lead, index, mob }) {
             style={{ overflow: 'hidden' }}>
             <div style={{
               padding: '0 16px 16px 60px',
-              borderTop: '1px solid rgba(184,152,72,0.08)',
+              borderTop: '1px solid rgba(var(--color-accent-rgb),0.08)',
             }}>
               {/* Resumen comercial: vivienda, fecha preferida, materiales */}
               {(primarySnap || preferred || materials) && (
                 <div style={{
                   paddingTop: 12, paddingBottom: 12,
-                  borderBottom: '1px solid rgba(184,152,72,0.08)',
+                  borderBottom: '1px solid rgba(var(--color-accent-rgb),0.08)',
                   marginBottom: 12,
                   display: 'grid',
                   gridTemplateColumns: mob ? '1fr' : 'repeat(3, 1fr)',
@@ -251,13 +251,13 @@ function LeadCard({ lead, index, mob }) {
                   {/* Vivienda detallada */}
                   {primarySnap && (
                     <div>
-                      <div style={{ fontSize: '0.42rem', letterSpacing: '0.15em', color: 'rgba(184,152,72,0.45)', marginBottom: 8 }}>
+                      <div style={{ fontSize: '0.42rem', letterSpacing: '0.15em', color: 'rgba(var(--color-accent-rgb),0.45)', marginBottom: 8 }}>
                         VIVIENDA DE INTERÉS
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: 'rgba(244,241,234,0.9)', letterSpacing: '0.04em', marginBottom: 4 }}>
+                      <div style={{ fontSize: '0.78rem', color: 'rgba(var(--color-text-rgb),0.9)', letterSpacing: '0.04em', marginBottom: 4 }}>
                         {primarySnap.unit_id} · {primarySnap.typology ?? ''}
                       </div>
-                      <div style={{ fontSize: '0.55rem', color: 'rgba(244,241,234,0.55)', lineHeight: 1.6 }}>
+                      <div style={{ fontSize: '0.55rem', color: 'rgba(var(--color-text-rgb),0.55)', lineHeight: 1.6 }}>
                         {primarySnap.surface ? `${primarySnap.surface} m²` : ''}
                         {primarySnap.bedrooms != null ? ` · ${primarySnap.bedrooms} dorm.` : ''}
                         {primarySnap.floor != null ? ` · planta ${primarySnap.floor}` : ''}
@@ -268,7 +268,7 @@ function LeadCard({ lead, index, mob }) {
                         </div>
                       )}
                       {snapshot.length > 1 && (
-                        <div style={{ fontSize: '0.48rem', color: 'rgba(244,241,234,0.4)', marginTop: 6 }}>
+                        <div style={{ fontSize: '0.48rem', color: 'rgba(var(--color-text-rgb),0.4)', marginTop: 6 }}>
                           + {snapshot.length - 1} vivienda{snapshot.length > 2 ? 's' : ''} comparada{snapshot.length > 2 ? 's' : ''}
                         </div>
                       )}
@@ -278,10 +278,10 @@ function LeadCard({ lead, index, mob }) {
                   {/* Fecha preferida */}
                   {preferred && (
                     <div>
-                      <div style={{ fontSize: '0.42rem', letterSpacing: '0.15em', color: 'rgba(184,152,72,0.45)', marginBottom: 8 }}>
+                      <div style={{ fontSize: '0.42rem', letterSpacing: '0.15em', color: 'rgba(var(--color-accent-rgb),0.45)', marginBottom: 8 }}>
                         {lead.intent === 'visit' ? 'VISITA SOLICITADA' : lead.intent === 'call' ? 'LLAMADA SOLICITADA' : 'FECHA PREFERIDA'}
                       </div>
-                      <div style={{ fontSize: '0.72rem', color: 'rgba(244,241,234,0.85)', letterSpacing: '0.03em' }}>
+                      <div style={{ fontSize: '0.72rem', color: 'rgba(var(--color-text-rgb),0.85)', letterSpacing: '0.03em' }}>
                         {preferred}
                       </div>
                     </div>
@@ -290,16 +290,16 @@ function LeadCard({ lead, index, mob }) {
                   {/* Materiales configurados */}
                   {materials && Object.values(materials).some(Boolean) && (
                     <div>
-                      <div style={{ fontSize: '0.42rem', letterSpacing: '0.15em', color: 'rgba(184,152,72,0.45)', marginBottom: 8 }}>
+                      <div style={{ fontSize: '0.42rem', letterSpacing: '0.15em', color: 'rgba(var(--color-accent-rgb),0.45)', marginBottom: 8 }}>
                         MATERIALES CONFIGURADOS
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                         {['floor','walls','kitchen'].map(cat => materials[cat] && (
                           <div key={cat} style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
-                            <span style={{ fontSize: '0.42rem', letterSpacing: '0.15em', color: 'rgba(184,152,72,0.5)', minWidth: 55 }}>
+                            <span style={{ fontSize: '0.42rem', letterSpacing: '0.15em', color: 'rgba(var(--color-accent-rgb),0.5)', minWidth: 55 }}>
                               {CAT_LABEL[cat]}
                             </span>
-                            <span style={{ fontSize: '0.6rem', color: 'rgba(244,241,234,0.78)' }}>
+                            <span style={{ fontSize: '0.6rem', color: 'rgba(var(--color-text-rgb),0.78)' }}>
                               {matLabel(cat, materials[cat])}
                             </span>
                           </div>
@@ -312,7 +312,7 @@ function LeadCard({ lead, index, mob }) {
 
               <div style={{
                 fontSize: '0.42rem', letterSpacing: '0.15em',
-                color: 'rgba(184,152,72,0.4)', marginBottom: 10,
+                color: 'rgba(var(--color-accent-rgb),0.4)', marginBottom: 10,
               }}>RECORRIDO DE SESIÓN</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {views.map((ev, i) => {
@@ -321,13 +321,13 @@ function LeadCard({ lead, index, mob }) {
                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                       <div style={{
                         width: 4, height: 4, borderRadius: '50%', flexShrink: 0,
-                        background: 'rgba(184,152,72,0.4)',
+                        background: 'rgba(var(--color-accent-rgb),0.4)',
                       }} />
-                      <span style={{ fontSize: '0.52rem', color: 'rgba(244,241,234,0.55)' }}>
+                      <span style={{ fontSize: '0.52rem', color: 'rgba(var(--color-text-rgb),0.55)' }}>
                         {pageLabel(ev.page)}
                       </span>
                       {dur && (
-                        <span style={{ fontSize: '0.58rem', color: 'rgba(184,152,72,0.75)' }}>
+                        <span style={{ fontSize: '0.58rem', color: 'rgba(var(--color-accent-rgb),0.75)' }}>
                           {dur}
                         </span>
                       )}
@@ -336,9 +336,9 @@ function LeadCard({ lead, index, mob }) {
                 })}
               </div>
               {contact.message && (
-                <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid rgba(184,152,72,0.08)' }}>
-                  <div style={{ fontSize: '0.55rem', letterSpacing: '0.15em', color: 'rgba(184,152,72,0.65)', marginBottom: 6 }}>MENSAJE</div>
-                  <div style={{ fontSize: '0.55rem', color: 'rgba(244,241,234,0.5)', fontStyle: 'italic' }}>
+                <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid rgba(var(--color-accent-rgb),0.08)' }}>
+                  <div style={{ fontSize: '0.55rem', letterSpacing: '0.15em', color: 'rgba(var(--color-accent-rgb),0.65)', marginBottom: 6 }}>MENSAJE</div>
+                  <div style={{ fontSize: '0.55rem', color: 'rgba(var(--color-text-rgb),0.5)', fontStyle: 'italic' }}>
                     "{contact.message}"
                   </div>
                 </div>
@@ -379,7 +379,7 @@ function ActivityCard({ sess, index, mob, allSessions }) {
     <motion.div
       initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.03 }}
-      style={{ border: '1px solid rgba(184,152,72,0.07)', marginBottom: 6, background: 'rgba(184,152,72,0.01)' }}>
+      style={{ border: '1px solid rgba(var(--color-accent-rgb),0.07)', marginBottom: 6, background: 'rgba(var(--color-accent-rgb),0.01)' }}>
 
       <div style={mob ? {
         padding: '12px 14px', cursor: views.length > 0 ? 'pointer' : 'default',
@@ -417,40 +417,40 @@ function ActivityCard({ sess, index, mob, allSessions }) {
           ].filter(m => m.show).map(m => (
             <span key={m.label} style={{
               padding: '2px 7px', fontSize: '0.55rem', letterSpacing: '0.1em',
-              border: '1px solid rgba(184,152,72,0.25)', color: 'rgba(184,152,72,0.7)',
+              border: '1px solid rgba(var(--color-accent-rgb),0.25)', color: 'rgba(var(--color-accent-rgb),0.7)',
             }}>{m.label}</span>
           ))}
           {!isReturning && !hasUnit && !hasCmp && !hasImm && !hasDec && !hasAmen && !hasEnto && referrer === 'directo' && (
-            <span style={{ fontSize: '0.5rem', color: 'rgba(244,241,234,0.25)' }}>Solo exploró</span>
+            <span style={{ fontSize: '0.5rem', color: 'rgba(var(--color-text-rgb),0.25)' }}>Solo exploró</span>
           )}
-          {mob && <ChevronRight size={12} style={{ color: 'rgba(184,152,72,0.4)', transform: expanded ? 'rotate(90deg)' : 'rotate(0)', transition: 'transform 0.2s', marginLeft: 'auto' }} />}
+          {mob && <ChevronRight size={12} style={{ color: 'rgba(var(--color-accent-rgb),0.4)', transform: expanded ? 'rotate(90deg)' : 'rotate(0)', transition: 'transform 0.2s', marginLeft: 'auto' }} />}
         </div>
 
         {/* Meta row */}
         {mob ? (
-          <div style={{ display: 'flex', gap: 12, alignItems: 'center', fontSize: '0.55rem', color: 'rgba(244,241,234,0.55)', flexWrap: 'wrap' }}>
-            <DeviceIcon size={11} style={{ color: 'rgba(184,152,72,0.45)' }} />
+          <div style={{ display: 'flex', gap: 12, alignItems: 'center', fontSize: '0.55rem', color: 'rgba(var(--color-text-rgb),0.55)', flexWrap: 'wrap' }}>
+            <DeviceIcon size={11} style={{ color: 'rgba(var(--color-accent-rgb),0.45)' }} />
             <span>{views.length} págs</span>
             <span>{formatDuration(totalMs) ?? '—'}</span>
             {userLang && <span style={{ display: 'flex', alignItems: 'center', gap: 3 }}>
-              <Globe size={9} style={{ color: 'rgba(184,152,72,0.35)' }} />{userLang.toUpperCase().slice(0, 2)}
+              <Globe size={9} style={{ color: 'rgba(var(--color-accent-rgb),0.35)' }} />{userLang.toUpperCase().slice(0, 2)}
             </span>}
             <span style={{ marginLeft: 'auto' }}>{formatDate(sess.updated_at)}</span>
           </div>
         ) : (
           <>
             <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-              <DeviceIcon size={11} style={{ color: 'rgba(184,152,72,0.45)', flexShrink: 0 }} />
-              <span style={{ fontSize: '0.58rem', color: 'rgba(244,241,234,0.65)', letterSpacing: '0.08em' }}>{device.toUpperCase()}</span>
+              <DeviceIcon size={11} style={{ color: 'rgba(var(--color-accent-rgb),0.45)', flexShrink: 0 }} />
+              <span style={{ fontSize: '0.58rem', color: 'rgba(var(--color-text-rgb),0.65)', letterSpacing: '0.08em' }}>{device.toUpperCase()}</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-              {userLang && <Globe size={9} style={{ color: 'rgba(184,152,72,0.35)', flexShrink: 0 }} />}
-              <span style={{ fontSize: '0.58rem', color: 'rgba(244,241,234,0.55)' }}>{userLang ? userLang.toUpperCase().slice(0, 2) : '—'}</span>
+              {userLang && <Globe size={9} style={{ color: 'rgba(var(--color-accent-rgb),0.35)', flexShrink: 0 }} />}
+              <span style={{ fontSize: '0.58rem', color: 'rgba(var(--color-text-rgb),0.55)' }}>{userLang ? userLang.toUpperCase().slice(0, 2) : '—'}</span>
             </div>
-            <span style={{ fontSize: '0.6rem', color: 'rgba(244,241,234,0.72)' }}>{views.length}</span>
-            <span style={{ fontSize: '0.6rem', color: 'rgba(244,241,234,0.72)' }}>{formatDuration(totalMs) ?? '—'}</span>
-            <span style={{ fontSize: '0.6rem', color: 'rgba(244,241,234,0.65)' }}>{formatDate(sess.updated_at)}</span>
-            <ChevronRight size={12} style={{ color: 'rgba(184,152,72,0.4)', transform: expanded ? 'rotate(90deg)' : 'rotate(0)', transition: 'transform 0.2s' }} />
+            <span style={{ fontSize: '0.6rem', color: 'rgba(var(--color-text-rgb),0.72)' }}>{views.length}</span>
+            <span style={{ fontSize: '0.6rem', color: 'rgba(var(--color-text-rgb),0.72)' }}>{formatDuration(totalMs) ?? '—'}</span>
+            <span style={{ fontSize: '0.6rem', color: 'rgba(var(--color-text-rgb),0.65)' }}>{formatDate(sess.updated_at)}</span>
+            <ChevronRight size={12} style={{ color: 'rgba(var(--color-accent-rgb),0.4)', transform: expanded ? 'rotate(90deg)' : 'rotate(0)', transition: 'transform 0.2s' }} />
           </>
         )}
       </div>
@@ -460,9 +460,9 @@ function ActivityCard({ sess, index, mob, allSessions }) {
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }}
             style={{ overflow: 'hidden' }}>
-            <div style={{ padding: '0 16px 14px 16px', borderTop: '1px solid rgba(184,152,72,0.07)' }}>
+            <div style={{ padding: '0 16px 14px 16px', borderTop: '1px solid rgba(var(--color-accent-rgb),0.07)' }}>
               {/* Session metadata */}
-              <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', padding: '10px 0 8px', marginBottom: 4, borderBottom: '1px solid rgba(184,152,72,0.05)' }}>
+              <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', padding: '10px 0 8px', marginBottom: 4, borderBottom: '1px solid rgba(var(--color-accent-rgb),0.05)' }}>
                 {[
                   { label: 'ORIGEN', value: referrer.toUpperCase() },
                   { label: 'IDIOMA', value: userLang ? userLang.toUpperCase() : null },
@@ -470,17 +470,17 @@ function ActivityCard({ sess, index, mob, allSessions }) {
                   { label: 'VISITA', value: isReturning ? `${visitorVisits}ª de este visitante` : 'Primera' },
                 ].filter(m => m.value).map(m => (
                   <div key={m.label}>
-                    <div style={{ fontSize: '0.45rem', letterSpacing: '0.15em', color: 'rgba(184,152,72,0.45)', marginBottom: 3 }}>{m.label}</div>
-                    <div style={{ fontSize: '0.58rem', color: 'rgba(244,241,234,0.65)' }}>{m.value}</div>
+                    <div style={{ fontSize: '0.45rem', letterSpacing: '0.15em', color: 'rgba(var(--color-accent-rgb),0.45)', marginBottom: 3 }}>{m.label}</div>
+                    <div style={{ fontSize: '0.58rem', color: 'rgba(var(--color-text-rgb),0.65)' }}>{m.value}</div>
                   </div>
                 ))}
               </div>
-              <div style={{ fontSize: '0.55rem', letterSpacing: '0.15em', color: 'rgba(184,152,72,0.65)', margin: '10px 0 8px' }}>
+              <div style={{ fontSize: '0.55rem', letterSpacing: '0.15em', color: 'rgba(var(--color-accent-rgb),0.65)', margin: '10px 0 8px' }}>
                 RECORRIDO
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                 {trail.filter(ev => ['page_view','section_view','amenity_open','nearby_view','compare_add'].includes(ev.type)).map((ev, j) => {
-                  let dot = 'rgba(184,152,72,0.35)'
+                  let dot = 'rgba(var(--color-accent-rgb),0.35)'
                   let label = ''
                   let extra = null
                   if (ev.type === 'page_view') {
@@ -490,11 +490,11 @@ function ActivityCard({ sess, index, mob, allSessions }) {
                     const names = { obra: 'Sección: OBRA', entorno: 'Sección: ENTORNO', amenities: 'Sección: AMENITIES',
                                     build: 'Section: BUILD', location: 'Section: LOCATION' }
                     label = names[ev.section] ?? `Sección: ${ev.section}`
-                    dot = 'rgba(184,152,72,0.55)'
+                    dot = 'rgba(var(--color-accent-rgb),0.55)'
                   } else if (ev.type === 'amenity_open') {
                     const lbl = typeof ev.label === 'object' ? (ev.label?.es ?? ev.label?.en ?? '') : (ev.label ?? ev.id ?? '')
                     label = `Amenity: ${lbl.toUpperCase()}`
-                    dot = 'rgba(184,152,72,0.7)'
+                    dot = 'rgba(var(--color-accent-rgb),0.7)'
                   } else if (ev.type === 'nearby_view') {
                     const lbl = typeof ev.label === 'object' ? (ev.label?.es ?? ev.label?.en ?? '') : (ev.label ?? ev.id ?? '')
                     label = `Entorno: ${lbl.toUpperCase()}`
@@ -506,8 +506,8 @@ function ActivityCard({ sess, index, mob, allSessions }) {
                   return (
                     <div key={j} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                       <div style={{ width: 4, height: 4, borderRadius: '50%', background: dot, flexShrink: 0 }} />
-                      <span style={{ fontSize: '0.65rem', color: 'rgba(244,241,234,0.78)' }}>{label}</span>
-                      {extra && <span style={{ fontSize: '0.58rem', color: 'rgba(184,152,72,0.75)' }}>{extra}</span>}
+                      <span style={{ fontSize: '0.65rem', color: 'rgba(var(--color-text-rgb),0.78)' }}>{label}</span>
+                      {extra && <span style={{ fontSize: '0.58rem', color: 'rgba(var(--color-accent-rgb),0.75)' }}>{extra}</span>}
                     </div>
                   )
                 })}
@@ -528,7 +528,7 @@ function SessionItem({ sess, visitNum, mob, isLast }) {
   const totalMs = views.reduce((acc, e) => acc + (e.duration_ms ?? 0), 0)
 
   return (
-    <div style={{ borderBottom: isLast ? 'none' : '1px solid rgba(184,152,72,0.05)' }}>
+    <div style={{ borderBottom: isLast ? 'none' : '1px solid rgba(var(--color-accent-rgb),0.05)' }}>
       <div
         onClick={() => views.length > 0 && setOpen(o => !o)}
         style={{
@@ -540,35 +540,35 @@ function SessionItem({ sess, visitNum, mob, isLast }) {
           /* Mobile: número arriba, fecha + stats abajo */
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 3 }}>
-              <span style={{ fontSize: '0.46rem', letterSpacing: '0.1em', color: 'rgba(184,152,72,0.4)' }}>
+              <span style={{ fontSize: '0.46rem', letterSpacing: '0.1em', color: 'rgba(var(--color-accent-rgb),0.4)' }}>
                 VISITA {visitNum}
               </span>
               {sess.converted && <span style={{ fontSize: '0.46rem', color: 'rgba(255,140,0,0.7)', letterSpacing: '0.06em' }}>✓</span>}
             </div>
-            <div style={{ display: 'flex', gap: 8, fontSize: '0.55rem', color: 'rgba(244,241,234,0.4)', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: 8, fontSize: '0.55rem', color: 'rgba(var(--color-text-rgb),0.4)', flexWrap: 'wrap' }}>
               <span>{formatDate(sess.started_at ?? sess.updated_at).split(' · ')[0]}</span>
               <span>{views.length} págs</span>
-              {formatDuration(totalMs) && <span style={{ color: 'rgba(184,152,72,0.5)' }}>{formatDuration(totalMs)}</span>}
+              {formatDuration(totalMs) && <span style={{ color: 'rgba(var(--color-accent-rgb),0.5)' }}>{formatDuration(totalMs)}</span>}
             </div>
           </div>
         ) : (
           /* Desktop: en línea */
           <>
-            <div style={{ fontSize: '0.46rem', letterSpacing: '0.1em', color: 'rgba(184,152,72,0.4)', flexShrink: 0, minWidth: 52 }}>
+            <div style={{ fontSize: '0.46rem', letterSpacing: '0.1em', color: 'rgba(var(--color-accent-rgb),0.4)', flexShrink: 0, minWidth: 52 }}>
               VISITA {visitNum}
             </div>
-            <div style={{ fontSize: '0.55rem', color: 'rgba(244,241,234,0.45)', flexShrink: 0, minWidth: 150 }}>
+            <div style={{ fontSize: '0.55rem', color: 'rgba(var(--color-text-rgb),0.45)', flexShrink: 0, minWidth: 150 }}>
               {formatDate(sess.started_at ?? sess.updated_at)}
             </div>
-            <div style={{ flex: 1, display: 'flex', gap: 10, fontSize: '0.55rem', color: 'rgba(244,241,234,0.35)' }}>
+            <div style={{ flex: 1, display: 'flex', gap: 10, fontSize: '0.55rem', color: 'rgba(var(--color-text-rgb),0.35)' }}>
               <span>{views.length} págs</span>
-              {formatDuration(totalMs) && <span style={{ color: 'rgba(184,152,72,0.55)' }}>{formatDuration(totalMs)}</span>}
+              {formatDuration(totalMs) && <span style={{ color: 'rgba(var(--color-accent-rgb),0.55)' }}>{formatDuration(totalMs)}</span>}
               {sess.converted && <span style={{ color: 'rgba(255,140,0,0.7)', letterSpacing: '0.06em' }}>✓ FORMULARIO</span>}
             </div>
           </>
         )}
         {views.length > 0 && (
-          <ChevronRight size={10} style={{ color: 'rgba(184,152,72,0.3)', flexShrink: 0, transform: open ? 'rotate(90deg)' : 'none', transition: 'transform 0.2s' }} />
+          <ChevronRight size={10} style={{ color: 'rgba(var(--color-accent-rgb),0.3)', flexShrink: 0, transform: open ? 'rotate(90deg)' : 'none', transition: 'transform 0.2s' }} />
         )}
       </div>
 
@@ -576,18 +576,18 @@ function SessionItem({ sess, visitNum, mob, isLast }) {
         {open && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.15 }} style={{ overflow: 'hidden' }}>
-            <div style={{ padding: mob ? '0 12px 12px 20px' : '0 16px 12px 56px', borderTop: '1px solid rgba(184,152,72,0.05)' }}>
+            <div style={{ padding: mob ? '0 12px 12px 20px' : '0 16px 12px 56px', borderTop: '1px solid rgba(var(--color-accent-rgb),0.05)' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 5, paddingTop: 10 }}>
                 {trail.filter(ev => ['page_view','section_view','amenity_open','nearby_view','compare_add'].includes(ev.type)).map((ev, j) => {
-                  let dot = 'rgba(184,152,72,0.35)', label = '', extra = null
+                  let dot = 'rgba(var(--color-accent-rgb),0.35)', label = '', extra = null
                   if (ev.type === 'page_view') {
                     label = pageLabel(ev.page); extra = formatDuration(ev.duration_ms)
                   } else if (ev.type === 'section_view') {
                     const n = { obra: 'Sección: OBRA', entorno: 'Sección: ENTORNO', amenities: 'Sección: AMENITIES' }
-                    label = n[ev.section] ?? `Sección: ${ev.section}`; dot = 'rgba(184,152,72,0.55)'
+                    label = n[ev.section] ?? `Sección: ${ev.section}`; dot = 'rgba(var(--color-accent-rgb),0.55)'
                   } else if (ev.type === 'amenity_open') {
                     const l = typeof ev.label === 'object' ? (ev.label?.es ?? '') : (ev.label ?? ev.id ?? '')
-                    label = `Amenity: ${l.toUpperCase()}`; dot = 'rgba(184,152,72,0.7)'
+                    label = `Amenity: ${l.toUpperCase()}`; dot = 'rgba(var(--color-accent-rgb),0.7)'
                   } else if (ev.type === 'nearby_view') {
                     const l = typeof ev.label === 'object' ? (ev.label?.es ?? '') : (ev.label ?? ev.id ?? '')
                     label = `Entorno: ${l.toUpperCase()}`; dot = 'rgba(140,200,255,0.55)'
@@ -597,8 +597,8 @@ function SessionItem({ sess, visitNum, mob, isLast }) {
                   return (
                     <div key={j} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                       <div style={{ width: 4, height: 4, borderRadius: '50%', background: dot, flexShrink: 0 }} />
-                      <span style={{ fontSize: '0.6rem', color: 'rgba(244,241,234,0.7)' }}>{label}</span>
-                      {extra && <span style={{ fontSize: '0.55rem', color: 'rgba(184,152,72,0.7)' }}>{extra}</span>}
+                      <span style={{ fontSize: '0.6rem', color: 'rgba(var(--color-text-rgb),0.7)' }}>{label}</span>
+                      {extra && <span style={{ fontSize: '0.55rem', color: 'rgba(var(--color-accent-rgb),0.7)' }}>{extra}</span>}
                     </div>
                   )
                 })}
@@ -639,9 +639,9 @@ function VisitorGroup({ visitorId, sessions, index, mob }) {
       initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.03 }}
       style={{
-        border: `1px solid ${isConverted ? 'rgba(255,140,0,0.15)' : 'rgba(184,152,72,0.07)'}`,
+        border: `1px solid ${isConverted ? 'rgba(255,140,0,0.15)' : 'rgba(var(--color-accent-rgb),0.07)'}`,
         marginBottom: 6,
-        background: isConverted ? 'rgba(255,140,0,0.02)' : 'rgba(184,152,72,0.01)',
+        background: isConverted ? 'rgba(255,140,0,0.02)' : 'rgba(var(--color-accent-rgb),0.01)',
         overflow: 'hidden', width: '100%',
       }}>
 
@@ -653,7 +653,7 @@ function VisitorGroup({ visitorId, sessions, index, mob }) {
 
         {/* ID + visitas */}
         <div style={{ flexShrink: 0 }}>
-          <div style={{ fontSize: '0.44rem', letterSpacing: '0.12em', color: 'rgba(184,152,72,0.4)', marginBottom: 4 }}>
+          <div style={{ fontSize: '0.44rem', letterSpacing: '0.12em', color: 'rgba(var(--color-accent-rgb),0.4)', marginBottom: 4 }}>
             #{shortId}
           </div>
           {isMulti && (
@@ -684,24 +684,24 @@ function VisitorGroup({ visitorId, sessions, index, mob }) {
           ].filter(m => m.show).map(m => (
             <span key={m.label} style={{
               padding: '2px 7px', fontSize: '0.5rem', letterSpacing: '0.1em',
-              border: `1px solid ${m.border ?? 'rgba(184,152,72,0.25)'}`,
-              color: m.color ?? 'rgba(184,152,72,0.7)',
+              border: `1px solid ${m.border ?? 'rgba(var(--color-accent-rgb),0.25)'}`,
+              color: m.color ?? 'rgba(var(--color-accent-rgb),0.7)',
             }}>{m.label}</span>
           ))}
           {!isMulti && !hasUnit && !hasCmp && !hasImm && !hasDec && !isConverted && referrer === 'directo' && (
-            <span style={{ fontSize: '0.5rem', color: 'rgba(244,241,234,0.2)' }}>Solo exploró</span>
+            <span style={{ fontSize: '0.5rem', color: 'rgba(var(--color-text-rgb),0.2)' }}>Solo exploró</span>
           )}
         </div>
 
         {/* Device + fecha + chevron */}
-        {!mob && <DevIcon size={11} style={{ color: 'rgba(184,152,72,0.35)', flexShrink: 0 }} />}
-        <span style={{ fontSize: '0.55rem', color: 'rgba(244,241,234,0.4)', flexShrink: 0, ...(mob ? {} : { minWidth: 110, textAlign: 'right' }) }}>
+        {!mob && <DevIcon size={11} style={{ color: 'rgba(var(--color-accent-rgb),0.35)', flexShrink: 0 }} />}
+        <span style={{ fontSize: '0.55rem', color: 'rgba(var(--color-text-rgb),0.4)', flexShrink: 0, ...(mob ? {} : { minWidth: 110, textAlign: 'right' }) }}>
           {mob
             ? formatDate(latest.updated_at).split(' · ')[0]
             : formatDate(latest.updated_at)
           }
         </span>
-        <ChevronRight size={12} style={{ color: 'rgba(184,152,72,0.4)', flexShrink: 0, transform: expanded ? 'rotate(90deg)' : 'none', transition: 'transform 0.2s' }} />
+        <ChevronRight size={12} style={{ color: 'rgba(var(--color-accent-rgb),0.4)', flexShrink: 0, transform: expanded ? 'rotate(90deg)' : 'none', transition: 'transform 0.2s' }} />
       </div>
 
       {/* Sesiones expandidas */}
@@ -709,7 +709,7 @@ function VisitorGroup({ visitorId, sessions, index, mob }) {
         {expanded && (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2 }} style={{ overflow: 'hidden' }}>
-            <div style={{ borderTop: '1px solid rgba(184,152,72,0.08)' }}>
+            <div style={{ borderTop: '1px solid rgba(var(--color-accent-rgb),0.08)' }}>
               {sorted.map((s, i) => (
                 <SessionItem key={s.id} sess={s} visitNum={i + 1} mob={mob} isLast={i === sorted.length - 1} />
               ))}
@@ -736,7 +736,7 @@ function LoginScreen({ onLogin }) {
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}
         style={{ width: '100%', maxWidth: 360, padding: '0 24px' }}>
         <div style={{ marginBottom: 40, textAlign: 'center' }}>
-          <div style={{ fontSize: '0.5rem', letterSpacing: '0.25em', color: 'rgba(184,152,72,0.5)', marginBottom: 8 }}>
+          <div style={{ fontSize: '0.5rem', letterSpacing: '0.25em', color: 'rgba(var(--color-accent-rgb),0.5)', marginBottom: 8 }}>
             THE VISUALS BOUTIQUE STUDIO
           </div>
           <div style={{ fontSize: '1rem', letterSpacing: '0.18em', color: 'var(--color-text)', fontWeight: 300 }}>
@@ -746,25 +746,25 @@ function LoginScreen({ onLogin }) {
         <form onSubmit={submit}>
           <motion.div animate={shake ? { x: [0, -8, 8, -6, 6, 0] } : {}} transition={{ duration: 0.35 }}
             style={{ marginBottom: 24 }}>
-            <label style={{ display: 'block', fontSize: '0.5rem', letterSpacing: '0.15em', color: 'rgba(184,152,72,0.5)', marginBottom: 8 }}>
+            <label style={{ display: 'block', fontSize: '0.5rem', letterSpacing: '0.15em', color: 'rgba(var(--color-accent-rgb),0.5)', marginBottom: 8 }}>
               CONTRASEÑA
             </label>
             <input type="password" value={pwd} onChange={e => { setPwd(e.target.value); setError(false) }} autoFocus
               style={{
                 width: '100%', padding: '10px 0', background: 'transparent', border: 'none',
-                borderBottom: `1px solid ${error ? 'rgba(255,80,80,0.6)' : 'rgba(184,152,72,0.25)'}`,
+                borderBottom: `1px solid ${error ? 'rgba(255,80,80,0.6)' : 'rgba(var(--color-accent-rgb),0.25)'}`,
                 color: 'var(--color-text)', fontSize: '0.85rem', letterSpacing: '0.15em',
                 fontFamily: 'inherit', outline: 'none',
               }} />
             {error && <div style={{ marginTop: 6, fontSize: '0.5rem', letterSpacing: '0.1em', color: 'rgba(255,80,80,0.7)' }}>CONTRASEÑA INCORRECTA</div>}
           </motion.div>
           <button type="submit" style={{
-            width: '100%', padding: '12px', border: '1px solid rgba(184,152,72,0.35)',
-            background: 'rgba(184,152,72,0.06)', color: 'var(--color-accent)',
+            width: '100%', padding: '12px', border: '1px solid rgba(var(--color-accent-rgb),0.35)',
+            background: 'rgba(var(--color-accent-rgb),0.06)', color: 'var(--color-accent)',
             fontSize: '0.65rem', letterSpacing: '0.2em', fontFamily: 'inherit', cursor: 'pointer', transition: 'all 0.2s',
           }}
-          onMouseEnter={e => e.currentTarget.style.background = 'rgba(184,152,72,0.12)'}
-          onMouseLeave={e => e.currentTarget.style.background = 'rgba(184,152,72,0.06)'}>
+          onMouseEnter={e => e.currentTarget.style.background = 'rgba(var(--color-accent-rgb),0.12)'}
+          onMouseLeave={e => e.currentTarget.style.background = 'rgba(var(--color-accent-rgb),0.06)'}>
             ENTRAR
           </button>
         </form>
@@ -881,10 +881,10 @@ export default function AdminPage() {
       {/* Header */}
       <div style={{
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        padding: mob ? '16px 16px' : '24px 40px', borderBottom: '1px solid rgba(184,152,72,0.1)',
+        padding: mob ? '16px 16px' : '24px 40px', borderBottom: '1px solid rgba(var(--color-accent-rgb),0.1)',
       }}>
         <div>
-          {!mob && <div style={{ fontSize: '0.45rem', letterSpacing: '0.25em', color: 'rgba(184,152,72,0.45)', marginBottom: 4 }}>
+          {!mob && <div style={{ fontSize: '0.45rem', letterSpacing: '0.25em', color: 'rgba(var(--color-accent-rgb),0.45)', marginBottom: 4 }}>
             THE VISUALS BOUTIQUE STUDIO
           </div>}
           <div style={{ fontSize: mob ? '0.75rem' : '0.85rem', letterSpacing: '0.15em', color: 'var(--color-text)', fontWeight: 300 }}>
@@ -893,17 +893,17 @@ export default function AdminPage() {
         </div>
         <button onClick={handleLogout} style={{
           display: 'flex', alignItems: 'center', gap: 6, background: 'transparent', border: 'none',
-          cursor: 'pointer', color: 'rgba(244,241,234,0.3)', fontSize: '0.5rem',
+          cursor: 'pointer', color: 'rgba(var(--color-text-rgb),0.3)', fontSize: '0.5rem',
           letterSpacing: '0.12em', fontFamily: 'inherit', transition: 'color 0.2s',
         }}
-        onMouseEnter={e => e.currentTarget.style.color = 'rgba(244,241,234,0.6)'}
-        onMouseLeave={e => e.currentTarget.style.color = 'rgba(244,241,234,0.3)'}>
+        onMouseEnter={e => e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.6)'}
+        onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.3)'}>
           <LogOut size={13} /> {!mob && 'SALIR'}
         </button>
       </div>
 
       {/* Tabs */}
-      <div style={{ display: 'flex', padding: mob ? '0 16px' : '0 40px', borderBottom: '1px solid rgba(184,152,72,0.1)', overflowX: 'auto' }}>
+      <div style={{ display: 'flex', padding: mob ? '0 16px' : '0 40px', borderBottom: '1px solid rgba(var(--color-accent-rgb),0.1)', overflowX: 'auto' }}>
         {[
           { key: 'overview', label: mob ? 'RESUMEN' : 'RESUMEN',       count: null, icon: BarChart3 },
           { key: 'units',    label: mob ? 'UDS'     : 'DISPONIBILIDAD', count: units.length },
@@ -913,7 +913,7 @@ export default function AdminPage() {
           <button key={t.key} onClick={() => setTab(t.key)} style={{
             padding: '14px 0', marginRight: mob ? 16 : 32, background: 'none', border: 'none',
             borderBottom: `1px solid ${tab === t.key ? 'var(--color-accent)' : 'transparent'}`,
-            color: tab === t.key ? 'var(--color-accent)' : 'rgba(244,241,234,0.3)',
+            color: tab === t.key ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.3)',
             fontSize: mob ? '0.55rem' : '0.62rem', letterSpacing: '0.18em', fontFamily: 'inherit',
             cursor: 'pointer', transition: 'all 0.2s', display: 'flex', alignItems: 'center', gap: 6,
             whiteSpace: 'nowrap', flexShrink: 0,
@@ -922,9 +922,9 @@ export default function AdminPage() {
             {t.label}
             {t.count != null && (
               <span style={{
-                padding: '1px 6px', background: 'rgba(184,152,72,0.1)',
-                border: '1px solid rgba(184,152,72,0.2)',
-                fontSize: '0.55rem', color: 'rgba(184,152,72,0.75)',
+                padding: '1px 6px', background: 'rgba(var(--color-accent-rgb),0.1)',
+                border: '1px solid rgba(var(--color-accent-rgb),0.2)',
+                fontSize: '0.55rem', color: 'rgba(var(--color-accent-rgb),0.75)',
               }}>{t.count}</span>
             )}
             {t.hot > 0 && (
@@ -949,7 +949,7 @@ export default function AdminPage() {
       {/* ── UNITS TAB ── */}
       {tab === 'units' && (
         <div style={{ padding: mob ? '16px 16px 0' : '24px 40px 0' }}>
-          <div style={{ fontSize: '0.68rem', letterSpacing: '0.06em', color: 'rgba(244,241,234,0.65)', marginBottom: mob ? 12 : 20 }}>
+          <div style={{ fontSize: '0.68rem', letterSpacing: '0.06em', color: 'rgba(var(--color-text-rgb),0.65)', marginBottom: mob ? 12 : 20 }}>
             {units.length} viviendas · toca el estado para cambiarlo
           </div>
 
@@ -957,8 +957,8 @@ export default function AdminPage() {
           {!mob && (
             <div style={{
               display: 'grid', gridTemplateColumns: '72px 1fr 64px 72px 80px 1fr 130px',
-              gap: 16, padding: '8px 16px 12px', borderBottom: '1px solid rgba(184,152,72,0.12)',
-              fontSize: '0.55rem', letterSpacing: '0.18em', color: 'rgba(184,152,72,0.65)',
+              gap: 16, padding: '8px 16px 12px', borderBottom: '1px solid rgba(var(--color-accent-rgb),0.12)',
+              fontSize: '0.55rem', letterSpacing: '0.18em', color: 'rgba(var(--color-accent-rgb),0.65)',
             }}>
               <span>VIVIENDA</span><span>TIPOLOGÍA</span><span>PLANTA</span>
               <span>DORM.</span><span>SUP. M²</span><span>PRECIO</span>
@@ -971,34 +971,34 @@ export default function AdminPage() {
               transition={{ delay: i * 0.03 }}
               style={mob ? {
                 padding: '14px 14px', marginBottom: 8,
-                border: '1px solid rgba(184,152,72,0.08)',
-                background: 'rgba(184,152,72,0.02)',
+                border: '1px solid rgba(var(--color-accent-rgb),0.08)',
+                background: 'rgba(var(--color-accent-rgb),0.02)',
               } : {
                 display: 'grid', gridTemplateColumns: '72px 1fr 64px 72px 80px 1fr 130px',
-                gap: 16, padding: '13px 16px', borderBottom: '1px solid rgba(184,152,72,0.06)',
-                alignItems: 'center', background: i % 2 === 0 ? 'rgba(184,152,72,0.025)' : 'transparent',
+                gap: 16, padding: '13px 16px', borderBottom: '1px solid rgba(var(--color-accent-rgb),0.06)',
+                alignItems: 'center', background: i % 2 === 0 ? 'rgba(var(--color-accent-rgb),0.025)' : 'transparent',
                 transition: 'background 0.15s',
               }}
-              onMouseEnter={!mob ? (e => e.currentTarget.style.background = 'rgba(184,152,72,0.055)') : undefined}
-              onMouseLeave={!mob ? (e => e.currentTarget.style.background = i % 2 === 0 ? 'rgba(184,152,72,0.025)' : 'transparent') : undefined}>
+              onMouseEnter={!mob ? (e => e.currentTarget.style.background = 'rgba(var(--color-accent-rgb),0.055)') : undefined}
+              onMouseLeave={!mob ? (e => e.currentTarget.style.background = i % 2 === 0 ? 'rgba(var(--color-accent-rgb),0.025)' : 'transparent') : undefined}>
 
               {mob ? (
                 /* ── Mobile card ── */
                 <>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                    <span style={{ fontSize: '0.9rem', letterSpacing: '0.06em', color: 'rgba(244,241,234,0.85)', fontWeight: 300 }}>{unit.id}</span>
+                    <span style={{ fontSize: '0.9rem', letterSpacing: '0.06em', color: 'rgba(var(--color-text-rgb),0.85)', fontWeight: 300 }}>{unit.id}</span>
                     <StatusSelect value={unit.status} onChange={ns => updateStatus(unit.id, ns)} disabled={saving === unit.id} />
                   </div>
-                  <div style={{ fontSize: '0.6rem', color: 'rgba(244,241,234,0.72)', textTransform: 'uppercase', marginBottom: 6 }}>
+                  <div style={{ fontSize: '0.6rem', color: 'rgba(var(--color-text-rgb),0.72)', textTransform: 'uppercase', marginBottom: 6 }}>
                     {unit.typology}
                   </div>
-                  <div style={{ display: 'flex', gap: 16, fontSize: '0.58rem', color: 'rgba(244,241,234,0.6)' }}>
+                  <div style={{ display: 'flex', gap: 16, fontSize: '0.58rem', color: 'rgba(var(--color-text-rgb),0.6)' }}>
                     <span>{unit.floor}ª planta</span>
                     <span>{unit.bedrooms} dorm</span>
                     <span>{unit.surface} m²</span>
                   </div>
                   {unit.price && (
-                    <div style={{ fontSize: '0.72rem', color: 'rgba(244,241,234,0.65)', marginTop: 6 }}>
+                    <div style={{ fontSize: '0.72rem', color: 'rgba(var(--color-text-rgb),0.65)', marginTop: 6 }}>
                       {unit.price.toLocaleString('es-ES')} €
                     </div>
                   )}
@@ -1006,12 +1006,12 @@ export default function AdminPage() {
               ) : (
                 /* ── Desktop row ── */
                 <>
-                  <span style={{ fontSize: '0.85rem', letterSpacing: '0.06em', color: 'rgba(244,241,234,0.85)', fontWeight: 300 }}>{unit.id}</span>
-                  <span style={{ fontSize: '0.55rem', letterSpacing: '0.1em', color: 'rgba(244,241,234,0.72)', textTransform: 'uppercase' }}>{unit.typology}</span>
-                  <span style={{ fontSize: '0.6rem', color: 'rgba(244,241,234,0.72)' }}>{unit.floor}ª</span>
-                  <span style={{ fontSize: '0.6rem', color: 'rgba(244,241,234,0.72)' }}>{unit.bedrooms}</span>
-                  <span style={{ fontSize: '0.6rem', color: 'rgba(244,241,234,0.72)' }}>{unit.surface}</span>
-                  <span style={{ fontSize: '0.72rem', letterSpacing: '0.04em', color: unit.price ? 'rgba(244,241,234,0.65)' : 'rgba(244,241,234,0.2)' }}>
+                  <span style={{ fontSize: '0.85rem', letterSpacing: '0.06em', color: 'rgba(var(--color-text-rgb),0.85)', fontWeight: 300 }}>{unit.id}</span>
+                  <span style={{ fontSize: '0.55rem', letterSpacing: '0.1em', color: 'rgba(var(--color-text-rgb),0.72)', textTransform: 'uppercase' }}>{unit.typology}</span>
+                  <span style={{ fontSize: '0.6rem', color: 'rgba(var(--color-text-rgb),0.72)' }}>{unit.floor}ª</span>
+                  <span style={{ fontSize: '0.6rem', color: 'rgba(var(--color-text-rgb),0.72)' }}>{unit.bedrooms}</span>
+                  <span style={{ fontSize: '0.6rem', color: 'rgba(var(--color-text-rgb),0.72)' }}>{unit.surface}</span>
+                  <span style={{ fontSize: '0.72rem', letterSpacing: '0.04em', color: unit.price ? 'rgba(var(--color-text-rgb),0.65)' : 'rgba(var(--color-text-rgb),0.2)' }}>
                     {unit.price ? unit.price.toLocaleString('es-ES') + ' €' : '—'}
                   </span>
                   <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
@@ -1031,18 +1031,18 @@ export default function AdminPage() {
           {/* Stats */}
           <div style={{ display: 'grid', gridTemplateColumns: mob ? '1fr 1fr' : 'repeat(6, auto)', gap: mob ? 8 : 14, marginBottom: mob ? 16 : 28 }}>
             {[
-              { label: 'TOTAL',       value: leads.length,                    color: 'rgba(244,241,234,0.92)' },
-              { label: 'HOY',         value: todayLeads.length,               color: 'rgba(244,241,234,0.92)' },
+              { label: 'TOTAL',       value: leads.length,                    color: 'rgba(var(--color-text-rgb),0.92)' },
+              { label: 'HOY',         value: todayLeads.length,               color: 'rgba(var(--color-text-rgb),0.92)' },
               { label: 'CALIENTES',   value: hotLeads.length,                 color: 'rgba(255,140,0,0.85)'   },
               { label: 'FRÍOS',       value: leads.length - hotLeads.length,  color: 'rgba(140,180,255,0.7)'  },
-              { label: 'CONVERSIÓN',  value: convRateLeads,                   color: 'rgba(244,241,234,0.92)' },
+              { label: 'CONVERSIÓN',  value: convRateLeads,                   color: 'rgba(var(--color-text-rgb),0.92)' },
               { label: 'PIPELINE',    value: pipelineHot,                     color: 'rgba(255,140,0,0.85)'   },
             ].map(s => (
               <div key={s.label} style={{
-                padding: mob ? '10px 14px' : '14px 20px', border: '1px solid rgba(184,152,72,0.1)',
-                background: 'rgba(184,152,72,0.02)',
+                padding: mob ? '10px 14px' : '14px 20px', border: '1px solid rgba(var(--color-accent-rgb),0.1)',
+                background: 'rgba(var(--color-accent-rgb),0.02)',
               }}>
-                <div style={{ fontSize: '0.48rem', letterSpacing: '0.18em', color: 'rgba(184,152,72,0.6)', marginBottom: 6 }}>{s.label}</div>
+                <div style={{ fontSize: '0.48rem', letterSpacing: '0.18em', color: 'rgba(var(--color-accent-rgb),0.6)', marginBottom: 6 }}>{s.label}</div>
                 <div style={{ fontSize: mob ? '1.1rem' : '1.3rem', color: s.color, fontWeight: 400, letterSpacing: '-0.005em' }}>{s.value}</div>
               </div>
             ))}
@@ -1056,8 +1056,8 @@ export default function AdminPage() {
             <div style={{
               display: 'grid', gridTemplateColumns: '28px 1fr 1fr 120px 160px 32px',
               gap: 16, padding: '0 16px 10px',
-              borderBottom: '1px solid rgba(184,152,72,0.12)',
-              fontSize: '0.55rem', letterSpacing: '0.18em', color: 'rgba(184,152,72,0.65)',
+              borderBottom: '1px solid rgba(var(--color-accent-rgb),0.12)',
+              fontSize: '0.55rem', letterSpacing: '0.18em', color: 'rgba(var(--color-accent-rgb),0.65)',
             }}>
               <span></span><span>CONTACTO</span><span>TELÉFONO / VIVIENDA</span>
               <span>ORIGEN</span><span>FECHA</span><span></span>
@@ -1066,7 +1066,7 @@ export default function AdminPage() {
 
           {/* Lead cards */}
           {leads.length === 0 ? (
-            <div style={{ padding: '60px 0', textAlign: 'center', color: 'rgba(244,241,234,0.2)', fontSize: '0.6rem', letterSpacing: '0.1em' }}>
+            <div style={{ padding: '60px 0', textAlign: 'center', color: 'rgba(var(--color-text-rgb),0.2)', fontSize: '0.6rem', letterSpacing: '0.1em' }}>
               AÚN NO HAY LEADS
             </div>
           ) : (
@@ -1100,10 +1100,10 @@ export default function AdminPage() {
                 { label: 'RECURRENTES',     value: uniqueReturning },
               ].map(s => (
                 <div key={s.label} style={{
-                  padding: mob ? '10px 14px' : '14px 20px', border: '1px solid rgba(184,152,72,0.1)',
-                  background: 'rgba(184,152,72,0.02)',
+                  padding: mob ? '10px 14px' : '14px 20px', border: '1px solid rgba(var(--color-accent-rgb),0.1)',
+                  background: 'rgba(var(--color-accent-rgb),0.02)',
                 }}>
-                  <div style={{ fontSize: '0.55rem', letterSpacing: '0.15em', color: 'rgba(184,152,72,0.65)', marginBottom: 6 }}>{s.label}</div>
+                  <div style={{ fontSize: '0.55rem', letterSpacing: '0.15em', color: 'rgba(var(--color-accent-rgb),0.65)', marginBottom: 6 }}>{s.label}</div>
                   <div style={{ fontSize: mob ? '1.1rem' : '1.4rem', color: 'var(--color-accent)', fontWeight: 300 }}>{s.value}</div>
                 </div>
               ))}
@@ -1111,14 +1111,14 @@ export default function AdminPage() {
             {/* Refresh button */}
             <button onClick={refreshActivity} disabled={refreshing} style={{
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6,
-              padding: '8px 14px', border: '1px solid rgba(184,152,72,0.25)',
-              background: 'rgba(184,152,72,0.05)', color: 'rgba(184,152,72,0.7)',
+              padding: '8px 14px', border: '1px solid rgba(var(--color-accent-rgb),0.25)',
+              background: 'rgba(var(--color-accent-rgb),0.05)', color: 'rgba(var(--color-accent-rgb),0.7)',
               fontSize: '0.55rem', letterSpacing: '0.14em', fontFamily: 'inherit',
               cursor: refreshing ? 'default' : 'pointer', opacity: refreshing ? 0.5 : 1,
               transition: 'all 0.2s', flexShrink: 0,
             }}
             onMouseEnter={e => { if (!refreshing) { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)' }}}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.25)'; e.currentTarget.style.color = 'rgba(184,152,72,0.7)' }}>
+            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.25)'; e.currentTarget.style.color = 'rgba(var(--color-accent-rgb),0.7)' }}>
               {refreshing
                 ? <Loader2 size={10} style={{ animation: 'spin 1s linear infinite' }} />
                 : <span style={{ fontSize: '0.7rem' }}>↻</span>}
@@ -1134,15 +1134,15 @@ export default function AdminPage() {
               <div style={{
                 display: 'flex', justifyContent: 'space-between',
                 padding: '0 16px 10px',
-                borderBottom: '1px solid rgba(184,152,72,0.12)',
-                fontSize: '0.55rem', letterSpacing: '0.18em', color: 'rgba(184,152,72,0.65)',
+                borderBottom: '1px solid rgba(var(--color-accent-rgb),0.12)',
+                fontSize: '0.55rem', letterSpacing: '0.18em', color: 'rgba(var(--color-accent-rgb),0.65)',
               }}>
                 <span>VISITANTE · ACCIONES</span><span>ÚLTIMA VEZ</span>
               </div>
             )}
 
             {anon.length === 0 ? (
-              <div style={{ padding: '60px 0', textAlign: 'center', color: 'rgba(244,241,234,0.2)', fontSize: '0.6rem', letterSpacing: '0.1em' }}>
+              <div style={{ padding: '60px 0', textAlign: 'center', color: 'rgba(var(--color-text-rgb),0.2)', fontSize: '0.6rem', letterSpacing: '0.1em' }}>
                 AÚN NO HAY ACTIVIDAD ANÓNIMA
               </div>
             ) : (
@@ -1180,7 +1180,7 @@ export default function AdminPage() {
             style={{
               position: 'fixed', bottom: 32, left: '50%', transform: 'translateX(-50%)',
               display: 'flex', alignItems: 'center', gap: 8, padding: '10px 20px',
-              border: '1px solid rgba(184,152,72,0.3)', background: 'rgba(18,16,12,0.95)',
+              border: '1px solid rgba(var(--color-accent-rgb),0.3)', background: 'rgba(var(--color-bg-deepest-rgb),0.95)',
               fontSize: '0.65rem', letterSpacing: '0.12em', color: 'var(--color-accent)',
               backdropFilter: 'blur(8px)', whiteSpace: 'nowrap',
             }}>

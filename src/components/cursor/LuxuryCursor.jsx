@@ -80,7 +80,7 @@ export default function LuxuryCursor() {
             width: 34, height: 34,
             marginLeft: -17, marginTop: -17,
             borderRadius: '50%',
-            border: '1px solid rgba(184,152,72,0.6)',
+            border: '1px solid rgba(var(--color-accent-rgb),0.6)',
             transition: 'transform 0.2s ease',
             willChange: 'transform',
             transform: 'scale(1)',

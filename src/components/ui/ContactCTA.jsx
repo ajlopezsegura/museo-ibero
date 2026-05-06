@@ -66,8 +66,8 @@ export default function ContactCTA() {
             transition: 'bottom 0.25s ease, border-color 0.25s, background 0.25s, color 0.25s',
             display: 'flex', alignItems: 'center', gap: 8,
             padding: '11px 20px',
-            background: 'rgba(184,152,72,0.10)',
-            border: '1px solid rgba(184,152,72,0.7)',
+            background: 'rgba(var(--color-accent-rgb),0.10)',
+            border: '1px solid rgba(var(--color-accent-rgb),0.7)',
             color: 'var(--color-accent)',
             fontSize: '0.58rem', letterSpacing: '0.22em',
             fontFamily: 'inherit', cursor: 'pointer',
@@ -75,12 +75,12 @@ export default function ContactCTA() {
           }}
           onMouseEnter={e => {
             e.currentTarget.style.borderColor = 'var(--color-accent)'
-            e.currentTarget.style.background  = 'rgba(184,152,72,0.18)'
-            e.currentTarget.style.color       = '#ffffff'
+            e.currentTarget.style.background  = 'var(--color-accent)'
+            e.currentTarget.style.color       = 'var(--color-on-accent)'
           }}
           onMouseLeave={e => {
-            e.currentTarget.style.borderColor = 'rgba(184,152,72,0.7)'
-            e.currentTarget.style.background  = 'rgba(184,152,72,0.10)'
+            e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.7)'
+            e.currentTarget.style.background  = 'rgba(var(--color-accent-rgb),0.10)'
             e.currentTarget.style.color       = 'var(--color-accent)'
           }}>
           <MessageCircle size={14} />

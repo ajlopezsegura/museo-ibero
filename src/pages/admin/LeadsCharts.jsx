@@ -4,12 +4,12 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid,
 } from 'recharts'
 
-const ACCENT    = '#B89848'
+const ACCENT    = 'var(--color-accent)'
 const HOT_COLOR = 'rgba(255,140,0,0.85)'
 const COLD_COLOR= 'rgba(140,180,255,0.65)'
-const GRID      = 'rgba(184,152,72,0.06)'
-const TEXT_DIM  = 'rgba(244,241,234,0.4)'
-const ACCENT_LOW= 'rgba(184,152,72,0.08)'
+const GRID      = 'rgba(var(--color-accent-rgb),0.06)'
+const TEXT_DIM  = 'rgba(var(--color-text-rgb),0.4)'
+const ACCENT_LOW= 'rgba(var(--color-accent-rgb),0.08)'
 
 function shortDate(d) {
   return new Date(d).toLocaleDateString('es-ES', { day: '2-digit', month: 'short' })
@@ -26,13 +26,13 @@ function lastNDays(n) {
 
 const tooltipProps = {
   contentStyle: {
-    background: 'rgba(18,16,12,0.96)',
-    border: '1px solid rgba(184,152,72,0.3)',
+    background: 'rgba(var(--color-bg-deepest-rgb),0.96)',
+    border: '1px solid rgba(var(--color-accent-rgb),0.3)',
     fontSize: '0.65rem', letterSpacing: '0.06em',
-    color: '#F4F1EA', padding: '6px 10px', borderRadius: 0,
+    color: 'var(--color-text)', padding: '6px 10px', borderRadius: 0,
   },
-  labelStyle: { color: 'rgba(184,152,72,0.85)', fontSize: '0.55rem', letterSpacing: '0.1em', marginBottom: 2 },
-  itemStyle: { color: '#F4F1EA', padding: 0 },
+  labelStyle: { color: 'rgba(var(--color-accent-rgb),0.85)', fontSize: '0.55rem', letterSpacing: '0.1em', marginBottom: 2 },
+  itemStyle: { color: 'var(--color-text)', padding: 0 },
   cursor: { fill: ACCENT_LOW },
 }
 
@@ -40,13 +40,13 @@ function ChartCard({ title, children, style }) {
   return (
     <div style={{
       padding: '16px 18px',
-      border: '1px solid rgba(184,152,72,0.1)',
-      background: 'rgba(184,152,72,0.02)',
+      border: '1px solid rgba(var(--color-accent-rgb),0.1)',
+      background: 'rgba(var(--color-accent-rgb),0.02)',
       ...style,
     }}>
       <div style={{
         fontSize: '0.48rem', letterSpacing: '0.2em',
-        color: 'rgba(184,152,72,0.6)', marginBottom: 14,
+        color: 'rgba(var(--color-accent-rgb),0.6)', marginBottom: 14,
       }}>{title}</div>
       {children}
     </div>
@@ -68,13 +68,13 @@ function HotColdDonut({ hot, cold }) {
           <ResponsiveContainer width={120} height={120}>
             <PieChart>
               <Pie
-                data={total > 0 ? data : [{ name: '—', value: 1, color: 'rgba(184,152,72,0.1)' }]}
+                data={total > 0 ? data : [{ name: '—', value: 1, color: 'rgba(var(--color-accent-rgb),0.1)' }]}
                 cx="50%" cy="50%"
                 innerRadius={36} outerRadius={52}
                 strokeWidth={0} paddingAngle={total > 0 ? 2 : 0}
                 dataKey="value"
               >
-                {(total > 0 ? data : [{ color: 'rgba(184,152,72,0.1)' }]).map((entry, i) => (
+                {(total > 0 ? data : [{ color: 'rgba(var(--color-accent-rgb),0.1)' }]).map((entry, i) => (
                   <Cell key={i} fill={entry.color} />
                 ))}
               </Pie>
@@ -92,8 +92,8 @@ function HotColdDonut({ hot, cold }) {
             alignItems: 'center', justifyContent: 'center',
             pointerEvents: 'none',
           }}>
-            <span style={{ fontSize: '1.3rem', color: 'rgba(244,241,234,0.95)', fontWeight: 400, lineHeight: 1, letterSpacing: '-0.01em' }}>{total}</span>
-            <span style={{ fontSize: '0.45rem', letterSpacing: '0.14em', color: 'rgba(184,152,72,0.55)', marginTop: 3 }}>TOTAL</span>
+            <span style={{ fontSize: '1.3rem', color: 'rgba(var(--color-text-rgb),0.95)', fontWeight: 400, lineHeight: 1, letterSpacing: '-0.01em' }}>{total}</span>
+            <span style={{ fontSize: '0.45rem', letterSpacing: '0.14em', color: 'rgba(var(--color-accent-rgb),0.55)', marginTop: 3 }}>TOTAL</span>
           </div>
         </div>
 
@@ -108,8 +108,8 @@ function HotColdDonut({ hot, cold }) {
               <div>
                 <div style={{ fontSize: '0.55rem', color: item.color, letterSpacing: '0.1em' }}>{item.label}</div>
                 <div style={{ display: 'flex', gap: 6, alignItems: 'baseline' }}>
-                  <span style={{ fontSize: '1.1rem', color: 'rgba(244,241,234,0.92)', fontWeight: 400, letterSpacing: '-0.005em' }}>{item.value}</span>
-                  <span style={{ fontSize: '0.5rem', color: 'rgba(244,241,234,0.4)', letterSpacing: '0.06em' }}>{item.pct}%</span>
+                  <span style={{ fontSize: '1.1rem', color: 'rgba(var(--color-text-rgb),0.92)', fontWeight: 400, letterSpacing: '-0.005em' }}>{item.value}</span>
+                  <span style={{ fontSize: '0.5rem', color: 'rgba(var(--color-text-rgb),0.4)', letterSpacing: '0.06em' }}>{item.pct}%</span>
                 </div>
               </div>
             </div>
@@ -216,7 +216,7 @@ function LeadsBreakdown({ leads }) {
       {displayData.length === 0 ? (
         <div style={{
           height: 156, display: 'flex', alignItems: 'center', justifyContent: 'center',
-          color: 'rgba(244,241,234,0.2)', fontSize: '0.6rem', letterSpacing: '0.1em',
+          color: 'rgba(var(--color-text-rgb),0.2)', fontSize: '0.6rem', letterSpacing: '0.1em',
         }}>SIN DATOS AÚN</div>
       ) : (
         <ResponsiveContainer width="100%" height={Math.max(156, displayData.length * 32)}>

@@ -28,7 +28,7 @@ export default function SpaceCard({ space, index }) {
           onError={e => { e.target.style.display = 'none' }}
         />
         <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-2"
-          style={{ background: 'linear-gradient(to top, rgba(26,33,48,0.7) 0%, transparent 60%)' }}>
+          style={{ background: 'linear-gradient(to top, rgba(var(--color-overlay-rgb),0.7) 0%, transparent 60%)' }}>
           <span className="label-luxury text-text/70" style={{ fontSize: '0.5rem' }}>→</span>
         </div>
       </div>

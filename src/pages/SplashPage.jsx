@@ -32,7 +32,7 @@ export default function SplashPage() {
         transition={{ duration: 1.0, ease: [0.43, 0.13, 0.23, 0.96], delay: 0.3 }}
         className="text-center mb-12"
       >
-        <p className="label-luxury" style={{ color: 'rgba(184,152,72,0.5)', fontSize: '0.55rem', letterSpacing: '0.25em' }}>
+        <p className="label-luxury" style={{ color: 'rgba(var(--color-accent-rgb),0.5)', fontSize: '0.55rem', letterSpacing: '0.25em' }}>
           THE VISUALS BOUTIQUE·STUDIO
         </p>
       </motion.div>

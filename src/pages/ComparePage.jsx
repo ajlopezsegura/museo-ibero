@@ -20,9 +20,9 @@ function useIsMobile(bp = 640) {
 }
 
 const STATUS_CONFIG = {
-  available: { es: 'Disponible', en: 'Available', color: 'var(--color-accent)',  bg: 'rgba(184,152,72,0.12)' },
+  available: { es: 'Disponible', en: 'Available', color: 'var(--color-accent)',  bg: 'rgba(var(--color-accent-rgb),0.12)' },
   reserved:  { es: 'Reservada',  en: 'Reserved',  color: 'rgba(255,200,80,0.9)', bg: 'rgba(255,200,80,0.10)' },
-  sold:      { es: 'Vendida',    en: 'Sold',       color: 'rgba(244,241,234,0.3)',bg: 'rgba(244,241,234,0.05)'},
+  sold:      { es: 'Vendida',    en: 'Sold',       color: 'rgba(var(--color-text-rgb),0.3)',bg: 'rgba(var(--color-text-rgb),0.05)'},
 }
 
 const COMPARE_ROWS = [
@@ -121,9 +121,9 @@ export default function ComparePage() {
           </p>
           <button onClick={() => navigate('/availability')} data-cursor="hover"
             className="label-luxury px-6 py-3 transition-all duration-300"
-            style={{ border: '1px solid rgba(184,152,72,0.3)', color: 'rgba(184,152,72,0.6)', fontSize: '0.58rem' }}
+            style={{ border: '1px solid rgba(var(--color-accent-rgb),0.3)', color: 'rgba(var(--color-accent-rgb),0.6)', fontSize: '0.58rem' }}
             onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)' }}
-            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.3)'; e.currentTarget.style.color = 'rgba(184,152,72,0.6)' }}>
+            onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.3)'; e.currentTarget.style.color = 'rgba(var(--color-accent-rgb),0.6)' }}>
             {lang === 'es' ? '← Volver a disponibilidad' : '← Back to availability'}
           </button>
         </div>
@@ -141,12 +141,12 @@ export default function ComparePage() {
 
         {/* ── Header ── */}
         <div className="flex-shrink-0 flex items-center justify-between px-6 sm:px-10 py-4"
-          style={{ borderBottom: '1px solid rgba(184,152,72,0.12)' }}>
+          style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.12)' }}>
           <button onClick={() => navigate('/availability')} data-cursor="hover"
             className="flex items-center gap-2 label-luxury transition-colors duration-300"
-            style={{ color: 'rgba(244,241,234,0.45)', fontSize: '0.6rem' }}
+            style={{ color: 'rgba(var(--color-text-rgb),0.45)', fontSize: '0.6rem' }}
             onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-            onMouseLeave={e => e.currentTarget.style.color = 'rgba(244,241,234,0.45)'}>
+            onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.45)'}>
             <ChevronLeft size={14} />
             {lang === 'es' ? 'Disponibilidad' : 'Availability'}
           </button>
@@ -157,18 +157,18 @@ export default function ComparePage() {
             {ids.length >= 2 && (
               <button onClick={handleShare} data-cursor="hover"
                 className="flex items-center gap-1.5 label-luxury transition-colors duration-300"
-                style={{ fontSize: '0.55rem', color: shareDone ? 'var(--color-accent)' : 'rgba(244,241,234,0.45)' }}
+                style={{ fontSize: '0.55rem', color: shareDone ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.45)' }}
                 onMouseEnter={e => !shareDone && (e.currentTarget.style.color = 'var(--color-accent)')}
-                onMouseLeave={e => !shareDone && (e.currentTarget.style.color = 'rgba(244,241,234,0.45)')}>
+                onMouseLeave={e => !shareDone && (e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.45)')}>
                 {shareDone ? <Check size={12} /> : <Share2 size={12} />}
                 {shareDone ? (lang === 'es' ? 'Copiado' : 'Copied') : (lang === 'es' ? 'Compartir' : 'Share')}
               </button>
             )}
             <button onClick={toggle} data-cursor="hover"
               className="flex items-center gap-2 label-luxury" style={{ fontSize: '0.6rem' }}>
-              <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>ES</span>
+              <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>ES</span>
               <span style={{ color: 'var(--color-accent)' }}>|</span>
-              <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>EN</span>
+              <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>EN</span>
             </button>
           </div>
         </div>
@@ -184,15 +184,15 @@ export default function ComparePage() {
                   style={{ fontSize: 'clamp(1rem, 2.5vw, 1.4rem)', letterSpacing: '0.1em' }}>
                   {lang === 'es' ? 'COMPARADOR' : 'COMPARATOR'}
                 </h2>
-                <p className="label-luxury mt-1" style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.5)' }}>
+                <p className="label-luxury mt-1" style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.5)' }}>
                   {nCols} {lang === 'es' ? 'unidades seleccionadas' : 'units selected'}
                 </p>
               </motion.div>
               <button onClick={clear} data-cursor="hover"
                 className="flex items-center gap-1.5 label-luxury transition-colors duration-200"
-                style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.4)' }}
+                style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.4)' }}
                 onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-                onMouseLeave={e => e.currentTarget.style.color = 'rgba(184,152,72,0.4)'}>
+                onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-accent-rgb),0.4)'}>
                 <X size={10} />
                 {lang === 'es' ? 'Limpiar todo' : 'Clear all'}
               </button>
@@ -211,24 +211,24 @@ export default function ComparePage() {
                       <motion.div key={unit.id}
                         initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.07 }}
-                        style={{ border: '1px solid rgba(184,152,72,0.15)' }}>
+                        style={{ border: '1px solid rgba(var(--color-accent-rgb),0.15)' }}>
                         {/* Image */}
-                        <div className="relative overflow-hidden" style={{ height: mob ? 90 : 130, backgroundColor: '#0d1117' }}>
+                        <div className="relative overflow-hidden" style={{ height: mob ? 90 : 130, backgroundColor: 'var(--color-bg-deep)' }}>
                           {unit.hero_image
                             ? <img src={unit.hero_image} alt={unit.name}
                                 className="w-full h-full object-cover"
                                 style={{ opacity: unit.status === 'sold' ? 0.3 : 0.85 }} />
                             : <div className="w-full h-full flex items-center justify-center">
-                                <span className="label-luxury" style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.2)' }}>—</span>
+                                <span className="label-luxury" style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.2)' }}>—</span>
                               </div>
                           }
                           {/* Remove */}
                           <button onClick={() => remove(unit.id)} data-cursor="hover"
                             className="absolute top-2 right-2 flex items-center justify-center transition-colors duration-200"
-                            style={{ width: 22, height: 22, backgroundColor: 'rgba(13,17,23,0.8)', backdropFilter: 'blur(8px)' }}
+                            style={{ width: 22, height: 22, backgroundColor: 'rgba(var(--color-bg-deepest-rgb),0.8)', backdropFilter: 'blur(8px)' }}
                             onMouseEnter={e => e.currentTarget.style.backgroundColor = 'rgba(200,50,50,0.45)'}
-                            onMouseLeave={e => e.currentTarget.style.backgroundColor = 'rgba(13,17,23,0.8)'}>
-                            <X size={10} style={{ color: 'rgba(244,241,234,0.5)' }} />
+                            onMouseLeave={e => e.currentTarget.style.backgroundColor = 'rgba(var(--color-bg-deepest-rgb),0.8)'}>
+                            <X size={10} style={{ color: 'rgba(var(--color-text-rgb),0.5)' }} />
                           </button>
                           {/* Status badge */}
                           <div className="absolute bottom-2 left-2">
@@ -244,7 +244,7 @@ export default function ComparePage() {
                           <p className="display-heading text-text" style={{ fontSize: mob ? '0.68rem' : '0.85rem', letterSpacing: '0.08em' }}>
                             {unit.name}
                           </p>
-                          <p className="label-luxury mt-0.5" style={{ fontSize: mob ? '0.4rem' : '0.45rem', color: 'rgba(184,152,72,0.5)' }}>
+                          <p className="label-luxury mt-0.5" style={{ fontSize: mob ? '0.4rem' : '0.45rem', color: 'rgba(var(--color-accent-rgb),0.5)' }}>
                             {unit.typology}
                           </p>
                         </div>
@@ -261,14 +261,14 @@ export default function ComparePage() {
                     <div key={row.key} className="grid"
                       style={{
                         gridTemplateColumns: gridCols,
-                        backgroundColor: rowIdx % 2 === 0 ? 'rgba(184,152,72,0.02)' : 'transparent',
-                        borderBottom: '1px solid rgba(184,152,72,0.06)',
+                        backgroundColor: rowIdx % 2 === 0 ? 'rgba(var(--color-accent-rgb),0.02)' : 'transparent',
+                        borderBottom: '1px solid rgba(var(--color-accent-rgb),0.06)',
                       }}>
                       {/* Label */}
                       <div className="flex items-center"
-                        style={{ padding: mob ? '8px 6px' : '12px', borderRight: '1px solid rgba(184,152,72,0.07)' }}>
+                        style={{ padding: mob ? '8px 6px' : '12px', borderRight: '1px solid rgba(var(--color-accent-rgb),0.07)' }}>
                         <span className="label-luxury"
-                          style={{ fontSize: mob ? '0.38rem' : '0.44rem', color: 'rgba(184,152,72,0.4)', letterSpacing: mob ? '0.08em' : '0.15em' }}>
+                          style={{ fontSize: mob ? '0.38rem' : '0.44rem', color: 'rgba(var(--color-accent-rgb),0.4)', letterSpacing: mob ? '0.08em' : '0.15em' }}>
                           {lang === 'es' ? row.labelEs : row.labelEn}
                         </span>
                       </div>
@@ -283,18 +283,18 @@ export default function ComparePage() {
                           <div key={unit.id} className="flex items-center"
                             style={{ padding: mob ? '8px 6px' : '12px 16px' }}
                             style={{
-                              borderRight: uIdx < nCols - 1 ? '1px solid rgba(184,152,72,0.06)' : 'none',
-                              backgroundColor: isBest ? 'rgba(184,152,72,0.07)' : 'transparent',
+                              borderRight: uIdx < nCols - 1 ? '1px solid rgba(var(--color-accent-rgb),0.06)' : 'none',
+                              backgroundColor: isBest ? 'rgba(var(--color-accent-rgb),0.07)' : 'transparent',
                             }}>
                             {isBool ? (
                               val
                                 ? <Check size={12} style={{ color: 'var(--color-accent)' }} />
-                                : <span className="label-luxury" style={{ fontSize: '0.6rem', color: 'rgba(244,241,234,0.18)' }}>—</span>
+                                : <span className="label-luxury" style={{ fontSize: '0.6rem', color: 'rgba(var(--color-text-rgb),0.18)' }}>—</span>
                             ) : (
                               <span className="label-luxury"
                                 style={{
                                   fontSize: row.key === 'price' ? (mob ? '0.55rem' : '0.72rem') : (mob ? '0.48rem' : '0.63rem'),
-                                  color: isBest ? 'var(--color-accent)' : 'rgba(244,241,234,0.6)',
+                                  color: isBest ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.6)',
                                   letterSpacing: row.key === 'price' ? '0.02em' : '0',
                                 }}>
                                 {row.format(val)}
@@ -336,9 +336,9 @@ export default function ComparePage() {
                         onClick={() => navigate(`/availability/${unit.slug}`)}
                         data-cursor="hover"
                         className="w-full label-luxury py-2.5 flex items-center justify-center gap-1 transition-all duration-300"
-                        style={{ border: '1px solid rgba(184,152,72,0.28)', color: 'rgba(184,152,72,0.55)', fontSize: '0.55rem' }}
+                        style={{ border: '1px solid rgba(var(--color-accent-rgb),0.28)', color: 'rgba(var(--color-accent-rgb),0.55)', fontSize: '0.55rem' }}
                         onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)' }}
-                        onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.28)'; e.currentTarget.style.color = 'rgba(184,152,72,0.55)' }}>
+                        onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.28)'; e.currentTarget.style.color = 'rgba(var(--color-accent-rgb),0.55)' }}>
                         {lang === 'es' ? 'Ver ficha' : 'View detail'} →
                       </button>
                     </div>

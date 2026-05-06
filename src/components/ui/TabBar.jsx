@@ -4,7 +4,7 @@ export default function TabBar({ tabs, active, onChange }) {
   return (
     <div
       className="flex items-center gap-4 sm:gap-8 overflow-x-auto"
-      style={{ borderBottom: '1px solid rgba(184,152,72,0.15)', WebkitOverflowScrolling: 'touch' }}
+      style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.15)', WebkitOverflowScrolling: 'touch' }}
     >
       {tabs.map(({ id, label }) => (
         <button

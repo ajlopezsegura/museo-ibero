@@ -30,7 +30,7 @@ export default function App() {
         style={{ backgroundColor: 'var(--color-bg)' }}>
         <div className="flex flex-col items-center gap-4">
           <div style={{
-            width: 32, height: 32, border: '1px solid rgba(184,152,72,0.3)',
+            width: 32, height: 32, border: '1px solid rgba(var(--color-accent-rgb),0.3)',
             borderTopColor: 'var(--color-accent)', borderRadius: '50%',
             animation: 'spin 1s linear infinite',
           }} />
@@ -51,7 +51,7 @@ export default function App() {
             className="fixed inset-0 flex items-center justify-center"
             style={{ backgroundColor: 'var(--color-bg)' }}>
             <div style={{
-              width: 24, height: 24, border: '1px solid rgba(184,152,72,0.3)',
+              width: 24, height: 24, border: '1px solid rgba(var(--color-accent-rgb),0.3)',
               borderTopColor: 'var(--color-accent)', borderRadius: '50%',
               animation: 'spin 1s linear infinite',
             }} />

@@ -7,7 +7,7 @@ import {
 } from './insights'
 
 // ─── Design tokens ───────────────────────────────────────────
-const ACCENT     = '#B89848'
+const ACCENT     = 'var(--color-accent)'
 const COLD       = 'rgba(140,180,255,0.65)'
 const GREEN      = 'rgba(91,168,120,0.85)'
 const RED        = 'rgba(210,90,90,0.85)'
@@ -18,8 +18,8 @@ function Card({ children, style }) {
   return (
     <div style={{
       padding: '16px 18px',
-      border: '1px solid rgba(184,152,72,0.1)',
-      background: 'rgba(184,152,72,0.02)',
+      border: '1px solid rgba(var(--color-accent-rgb),0.1)',
+      background: 'rgba(var(--color-accent-rgb),0.02)',
       ...style,
     }}>
       {children}
@@ -29,7 +29,7 @@ function Card({ children, style }) {
 
 function SectionLabel({ children }) {
   return (
-    <div style={{ fontSize: '0.48rem', letterSpacing: '0.2em', color: 'rgba(184,152,72,0.6)', marginBottom: 14 }}>
+    <div style={{ fontSize: '0.48rem', letterSpacing: '0.2em', color: 'rgba(var(--color-accent-rgb),0.6)', marginBottom: 14 }}>
       {children}
     </div>
   )
@@ -42,16 +42,16 @@ function HighlightCard({ label, value, sub, accent, emptyText, prominent }) {
   const bgAlpha      = prominent ? '14' : '0D'
   return (
     <Card style={{
-      borderColor: accent ? `${accent}${borderAlpha}` : 'rgba(184,152,72,0.1)',
-      background: accent ? `${accent}${bgAlpha}` : 'rgba(184,152,72,0.02)',
+      borderColor: accent ? `${accent}${borderAlpha}` : 'rgba(var(--color-accent-rgb),0.1)',
+      background: accent ? `${accent}${bgAlpha}` : 'rgba(var(--color-accent-rgb),0.02)',
       display: 'flex', flexDirection: 'column', gap: 8,
       ...(prominent ? { borderWidth: '1px', outline: `1px solid ${accent}22`, outlineOffset: -4 } : {}),
     }}>
-      <div style={{ fontSize: '0.48rem', letterSpacing: '0.18em', color: accent ?? 'rgba(184,152,72,0.6)' }}>
+      <div style={{ fontSize: '0.48rem', letterSpacing: '0.18em', color: accent ?? 'rgba(var(--color-accent-rgb),0.6)' }}>
         {label}
       </div>
       {isEmpty ? (
-        <div style={{ fontSize: '0.62rem', color: 'rgba(244,241,234,0.3)', lineHeight: 1.55 }}>
+        <div style={{ fontSize: '0.62rem', color: 'rgba(var(--color-text-rgb),0.3)', lineHeight: 1.55 }}>
           {emptyText ?? 'Sin datos suficientes aún.'}
         </div>
       ) : (
@@ -60,7 +60,7 @@ function HighlightCard({ label, value, sub, accent, emptyText, prominent }) {
             <div style={{
               fontSize: prominent ? '0.82rem' : '1.2rem',
               fontWeight: 400,
-              color: 'rgba(244,241,234,0.95)',
+              color: 'rgba(var(--color-text-rgb),0.95)',
               letterSpacing: '-0.005em',
               lineHeight: prominent ? 1.45 : 1.15,
             }}>
@@ -70,7 +70,7 @@ function HighlightCard({ label, value, sub, accent, emptyText, prominent }) {
           {sub && (
             <div style={{
               fontSize: value ? '0.58rem' : '0.82rem',
-              color: value ? 'rgba(244,241,234,0.6)' : 'rgba(244,241,234,0.95)',
+              color: value ? 'rgba(var(--color-text-rgb),0.6)' : 'rgba(var(--color-text-rgb),0.95)',
               lineHeight: value ? 1.55 : 1.5,
               fontWeight: value ? 400 : 400,
               letterSpacing: value ? '0.01em' : '-0.005em',
@@ -90,7 +90,7 @@ function DropoffValue({ transition, pct }) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
       <div style={{
         fontSize: '0.95rem', fontWeight: 400,
-        color: 'rgba(244,241,234,0.95)',
+        color: 'rgba(var(--color-text-rgb),0.95)',
         letterSpacing: '-0.005em', lineHeight: 1.2,
       }}>
         {transition}
@@ -105,8 +105,8 @@ function DropoffValue({ transition, pct }) {
 // ─── Reading of the week ─────────────────────────────────────
 function ReadingPanel({ reading }) {
   const blocks = [
-    { label: 'Qué está pasando',  text: reading.quePasa,      color: 'rgba(244,241,234,0.82)' },
-    { label: 'Qué significa',     text: reading.queSignifica, color: 'rgba(184,152,72,0.9)'   },
+    { label: 'Qué está pasando',  text: reading.quePasa,      color: 'rgba(var(--color-text-rgb),0.82)' },
+    { label: 'Qué significa',     text: reading.queSignifica, color: 'rgba(var(--color-accent-rgb),0.9)'   },
     { label: 'Qué harías ahora',  text: reading.queHarias,    color: GREEN                    },
   ]
   return (
@@ -117,9 +117,9 @@ function ReadingPanel({ reading }) {
           <div key={b.label} style={{
             paddingLeft: i > 0 ? 20 : 0,
             paddingRight: i < blocks.length - 1 ? 20 : 0,
-            borderLeft: i > 0 ? '1px solid rgba(184,152,72,0.12)' : 'none',
+            borderLeft: i > 0 ? '1px solid rgba(var(--color-accent-rgb),0.12)' : 'none',
           }}>
-            <div style={{ fontSize: '0.48rem', letterSpacing: '0.16em', color: 'rgba(184,152,72,0.6)', marginBottom: 10 }}>
+            <div style={{ fontSize: '0.48rem', letterSpacing: '0.16em', color: 'rgba(var(--color-accent-rgb),0.6)', marginBottom: 10 }}>
               {b.label.toUpperCase()}
             </div>
             <div style={{ fontSize: '0.7rem', color: b.color, lineHeight: 1.7 }}>
@@ -140,7 +140,7 @@ function UnitRanking({ unitScores }) {
     <Card>
       <SectionLabel>RANKING DE INTERÉS POR VIVIENDA</SectionLabel>
       {top.length === 0 ? (
-        <div style={{ fontSize: '0.62rem', color: 'rgba(244,241,234,0.3)', padding: '14px 0' }}>
+        <div style={{ fontSize: '0.62rem', color: 'rgba(var(--color-text-rgb),0.3)', padding: '14px 0' }}>
           Sin datos de navegación por vivienda todavía.
         </div>
       ) : (
@@ -148,7 +148,7 @@ function UnitRanking({ unitScores }) {
           {top.map((u, i) => (
             <div key={u.unitId} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               <div style={{
-                fontSize: '0.52rem', color: 'rgba(184,152,72,0.45)',
+                fontSize: '0.52rem', color: 'rgba(var(--color-accent-rgb),0.45)',
                 width: 14, flexShrink: 0, textAlign: 'right',
               }}>
                 {i + 1}
@@ -157,30 +157,30 @@ function UnitRanking({ unitScores }) {
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: 6 }}>
                   <span style={{
                     fontSize: '0.78rem', fontWeight: i === 0 ? 500 : 400,
-                    color: i === 0 ? 'rgba(244,241,234,0.95)' : 'rgba(244,241,234,0.8)',
+                    color: i === 0 ? 'rgba(var(--color-text-rgb),0.95)' : 'rgba(var(--color-text-rgb),0.8)',
                     letterSpacing: '0.02em',
                   }}>
                     Vivienda {u.unitId}
                   </span>
                   <span style={{
-                    fontSize: '0.58rem', color: 'rgba(244,241,234,0.5)',
+                    fontSize: '0.58rem', color: 'rgba(var(--color-text-rgb),0.5)',
                     letterSpacing: '0.02em', lineHeight: 1.45,
                   }}>
                     {unitReasonText(u)}
                   </span>
                 </div>
-                <div style={{ height: 3, background: 'rgba(184,152,72,0.08)' }}>
+                <div style={{ height: 3, background: 'rgba(var(--color-accent-rgb),0.08)' }}>
                   <div style={{
                     height: '100%',
                     width: `${(u.score / maxScore) * 100}%`,
-                    background: i === 0 ? ACCENT : `rgba(184,152,72,${0.55 - i * 0.08})`,
+                    background: i === 0 ? ACCENT : `rgba(var(--color-accent-rgb),${0.55 - i * 0.08})`,
                     transition: 'width 0.6s ease',
                   }} />
                 </div>
               </div>
               <div style={{
                 fontSize: '0.72rem', fontWeight: 400,
-                color: i === 0 ? ACCENT : 'rgba(184,152,72,0.7)',
+                color: i === 0 ? ACCENT : 'rgba(var(--color-accent-rgb),0.7)',
                 letterSpacing: '-0.005em',
                 flexShrink: 0, width: 28, textAlign: 'right',
               }}>
@@ -211,24 +211,24 @@ function CompactFunnel({ funnel, dropoff }) {
           return (
             <div key={step.key} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <div style={{
-                fontSize: '0.52rem', color: isWeak ? RED : 'rgba(244,241,234,0.45)',
+                fontSize: '0.52rem', color: isWeak ? RED : 'rgba(var(--color-text-rgb),0.45)',
                 width: 124, flexShrink: 0, letterSpacing: '0.04em',
               }}>
                 {step.label}
               </div>
-              <div style={{ flex: 1, height: 14, background: 'rgba(184,152,72,0.06)', position: 'relative', overflow: 'hidden' }}>
+              <div style={{ flex: 1, height: 14, background: 'rgba(var(--color-accent-rgb),0.06)', position: 'relative', overflow: 'hidden' }}>
                 <div style={{
                   position: 'absolute', left: 0, top: 0, bottom: 0,
                   width: max > 0 ? `${(step.count / max) * 100}%` : '0%',
                   background: isWeak
                     ? 'rgba(210,90,90,0.4)'
-                    : i === 0 ? ACCENT : `rgba(184,152,72,${0.6 - i * 0.07})`,
+                    : i === 0 ? ACCENT : `rgba(var(--color-accent-rgb),${0.6 - i * 0.07})`,
                   transition: 'width 0.5s ease',
                 }} />
                 <span style={{
                   position: 'absolute', left: 8, top: 0, bottom: 0,
                   display: 'flex', alignItems: 'center',
-                  fontSize: '0.52rem', color: 'rgba(244,241,234,0.85)',
+                  fontSize: '0.52rem', color: 'rgba(var(--color-text-rgb),0.85)',
                 }}>
                   {step.count} · {step.pct}%
                 </span>
@@ -237,7 +237,7 @@ function CompactFunnel({ funnel, dropoff }) {
                 <div style={{
                   width: 38, textAlign: 'right', flexShrink: 0,
                   fontSize: '0.5rem',
-                  color: isWeak ? RED : isGood ? GREEN : 'rgba(244,241,234,0.3)',
+                  color: isWeak ? RED : isGood ? GREEN : 'rgba(var(--color-text-rgb),0.3)',
                 }}>
                   {step.drop > 0 ? `−${step.drop}%` : ''}
                 </div>
@@ -248,13 +248,13 @@ function CompactFunnel({ funnel, dropoff }) {
       </div>
       {dropoff && (
         <div style={{
-          marginTop: 14, paddingTop: 12, borderTop: '1px solid rgba(184,152,72,0.12)',
+          marginTop: 14, paddingTop: 12, borderTop: '1px solid rgba(var(--color-accent-rgb),0.12)',
           display: 'flex', flexDirection: 'column', gap: 4,
         }}>
           <div style={{ fontSize: '0.46rem', letterSpacing: '0.16em', color: RED }}>
             PRINCIPAL FUGA
           </div>
-          <div style={{ fontSize: '0.68rem', color: 'rgba(244,241,234,0.85)', letterSpacing: '0.02em', lineHeight: 1.5 }}>
+          <div style={{ fontSize: '0.68rem', color: 'rgba(var(--color-text-rgb),0.85)', letterSpacing: '0.02em', lineHeight: 1.5 }}>
             {dropoff.transition} · {dropoff.sub}
           </div>
         </div>
@@ -332,12 +332,12 @@ export default function OverviewTab({ leads, sessions, mob }) {
           <SectionLabel>LECTURA DE LA SEMANA</SectionLabel>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             {[
-              { label: 'QUÉ ESTÁ PASANDO', text: reading.quePasa,      color: 'rgba(244,241,234,0.82)' },
-              { label: 'QUÉ SIGNIFICA',    text: reading.queSignifica, color: 'rgba(184,152,72,0.9)'   },
+              { label: 'QUÉ ESTÁ PASANDO', text: reading.quePasa,      color: 'rgba(var(--color-text-rgb),0.82)' },
+              { label: 'QUÉ SIGNIFICA',    text: reading.queSignifica, color: 'rgba(var(--color-accent-rgb),0.9)'   },
               { label: 'QUÉ HARÍAS AHORA', text: reading.queHarias,    color: GREEN                    },
             ].map(b => (
               <div key={b.label}>
-                <div style={{ fontSize: '0.46rem', letterSpacing: '0.14em', color: 'rgba(184,152,72,0.6)', marginBottom: 6 }}>{b.label}</div>
+                <div style={{ fontSize: '0.46rem', letterSpacing: '0.14em', color: 'rgba(var(--color-accent-rgb),0.6)', marginBottom: 6 }}>{b.label}</div>
                 <div style={{ fontSize: '0.68rem', color: b.color, lineHeight: 1.65 }}>{b.text}</div>
               </div>
             ))}

@@ -61,7 +61,7 @@ function PixelStreamingPlaceholder({ activeRoom, imgIndex, timeOverlay, override
   }
 
   return (
-    <div className="absolute inset-0" style={{ backgroundColor: '#0d1117' }}>
+    <div className="absolute inset-0" style={{ backgroundColor: 'var(--color-bg-deep)' }}>
       <AnimatePresence mode="wait">
         <motion.img key={src} src={src} alt="" onError={handleErr}
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -136,7 +136,7 @@ export default function ImmersionPage() {
 
   return (
     <PageTransition>
-      <div className="absolute inset-0 overflow-hidden" style={{ backgroundColor: '#0d1117' }}>
+      <div className="absolute inset-0 overflow-hidden" style={{ backgroundColor: 'var(--color-bg-deep)' }}>
 
         {/* ── Loading screen ── */}
         <AnimatePresence>
@@ -157,13 +157,13 @@ export default function ImmersionPage() {
                 </span>
               </motion.div>
               {/* Progress bar */}
-              <motion.div className="relative overflow-hidden" style={{ width: 160, height: 1, backgroundColor: 'rgba(184,152,72,0.2)' }}>
+              <motion.div className="relative overflow-hidden" style={{ width: 160, height: 1, backgroundColor: 'rgba(var(--color-accent-rgb),0.2)' }}>
                 <motion.div
                   initial={{ x: '-100%' }} animate={{ x: '0%' }}
                   transition={{ duration: 1.8, ease: 'easeInOut' }}
                   className="absolute inset-0" style={{ backgroundColor: 'var(--color-accent)' }} />
               </motion.div>
-              <p className="label-luxury" style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.45)', letterSpacing: '0.2em' }}>
+              <p className="label-luxury" style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.45)', letterSpacing: '0.2em' }}>
                 {lang === 'es' ? 'CARGANDO EXPERIENCIA' : 'LOADING EXPERIENCE'}
               </p>
             </motion.div>
@@ -175,7 +175,7 @@ export default function ImmersionPage() {
 
         {/* Dark vignette */}
         <div className="absolute inset-0 pointer-events-none"
-          style={{ background: 'linear-gradient(to bottom, rgba(13,17,23,0.65) 0%, transparent 25%, transparent 70%, rgba(13,17,23,0.75) 100%)' }} />
+          style={{ background: 'linear-gradient(to bottom, rgba(var(--color-overlay-rgb),0.65) 0%, transparent 25%, transparent 70%, rgba(var(--color-overlay-rgb),0.75) 100%)' }} />
 
         {/* ── Image nav (manual prev/next with counter) ── */}
         {(() => {
@@ -186,10 +186,10 @@ export default function ImmersionPage() {
           const arrowStyle = {
             width: 30, height: 30,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            backgroundColor: 'rgba(13,17,23,0.5)',
-            border: '1px solid rgba(184,152,72,0.18)',
+            backgroundColor: 'rgba(var(--color-bg-deepest-rgb),0.5)',
+            border: '1px solid rgba(var(--color-accent-rgb),0.18)',
             backdropFilter: 'blur(8px)',
-            color: 'rgba(244,241,234,0.55)',
+            color: 'rgba(var(--color-text-rgb),0.55)',
             transition: 'all 0.25s ease',
           }
           return (
@@ -201,16 +201,16 @@ export default function ImmersionPage() {
               <button onClick={goPrev} data-cursor="hover" aria-label="Previous image"
                 style={arrowStyle}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)' }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.18)'; e.currentTarget.style.color = 'rgba(244,241,234,0.55)' }}>
+                onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.18)'; e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.55)' }}>
                 <ChevronLeft size={14} strokeWidth={1.5} />
               </button>
-              <span className="label-luxury" style={{ fontSize: '0.48rem', color: 'rgba(184,152,72,0.6)', letterSpacing: '0.2em', minWidth: 36, textAlign: 'center' }}>
+              <span className="label-luxury" style={{ fontSize: '0.48rem', color: 'rgba(var(--color-accent-rgb),0.6)', letterSpacing: '0.2em', minWidth: 36, textAlign: 'center' }}>
                 {String(imgIndex + 1).padStart(2, '0')} / {String(imgs.length).padStart(2, '0')}
               </span>
               <button onClick={goNext} data-cursor="hover" aria-label="Next image"
                 style={arrowStyle}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)' }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.18)'; e.currentTarget.style.color = 'rgba(244,241,234,0.55)' }}>
+                onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.18)'; e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.55)' }}>
                 <ChevronRight size={14} strokeWidth={1.5} />
               </button>
             </div>
@@ -228,9 +228,9 @@ export default function ImmersionPage() {
           }}>
           <button onClick={() => navigate(`/availability/${unit.slug}`)} data-cursor="hover"
             className="flex items-center gap-1.5 label-luxury transition-all duration-300"
-            style={{ color: 'rgba(244,241,234,0.5)', fontSize: '0.58rem', justifySelf: 'start' }}
+            style={{ color: 'rgba(var(--color-text-rgb),0.5)', fontSize: '0.58rem', justifySelf: 'start' }}
             onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-            onMouseLeave={e => e.currentTarget.style.color = 'rgba(244,241,234,0.5)'}>
+            onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.5)'}>
             <ChevronLeft size={13} />
             {lang === 'es' ? 'Volver' : 'Back'}
           </button>
@@ -250,18 +250,18 @@ export default function ImmersionPage() {
           <div className="flex items-center" style={{ gap: mob ? 8 : 12, justifySelf: 'end' }}>
             <button onClick={toggle} data-cursor="hover"
               className="flex items-center gap-1.5 label-luxury"
-              style={{ fontSize: mob ? '0.52rem' : '0.58rem', backgroundColor: 'rgba(13,17,23,0.5)', backdropFilter: 'blur(8px)', padding: mob ? '0.35rem 0.55rem' : '0.4rem 0.75rem' }}>
-              <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>ES</span>
+              style={{ fontSize: mob ? '0.52rem' : '0.58rem', backgroundColor: 'rgba(var(--color-bg-deepest-rgb),0.5)', backdropFilter: 'blur(8px)', padding: mob ? '0.35rem 0.55rem' : '0.4rem 0.75rem' }}>
+              <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>ES</span>
               <span style={{ color: 'var(--color-accent)' }}>|</span>
-              <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>EN</span>
+              <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>EN</span>
             </button>
             <button onClick={() => { localStorage.setItem('tvbs_selection', JSON.stringify({ unitId: unit.id, materials: selected })); navigate('/decision') }} data-cursor="hover"
               className="label-luxury transition-all duration-300"
               style={{ border: '1px solid var(--color-accent)', color: 'var(--color-accent)', fontSize: '0.58rem',
-                backgroundColor: 'rgba(26,33,48,0.5)', backdropFilter: 'blur(8px)',
+                backgroundColor: 'rgba(var(--color-bg-deep-rgb),0.5)', backdropFilter: 'blur(8px)',
                 padding: mob ? '0.4rem 0.65rem' : '0.5rem 1.25rem', minHeight: mob ? 32 : 36 }}
-              onMouseEnter={e => e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.14)'}
-              onMouseLeave={e => e.currentTarget.style.backgroundColor = 'rgba(26,33,48,0.5)'}>
+              onMouseEnter={e => e.currentTarget.style.backgroundColor = 'rgba(var(--color-accent-rgb),0.14)'}
+              onMouseLeave={e => e.currentTarget.style.backgroundColor = 'rgba(var(--color-bg-deep-rgb),0.5)'}>
               {mob ? '→' : (lang === 'es' ? 'Reservar →' : 'Reserve →')}
             </button>
           </div>
@@ -282,10 +282,10 @@ export default function ImmersionPage() {
                   ? {
                       fontSize: '0.46rem',
                       padding: '5px 10px',
-                      color: isActive ? 'var(--color-accent)' : 'rgba(244,241,234,0.4)',
-                      backgroundColor: isActive ? 'rgba(184,152,72,0.12)' : 'rgba(13,17,23,0.5)',
+                      color: isActive ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.4)',
+                      backgroundColor: isActive ? 'rgba(var(--color-accent-rgb),0.12)' : 'rgba(var(--color-bg-deepest-rgb),0.5)',
                       backdropFilter: 'blur(8px)',
-                      border: `1px solid ${isActive ? 'rgba(184,152,72,0.4)' : 'rgba(184,152,72,0.1)'}`,
+                      border: `1px solid ${isActive ? 'rgba(var(--color-accent-rgb),0.4)' : 'rgba(var(--color-accent-rgb),0.1)'}`,
                       whiteSpace: 'nowrap',
                     }
                   : {
@@ -293,9 +293,9 @@ export default function ImmersionPage() {
                       padding: '8px 12px',
                       paddingLeft: '0.75rem',
                       textAlign: 'left',
-                      borderLeft: `2px solid ${isActive ? 'var(--color-accent)' : 'rgba(184,152,72,0.2)'}`,
-                      color: isActive ? 'var(--color-accent)' : 'rgba(244,241,234,0.35)',
-                      backgroundColor: isActive ? 'rgba(184,152,72,0.06)' : 'transparent',
+                      borderLeft: `2px solid ${isActive ? 'var(--color-accent)' : 'rgba(var(--color-accent-rgb),0.2)'}`,
+                      color: isActive ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.35)',
+                      backgroundColor: isActive ? 'rgba(var(--color-accent-rgb),0.06)' : 'transparent',
                     }
                 }>
                 {lang === 'es' ? room.es : room.en}
@@ -320,21 +320,21 @@ export default function ImmersionPage() {
                   ? {
                       flexDirection: 'column', gap: 0,
                       padding: '5px 7px',
-                      border: `1px solid ${isActive ? 'rgba(184,152,72,0.5)' : 'rgba(184,152,72,0.1)'}`,
-                      backgroundColor: isActive ? 'rgba(184,152,72,0.1)' : 'rgba(13,17,23,0.5)',
+                      border: `1px solid ${isActive ? 'rgba(var(--color-accent-rgb),0.5)' : 'rgba(var(--color-accent-rgb),0.1)'}`,
+                      backgroundColor: isActive ? 'rgba(var(--color-accent-rgb),0.1)' : 'rgba(var(--color-bg-deepest-rgb),0.5)',
                       backdropFilter: 'blur(8px)',
                     }
                   : {
                       flexDirection: 'column', gap: 4,
                       padding: '8px',
-                      border: `1px solid ${isActive ? 'rgba(184,152,72,0.5)' : 'rgba(184,152,72,0.12)'}`,
-                      backgroundColor: isActive ? 'rgba(184,152,72,0.08)' : 'rgba(13,17,23,0.4)',
+                      border: `1px solid ${isActive ? 'rgba(var(--color-accent-rgb),0.5)' : 'rgba(var(--color-accent-rgb),0.12)'}`,
+                      backgroundColor: isActive ? 'rgba(var(--color-accent-rgb),0.08)' : 'rgba(var(--color-bg-deepest-rgb),0.4)',
                       backdropFilter: 'blur(8px)',
                     }
                 }>
-                <Icon size={mob ? 11 : 13} color={isActive ? 'var(--color-accent)' : 'rgba(244,241,234,0.35)'} strokeWidth={1.5} />
+                <Icon size={mob ? 11 : 13} color={isActive ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.35)'} strokeWidth={1.5} />
                 {!mob && (
-                  <span className="label-luxury" style={{ fontSize: '0.42rem', color: isActive ? 'var(--color-accent)' : 'rgba(244,241,234,0.3)' }}>
+                  <span className="label-luxury" style={{ fontSize: '0.42rem', color: isActive ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.3)' }}>
                     {lang === 'es' ? t.es : t.en}
                   </span>
                 )}
@@ -354,16 +354,16 @@ export default function ImmersionPage() {
             data-cursor="hover"
             className="flex items-center justify-center gap-2 label-luxury transition-all duration-300"
             style={{
-              border: '1px solid rgba(184,152,72,0.5)', color: 'var(--color-accent)',
+              border: '1px solid rgba(var(--color-accent-rgb),0.5)', color: 'var(--color-accent)',
               fontSize: mob ? '0.52rem' : '0.58rem',
-              backgroundColor: 'rgba(13,17,23,0.55)', backdropFilter: 'blur(10px)',
+              backgroundColor: 'rgba(var(--color-bg-deepest-rgb),0.55)', backdropFilter: 'blur(10px)',
               padding: mob ? '10px 12px' : '10px 16px',
               minHeight: mob ? 36 : 40,
               flex: mob ? 1 : 'none',
               justifySelf: mob ? undefined : 'start',
             }}
-            onMouseEnter={e => e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.1)'}
-            onMouseLeave={e => e.currentTarget.style.backgroundColor = 'rgba(13,17,23,0.55)'}>
+            onMouseEnter={e => e.currentTarget.style.backgroundColor = 'rgba(var(--color-accent-rgb),0.1)'}
+            onMouseLeave={e => e.currentTarget.style.backgroundColor = 'rgba(var(--color-bg-deepest-rgb),0.55)'}>
             {mob
               ? (lang === 'es' ? 'Experiencia' : 'Experience')
               : (lang === 'es' ? 'Empezar experiencia' : 'Start experience')}
@@ -373,15 +373,15 @@ export default function ImmersionPage() {
           <button onClick={() => setPanelOpen(true)} data-cursor="hover"
             className="flex items-center justify-center gap-2 label-luxury transition-all duration-300"
             style={{
-              border: '1px solid rgba(184,152,72,0.3)', color: 'rgba(244,241,234,0.65)',
+              border: '1px solid rgba(var(--color-accent-rgb),0.3)', color: 'rgba(var(--color-text-rgb),0.65)',
               fontSize: mob ? '0.52rem' : '0.58rem',
-              backgroundColor: 'rgba(13,17,23,0.55)', backdropFilter: 'blur(10px)',
+              backgroundColor: 'rgba(var(--color-bg-deepest-rgb),0.55)', backdropFilter: 'blur(10px)',
               padding: mob ? '10px 12px' : '10px 16px',
               minHeight: mob ? 36 : 40,
               flex: mob ? 1 : 'none',
             }}
             onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--color-accent)'}
-            onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(184,152,72,0.3)'}>
+            onMouseLeave={e => e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.3)'}>
             <Sliders size={12} />
             {lang === 'es' ? 'Materiales' : 'Materials'}
           </button>
@@ -393,9 +393,9 @@ export default function ImmersionPage() {
                 backgroundColor: activeKitchenMat.swatch,
                 backgroundImage: activeKitchenMat.texture ? `url(${activeKitchenMat.texture})` : undefined,
                 backgroundSize: 'cover', backgroundPosition: 'center',
-                border: '1px solid rgba(244,241,234,0.2)',
+                border: '1px solid rgba(var(--color-text-rgb),0.2)',
               }} />
-              <span className="label-luxury" style={{ fontSize: '0.48rem', color: 'rgba(244,241,234,0.4)' }}>
+              <span className="label-luxury" style={{ fontSize: '0.48rem', color: 'rgba(var(--color-text-rgb),0.4)' }}>
                 {lang === 'es' ? activeKitchenMat.label : activeKitchenMat.labelEN}
               </span>
             </div>
@@ -409,13 +409,13 @@ export default function ImmersionPage() {
               initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
               className="absolute inset-0 z-50 flex items-center justify-center"
-              style={{ backgroundColor: 'rgba(8,11,16,0.98)', backdropFilter: 'blur(12px)' }}
+              style={{ backgroundColor: 'rgba(var(--color-bg-deepest-rgb),0.98)', backdropFilter: 'blur(12px)' }}
               onClick={() => setVideoOpen(false)}>
               <button onClick={() => setVideoOpen(false)} data-cursor="hover"
                 className="absolute top-5 right-5 z-10 flex items-center gap-2 label-luxury transition-colors duration-200"
-                style={{ color: 'rgba(244,241,234,0.5)', fontSize: '0.58rem', letterSpacing: '0.18em' }}
+                style={{ color: 'rgba(var(--color-text-rgb),0.5)', fontSize: '0.58rem', letterSpacing: '0.18em' }}
                 onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-                onMouseLeave={e => e.currentTarget.style.color = 'rgba(244,241,234,0.5)'}>
+                onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.5)'}>
                 {lang === 'es' ? 'CERRAR' : 'CLOSE'}
                 <X size={14} />
               </button>
@@ -425,7 +425,7 @@ export default function ImmersionPage() {
                   width: 'min(92vw, 1600px)',
                   aspectRatio: '16 / 9',
                   maxHeight: '86vh',
-                  boxShadow: '0 40px 120px rgba(184,152,72,0.08)',
+                  boxShadow: '0 40px 120px rgba(var(--color-accent-rgb),0.08)',
                 }}>
                 <iframe
                   src="https://www.youtube.com/embed/3uOUCQOxP_o?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&color=white&playsinline=1"
@@ -447,29 +447,29 @@ export default function ImmersionPage() {
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                 onClick={() => setPanelOpen(false)}
                 className="absolute inset-0 z-20"
-                style={{ backgroundColor: 'rgba(13,17,23,0.45)', backdropFilter: 'blur(3px)' }} />
+                style={{ backgroundColor: 'rgba(var(--color-bg-deepest-rgb),0.45)', backdropFilter: 'blur(3px)' }} />
 
               <motion.div
                 initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
                 transition={{ type: 'tween', duration: 0.35, ease: [0.43, 0.13, 0.23, 0.96] }}
                 className="absolute top-0 right-0 bottom-0 z-30 flex flex-col overflow-y-auto"
-                style={{ width: 'min(320px, 88vw)', backgroundColor: 'rgba(26,33,48,0.97)',
-                  borderLeft: '1px solid rgba(184,152,72,0.15)', backdropFilter: 'blur(16px)' }}>
+                style={{ width: 'min(320px, 88vw)', backgroundColor: 'rgba(var(--color-bg-deep-rgb),0.97)',
+                  borderLeft: '1px solid rgba(var(--color-accent-rgb),0.15)', backdropFilter: 'blur(16px)' }}>
 
                 <div className="flex items-center justify-between px-5 py-4"
-                  style={{ borderBottom: '1px solid rgba(184,152,72,0.1)' }}>
+                  style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.1)' }}>
                   <div>
                     <p className="display-heading text-text" style={{ fontSize: '0.72rem', letterSpacing: '0.12em' }}>
                       {lang === 'es' ? 'MATERIALES' : 'MATERIALS'}
                     </p>
-                    <p className="label-luxury mt-0.5" style={{ fontSize: '0.48rem', color: 'rgba(184,152,72,0.55)' }}>
+                    <p className="label-luxury mt-0.5" style={{ fontSize: '0.48rem', color: 'rgba(var(--color-accent-rgb),0.55)' }}>
                       {lang === 'es' ? 'Vivienda' : 'Unit'} {unit.id}
                     </p>
                   </div>
                   <button onClick={() => setPanelOpen(false)} data-cursor="hover"
-                    style={{ color: 'rgba(244,241,234,0.3)' }}
+                    style={{ color: 'rgba(var(--color-text-rgb),0.3)' }}
                     onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-                    onMouseLeave={e => e.currentTarget.style.color = 'rgba(244,241,234,0.3)'}>
+                    onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.3)'}>
                     <X size={15} />
                   </button>
                 </div>
@@ -488,8 +488,8 @@ export default function ImmersionPage() {
                         className="text-left transition-all duration-200"
                         style={{
                           border: '1px solid',
-                          borderColor: isSel ? 'rgba(184,152,72,0.45)' : 'rgba(184,152,72,0.1)',
-                          backgroundColor: isSel ? 'rgba(184,152,72,0.05)' : 'transparent',
+                          borderColor: isSel ? 'rgba(var(--color-accent-rgb),0.45)' : 'rgba(var(--color-accent-rgb),0.1)',
+                          backgroundColor: isSel ? 'rgba(var(--color-accent-rgb),0.05)' : 'transparent',
                           padding: '14px 14px 16px',
                         }}>
                         <div className="flex items-center gap-3 mb-2">
@@ -498,22 +498,22 @@ export default function ImmersionPage() {
                             backgroundColor: opt.swatch,
                             backgroundImage: opt.texture ? `url(${opt.texture})` : undefined,
                             backgroundSize: 'cover', backgroundPosition: 'center',
-                            border: '1px solid rgba(244,241,234,0.14)',
+                            border: '1px solid rgba(var(--color-text-rgb),0.14)',
                           }} />
                           <div className="flex-1 min-w-0">
                             {opt.collection && (
-                              <p className="label-luxury" style={{ fontSize: '0.46rem', color: 'rgba(184,152,72,0.7)', letterSpacing: '0.2em', marginBottom: 3 }}>
+                              <p className="label-luxury" style={{ fontSize: '0.46rem', color: 'rgba(var(--color-accent-rgb),0.7)', letterSpacing: '0.2em', marginBottom: 3 }}>
                                 {opt.collection.toUpperCase()}
                               </p>
                             )}
-                            <p className="label-luxury" style={{ fontSize: '0.7rem', color: isSel ? 'var(--color-text)' : 'rgba(244,241,234,0.85)', letterSpacing: '0.06em', textTransform: 'none' }}>
+                            <p className="label-luxury" style={{ fontSize: '0.7rem', color: isSel ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.85)', letterSpacing: '0.06em', textTransform: 'none' }}>
                               {lang === 'es' ? opt.label : opt.labelEN}
                             </p>
                           </div>
                           {isSel && <Check size={13} color="var(--color-accent)" />}
                         </div>
                         {description && (
-                          <p style={{ fontSize: '0.58rem', color: 'rgba(244,241,234,0.6)', lineHeight: 1.6, letterSpacing: '0.01em' }}>
+                          <p style={{ fontSize: '0.58rem', color: 'rgba(var(--color-text-rgb),0.6)', lineHeight: 1.6, letterSpacing: '0.01em' }}>
                             {description}
                           </p>
                         )}
@@ -521,7 +521,7 @@ export default function ImmersionPage() {
                           <a href={opt.source_url} target="_blank" rel="noopener noreferrer"
                             onClick={e => e.stopPropagation()}
                             className="inline-block label-luxury"
-                            style={{ marginTop: 10, fontSize: '0.46rem', color: 'rgba(184,152,72,0.7)', letterSpacing: '0.18em', borderBottom: '1px solid rgba(184,152,72,0.3)', paddingBottom: 1 }}>
+                            style={{ marginTop: 10, fontSize: '0.46rem', color: 'rgba(var(--color-accent-rgb),0.7)', letterSpacing: '0.18em', borderBottom: '1px solid rgba(var(--color-accent-rgb),0.3)', paddingBottom: 1 }}>
                             {lang === 'es' ? 'VER FICHA TÉCNICA →' : 'TECHNICAL SHEET →'}
                           </a>
                         )}
@@ -530,8 +530,8 @@ export default function ImmersionPage() {
                   })}
                 </div>
 
-                <div className="mt-auto px-5 py-5" style={{ borderTop: '1px solid rgba(184,152,72,0.1)' }}>
-                  <p className="label-luxury mb-3" style={{ fontSize: '0.48rem', color: 'rgba(184,152,72,0.4)', lineHeight: 1.6 }}>
+                <div className="mt-auto px-5 py-5" style={{ borderTop: '1px solid rgba(var(--color-accent-rgb),0.1)' }}>
+                  <p className="label-luxury mb-3" style={{ fontSize: '0.48rem', color: 'rgba(var(--color-accent-rgb),0.4)', lineHeight: 1.6 }}>
                     {lang === 'es'
                       ? 'La selección de materiales se enviará junto con tu reserva.'
                       : 'Your material selection will be sent with your reservation.'}

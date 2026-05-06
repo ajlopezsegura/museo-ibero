@@ -38,12 +38,12 @@ export default function CoverPage() {
         )}
 
         {/* Base darkening layer — always on, uniform */}
-        <div className="absolute inset-0" style={{ backgroundColor: 'rgba(10,12,18,0.35)' }} />
+        <div className="absolute inset-0" style={{ backgroundColor: 'rgba(var(--color-overlay-rgb),0.35)' }} />
 
         {/* Gradient overlay — stronger than before */}
         <div
           className="absolute inset-0"
-          style={{ background: 'linear-gradient(to bottom, rgba(10,12,18,0.30) 0%, rgba(10,12,18,0.60) 55%, rgba(10,12,18,0.90) 100%)' }}
+          style={{ background: 'linear-gradient(to bottom, rgba(var(--color-overlay-rgb),0.30) 0%, rgba(var(--color-overlay-rgb),0.60) 55%, rgba(var(--color-overlay-rgb),0.90) 100%)' }}
         />
 
         {/* Content — centered */}
@@ -96,7 +96,7 @@ export default function CoverPage() {
               style={{
                 fontSize: '0.62rem',
                 letterSpacing: '0.2em',
-                color: 'rgba(244,241,234,0.82)',
+                color: 'rgba(var(--color-text-rgb),0.82)',
               }}
             >
               {tagline}
@@ -109,7 +109,7 @@ export default function CoverPage() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 1.8 }}
             className="label-luxury mt-3"
-            style={{ fontSize: '0.58rem', letterSpacing: '0.22em', color: 'rgba(184,152,72,0.75)', fontWeight: 500 }}
+            style={{ fontSize: '0.58rem', letterSpacing: '0.22em', color: 'rgba(var(--color-accent-rgb),0.75)', fontWeight: 500 }}
           >
             {project.subtitle}
           </motion.p>
@@ -126,21 +126,21 @@ export default function CoverPage() {
               data-cursor="hover"
               className="label-luxury flex items-center gap-3 transition-all duration-500"
               style={{
-                border: '1px solid rgba(184,152,72,0.7)',
-                backgroundColor: 'rgba(184,152,72,0.10)',
+                border: '1px solid rgba(var(--color-accent-rgb),0.7)',
+                backgroundColor: 'rgba(var(--color-accent-rgb),0.10)',
                 color: 'var(--color-accent)',
                 fontSize: '0.65rem',
                 letterSpacing: '0.22em',
                 padding: '14px 36px',
               }}
               onMouseEnter={e => {
-                e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.18)'
+                e.currentTarget.style.backgroundColor = 'var(--color-accent)'
                 e.currentTarget.style.borderColor = 'var(--color-accent)'
-                e.currentTarget.style.color = '#ffffff'
+                e.currentTarget.style.color = 'var(--color-on-accent)'
               }}
               onMouseLeave={e => {
-                e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.10)'
-                e.currentTarget.style.borderColor = 'rgba(184,152,72,0.7)'
+                e.currentTarget.style.backgroundColor = 'rgba(var(--color-accent-rgb),0.10)'
+                e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.7)'
                 e.currentTarget.style.color = 'var(--color-accent)'
               }}
             >
@@ -155,16 +155,16 @@ export default function CoverPage() {
               style={{
                 background: 'none', border: 'none', cursor: 'pointer', padding: '2px 0',
                 fontSize: '0.52rem', letterSpacing: '0.2em',
-                color: 'rgba(244,241,234,0.45)',
-                borderBottom: '1px solid rgba(244,241,234,0.25)',
+                color: 'rgba(var(--color-text-rgb),0.45)',
+                borderBottom: '1px solid rgba(var(--color-text-rgb),0.25)',
               }}
               onMouseEnter={e => {
-                e.currentTarget.style.color = 'rgba(244,241,234,0.8)'
-                e.currentTarget.style.borderBottomColor = 'rgba(244,241,234,0.6)'
+                e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.8)'
+                e.currentTarget.style.borderBottomColor = 'rgba(var(--color-text-rgb),0.6)'
               }}
               onMouseLeave={e => {
-                e.currentTarget.style.color = 'rgba(244,241,234,0.45)'
-                e.currentTarget.style.borderBottomColor = 'rgba(244,241,234,0.25)'
+                e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.45)'
+                e.currentTarget.style.borderBottomColor = 'rgba(var(--color-text-rgb),0.25)'
               }}
             >
               {lang === 'es' ? 'CONTACTAR' : 'CONTACT'}

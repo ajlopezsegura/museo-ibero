@@ -48,7 +48,7 @@ export default function MaterialSelector({ materials, onSelect, disabled = false
                 className="label-luxury transition-colors duration-300"
                 style={{
                   fontSize: '0.55rem',
-                  color: isActive ? 'var(--color-gold)' : 'rgba(26,23,20,0.5)',
+                  color: isActive ? 'var(--color-gold)' : 'rgba(var(--color-bg-deepest-rgb),0.5)',
                   maxWidth: 64,
                   textAlign: 'center',
                   lineHeight: 1.4,

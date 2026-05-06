@@ -25,15 +25,15 @@ export default function DecisionPage() {
 
   const Field = ({ id, label, type = 'text', required = true }) => (
     <div className="flex flex-col gap-1.5">
-      <label className="label-luxury" style={{ fontSize: '0.52rem', color: 'rgba(184,152,72,0.6)', letterSpacing: '0.15em' }}>
+      <label className="label-luxury" style={{ fontSize: '0.52rem', color: 'rgba(var(--color-accent-rgb),0.6)', letterSpacing: '0.15em' }}>
         {label}
       </label>
       <input type={type} value={form[id]} onChange={e => setForm(f => ({ ...f, [id]: e.target.value }))}
         required={required}
         className="font-sans font-light bg-transparent outline-none w-full"
-        style={{ fontSize: '0.85rem', color: 'var(--color-text)', borderBottom: '1px solid rgba(184,152,72,0.25)', paddingBottom: '0.4rem' }}
+        style={{ fontSize: '0.85rem', color: 'var(--color-text)', borderBottom: '1px solid rgba(var(--color-accent-rgb),0.25)', paddingBottom: '0.4rem' }}
         onFocus={e => e.target.style.borderBottomColor = 'var(--color-accent)'}
-        onBlur={e => e.target.style.borderBottomColor = 'rgba(184,152,72,0.25)'}
+        onBlur={e => e.target.style.borderBottomColor = 'rgba(var(--color-accent-rgb),0.25)'}
       />
     </div>
   )
@@ -44,12 +44,12 @@ export default function DecisionPage() {
 
         {/* Header */}
         <div className="flex-shrink-0 flex items-center justify-between px-6 sm:px-10 py-4"
-          style={{ borderBottom: '1px solid rgba(184,152,72,0.12)' }}>
+          style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.12)' }}>
           <button onClick={() => navigate(unit ? `/availability/${unit.slug}` : '/availability')} data-cursor="hover"
             className="flex items-center gap-1.5 label-luxury transition-all duration-300"
-            style={{ color: 'rgba(244,241,234,0.45)', fontSize: '0.6rem' }}
+            style={{ color: 'rgba(var(--color-text-rgb),0.45)', fontSize: '0.6rem' }}
             onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-            onMouseLeave={e => e.currentTarget.style.color = 'rgba(244,241,234,0.45)'}>
+            onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.45)'}>
             <ChevronLeft size={14} />
             {lang === 'es' ? 'Volver' : 'Back'}
           </button>
@@ -57,9 +57,9 @@ export default function DecisionPage() {
           <button onClick={toggle} data-cursor="hover"
             className="flex items-center gap-2 label-luxury"
             style={{ fontSize: '0.6rem' }}>
-            <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>ES</span>
+            <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>ES</span>
             <span style={{ color: 'var(--color-accent)' }}>|</span>
-            <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>EN</span>
+            <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>EN</span>
           </button>
         </div>
 
@@ -79,10 +79,10 @@ export default function DecisionPage() {
 
             {/* Unit card */}
             <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
-              style={{ border: '1px solid rgba(184,152,72,0.2)', backgroundColor: 'rgba(184,152,72,0.03)' }}>
+              style={{ border: '1px solid rgba(var(--color-accent-rgb),0.2)', backgroundColor: 'rgba(var(--color-accent-rgb),0.03)' }}>
               <div className="flex gap-4 p-4 sm:p-5">
                 {unit?.thumbnail && (
-                  <img src={unit.thumbnail} alt="" className="w-24 h-20 sm:w-32 sm:h-24 object-contain flex-shrink-0 bg-[#0d1117]" style={{ opacity: 0.9 }} />
+                  <img src={unit.thumbnail} alt="" className="w-24 h-20 sm:w-32 sm:h-24 object-contain flex-shrink-0 bg-[var(--color-bg-deep)]" style={{ opacity: 0.9 }} />
                 )}
                 <div className="flex flex-col justify-center gap-2 flex-1 min-w-0">
                   {unit ? (
@@ -91,7 +91,7 @@ export default function DecisionPage() {
                         <span className="display-heading text-text" style={{ fontSize: 'clamp(1rem, 3vw, 1.4rem)', letterSpacing: '0.1em' }}>
                           {lang === 'es' ? 'Vivienda' : 'Unit'} {unit.id}
                         </span>
-                        <span className="label-luxury" style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.6)' }}>
+                        <span className="label-luxury" style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.6)' }}>
                           {project.name} · Marbella
                         </span>
                       </div>
@@ -103,7 +103,7 @@ export default function DecisionPage() {
                           [lang === 'es' ? 'Orientación' : 'Orientation', unit.orientation],
                         ].map(([l, v]) => (
                           <div key={l} className="flex gap-1.5">
-                            <span className="label-luxury" style={{ fontSize: '0.48rem', color: 'rgba(184,152,72,0.5)' }}>{l}</span>
+                            <span className="label-luxury" style={{ fontSize: '0.48rem', color: 'rgba(var(--color-accent-rgb),0.5)' }}>{l}</span>
                             <span className="label-luxury text-text/70" style={{ fontSize: '0.56rem' }}>{v}</span>
                           </div>
                         ))}
@@ -113,7 +113,7 @@ export default function DecisionPage() {
                       </span>
                     </>
                   ) : (
-                    <p className="label-luxury" style={{ fontSize: '0.6rem', color: 'rgba(184,152,72,0.35)' }}>
+                    <p className="label-luxury" style={{ fontSize: '0.6rem', color: 'rgba(var(--color-accent-rgb),0.35)' }}>
                       {lang === 'es' ? 'Sin vivienda seleccionada' : 'No unit selected'}
                     </p>
                   )}
@@ -123,8 +123,8 @@ export default function DecisionPage() {
               {/* Chosen materials */}
               {Object.keys(selMats).length > 0 && (
                 <div className="px-4 sm:px-5 pb-4 pt-3 flex flex-wrap gap-3"
-                  style={{ borderTop: '1px solid rgba(184,152,72,0.1)' }}>
-                  <span className="label-luxury w-full" style={{ fontSize: '0.48rem', color: 'rgba(184,152,72,0.5)', letterSpacing: '0.18em' }}>
+                  style={{ borderTop: '1px solid rgba(var(--color-accent-rgb),0.1)' }}>
+                  <span className="label-luxury w-full" style={{ fontSize: '0.48rem', color: 'rgba(var(--color-accent-rgb),0.5)', letterSpacing: '0.18em' }}>
                     {lang === 'es' ? 'MATERIALES ELEGIDOS' : 'CHOSEN MATERIALS'}
                   </span>
                   {Object.entries(selMats).map(([cat, id]) => {
@@ -132,7 +132,7 @@ export default function DecisionPage() {
                     if (!item) return null
                     return (
                       <div key={cat} className="flex items-center gap-2">
-                        <div className="w-4 h-4 flex-shrink-0" style={{ backgroundColor: item.swatch, border: '1px solid rgba(244,241,234,0.15)' }} />
+                        <div className="w-4 h-4 flex-shrink-0" style={{ backgroundColor: item.swatch, border: '1px solid rgba(var(--color-text-rgb),0.15)' }} />
                         <span className="label-luxury text-text/60" style={{ fontSize: '0.55rem' }}>
                           {lang === 'es' ? item.label : item.labelEN}
                         </span>
@@ -161,34 +161,34 @@ export default function DecisionPage() {
 
                   <button onClick={() => setMode('call')} data-cursor="hover"
                     className="w-full label-luxury py-4 flex items-center justify-center gap-2 transition-all duration-300"
-                    style={{ border: '1px solid rgba(184,152,72,0.4)', color: 'var(--color-text)', fontSize: '0.65rem', letterSpacing: '0.18em' }}
-                    onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.06)' }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.4)'; e.currentTarget.style.backgroundColor = 'transparent' }}>
+                    style={{ border: '1px solid rgba(var(--color-accent-rgb),0.4)', color: 'var(--color-text)', fontSize: '0.65rem', letterSpacing: '0.18em' }}
+                    onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.backgroundColor = 'rgba(var(--color-accent-rgb),0.06)' }}
+                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.4)'; e.currentTarget.style.backgroundColor = 'transparent' }}>
                     <CalendarDays size={14} /> {lang === 'es' ? 'AGENDAR LLAMADA' : 'SCHEDULE A CALL'}
                   </button>
 
                   <div className="flex gap-3">
                     <button onClick={() => unit && navigate(`/summary/${unit.slug}`)} data-cursor="hover"
                       className="flex-1 label-luxury py-3 flex items-center justify-center gap-2 transition-all duration-300"
-                      style={{ border: '1px solid rgba(184,152,72,0.18)', color: 'rgba(244,241,234,0.45)', fontSize: '0.58rem', opacity: unit ? 1 : 0.35 }}
-                      onMouseEnter={e => { if (unit) { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.4)'; e.currentTarget.style.color = 'var(--color-text)' } }}
-                      onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.18)'; e.currentTarget.style.color = 'rgba(244,241,234,0.45)' }}>
+                      style={{ border: '1px solid rgba(var(--color-accent-rgb),0.18)', color: 'rgba(var(--color-text-rgb),0.45)', fontSize: '0.58rem', opacity: unit ? 1 : 0.35 }}
+                      onMouseEnter={e => { if (unit) { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.4)'; e.currentTarget.style.color = 'var(--color-text)' } }}
+                      onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.18)'; e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.45)' }}>
                       <Download size={13} /> {lang === 'es' ? 'Dossier PDF' : 'PDF Dossier'}
                     </button>
                     <button data-cursor="hover"
                       className="flex-1 label-luxury py-3 flex items-center justify-center gap-2 transition-all duration-300"
-                      style={{ border: '1px solid rgba(184,152,72,0.18)', color: 'rgba(244,241,234,0.45)', fontSize: '0.58rem' }}
-                      onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.4)'; e.currentTarget.style.color = 'var(--color-text)' }}
-                      onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.18)'; e.currentTarget.style.color = 'rgba(244,241,234,0.45)' }}>
+                      style={{ border: '1px solid rgba(var(--color-accent-rgb),0.18)', color: 'rgba(var(--color-text-rgb),0.45)', fontSize: '0.58rem' }}
+                      onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.4)'; e.currentTarget.style.color = 'var(--color-text)' }}
+                      onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.18)'; e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.45)' }}>
                       <Mail size={13} /> {lang === 'es' ? 'Enviar por email' : 'Send by email'}
                     </button>
                   </div>
 
                   {/* 24h advisor note */}
                   <div className="flex items-start gap-3 px-4 py-3"
-                    style={{ backgroundColor: 'rgba(184,152,72,0.04)', border: '1px solid rgba(184,152,72,0.12)' }}>
-                    <Phone size={12} color="rgba(184,152,72,0.5)" style={{ flexShrink: 0, marginTop: 2 }} />
-                    <p className="label-luxury leading-relaxed" style={{ fontSize: '0.56rem', color: 'rgba(244,241,234,0.5)' }}>
+                    style={{ backgroundColor: 'rgba(var(--color-accent-rgb),0.04)', border: '1px solid rgba(var(--color-accent-rgb),0.12)' }}>
+                    <Phone size={12} color="rgba(var(--color-accent-rgb),0.5)" style={{ flexShrink: 0, marginTop: 2 }} />
+                    <p className="label-luxury leading-relaxed" style={{ fontSize: '0.56rem', color: 'rgba(var(--color-text-rgb),0.5)' }}>
                       {lang === 'es'
                         ? 'Un asesor se pondrá en contacto contigo en menos de 24 horas.'
                         : 'An advisor will contact you within 24 hours.'}
@@ -205,7 +205,7 @@ export default function DecisionPage() {
                   className="flex flex-col gap-5">
                   <button type="button" onClick={() => setMode(null)}
                     className="label-luxury flex items-center gap-1 self-start"
-                    style={{ color: 'rgba(184,152,72,0.5)', fontSize: '0.56rem' }}>
+                    style={{ color: 'rgba(var(--color-accent-rgb),0.5)', fontSize: '0.56rem' }}>
                     <ChevronLeft size={11} /> {lang === 'es' ? 'Volver' : 'Back'}
                   </button>
                   <p className="display-heading text-text" style={{ fontSize: '0.8rem', letterSpacing: '0.12em' }}>
@@ -233,7 +233,7 @@ export default function DecisionPage() {
                   className="flex flex-col gap-5">
                   <button type="button" onClick={() => setMode(null)}
                     className="label-luxury flex items-center gap-1 self-start"
-                    style={{ color: 'rgba(184,152,72,0.5)', fontSize: '0.56rem' }}>
+                    style={{ color: 'rgba(var(--color-accent-rgb),0.5)', fontSize: '0.56rem' }}>
                     <ChevronLeft size={11} /> {lang === 'es' ? 'Volver' : 'Back'}
                   </button>
                   <p className="display-heading text-text" style={{ fontSize: '0.8rem', letterSpacing: '0.12em' }}>
@@ -267,7 +267,7 @@ export default function DecisionPage() {
                     <p className="display-heading text-text" style={{ fontSize: 'clamp(1rem, 3vw, 1.4rem)', letterSpacing: '0.1em' }}>
                       {lang === 'es' ? 'RECIBIDO' : 'RECEIVED'}
                     </p>
-                    <p className="label-luxury" style={{ fontSize: '0.6rem', color: 'rgba(244,241,234,0.5)', lineHeight: 1.8, maxWidth: 300 }}>
+                    <p className="label-luxury" style={{ fontSize: '0.6rem', color: 'rgba(var(--color-text-rgb),0.5)', lineHeight: 1.8, maxWidth: 300 }}>
                       {lang === 'es'
                         ? 'Hemos recibido tu solicitud. Un asesor se pondrá en contacto contigo en menos de 24 horas.'
                         : 'We have received your request. An advisor will contact you within 24 hours.'}
@@ -275,9 +275,9 @@ export default function DecisionPage() {
                   </div>
                   <button onClick={() => navigate('/')} data-cursor="hover"
                     className="label-luxury px-8 py-3 transition-all duration-300 mt-2"
-                    style={{ border: '1px solid rgba(184,152,72,0.35)', color: 'rgba(244,241,234,0.55)', fontSize: '0.58rem' }}
+                    style={{ border: '1px solid rgba(var(--color-accent-rgb),0.35)', color: 'rgba(var(--color-text-rgb),0.55)', fontSize: '0.58rem' }}
                     onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-text)' }}
-                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.35)'; e.currentTarget.style.color = 'rgba(244,241,234,0.55)' }}>
+                    onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.35)'; e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.55)' }}>
                     {lang === 'es' ? 'Volver al inicio' : 'Back to home'}
                   </button>
                 </motion.div>

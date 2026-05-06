@@ -3,18 +3,34 @@
 @tailwind utilities;
 
 :root {
-  /* THE VISUALS BOUTIQUE STUDIO — Brand Palette */
-  --color-bg:           #252D3A;
-  --color-bg-card:      #364556;
-  --color-bg-deep:      #1A2130;
-  --color-text:         #F4F1EA;
-  --color-text-muted:   rgba(244,241,234,0.80);
-  --color-bone:         #E5E2DA;
-  --color-accent:       #B89848;
-  --color-accent-light: #CEB060;
-  --color-accent-dim:   rgba(184,152,72,0.20);
+  /* MUSEO ÍBERO — Arena Palette
+     Tokens definidos como canales RGB para que las opacidades se apliquen
+     vía rgba(var(--color-X-rgb), ALPHA). Cambiar el tema = editar este archivo. */
+
+  /* Canales RGB (fuente única de verdad del tema) */
+  --color-bg-rgb:           239, 230, 210; /* #EFE6D2 piedra arena       */
+  --color-bg-card-rgb:      248, 242, 228; /* #F8F2E4 arena suave        */
+  --color-bg-deep-rgb:      224, 213, 186; /* #E0D5BA arena oscura       */
+  --color-bg-deepest-rgb:   200, 188, 158; /* #C8BC9E arena profunda     */
+  --color-text-rgb:          42,  30,  20; /* #2A1E14 tierra oscura      */
+  --color-bone-rgb:          58,  46,  32; /* #3A2E20 tierra media       */
+  --color-accent-rgb:       139,  90,  43; /* #8B5A2B bronce ibero       */
+  --color-accent-light-rgb: 168, 112,  74; /* #A8704A bronce claro       */
+  --color-overlay-rgb:       26,  22,  16; /* #1A1610 overlay oscuro fijo (NO se invierte con el tema — para oscurecer imágenes hero) */
+
+  /* Tokens de uso (resuelven a colores) */
+  --color-bg:           rgb(var(--color-bg-rgb));
+  --color-bg-card:      rgb(var(--color-bg-card-rgb));
+  --color-bg-deep:      rgb(var(--color-bg-deep-rgb));
+  --color-text:         rgb(var(--color-text-rgb));
+  --color-text-muted:   rgba(var(--color-text-rgb), 0.80);
+  --color-bone:         rgb(var(--color-bone-rgb));
+  --color-accent:       rgb(var(--color-accent-rgb));
+  --color-accent-light: rgb(var(--color-accent-light-rgb));
+  --color-accent-dim:   rgba(var(--color-accent-rgb), 0.20);
   --color-signature:    #7A2318;
-  --color-border:       rgba(184,152,72,0.18);
+  --color-border:       rgba(var(--color-accent-rgb), 0.18);
+  --color-on-accent:    var(--color-bg); /* texto/icono cuando se renderiza sobre fondo de acento */
   --header-h:           56px;
 }
 
@@ -81,8 +97,8 @@ body {
   object-fit: cover; display: block;
 }
 
-/* Lightbox */
-.yarl__root { --yarl__color_backdrop: rgba(26, 33, 48, 0.97); }
+/* Lightbox — backdrop oscuro a propósito para destacar imágenes (no se invierte con el tema) */
+.yarl__root { --yarl__color_backdrop: rgba(26, 23, 20, 0.97); }
 
 /* Scrollbar (desktop only) */
 @media (pointer: fine) {

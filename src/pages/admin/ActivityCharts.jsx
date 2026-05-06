@@ -12,24 +12,24 @@ import {
   computeExplorationDeadEnds,
 } from './insights'
 
-const ACCENT    = '#B89848'
-const ACCENT_DIM= 'rgba(184,152,72,0.35)'
+const ACCENT    = 'var(--color-accent)'
+const ACCENT_DIM= 'rgba(var(--color-accent-rgb),0.35)'
 const COLD      = 'rgba(140,180,255,0.65)'
 const GREEN     = 'rgba(91,168,120,0.8)'
 const RED       = 'rgba(210,90,90,0.85)'
-const GRID      = 'rgba(184,152,72,0.06)'
-const TEXT_DIM  = 'rgba(244,241,234,0.4)'
-const ACCENT_LOW= 'rgba(184,152,72,0.08)'
+const GRID      = 'rgba(var(--color-accent-rgb),0.06)'
+const TEXT_DIM  = 'rgba(var(--color-text-rgb),0.4)'
+const ACCENT_LOW= 'rgba(var(--color-accent-rgb),0.08)'
 
 const tooltipProps = {
   contentStyle: {
-    background: 'rgba(18,16,12,0.96)',
-    border: '1px solid rgba(184,152,72,0.3)',
+    background: 'rgba(var(--color-bg-deepest-rgb),0.96)',
+    border: '1px solid rgba(var(--color-accent-rgb),0.3)',
     fontSize: '0.65rem', letterSpacing: '0.06em',
-    color: '#F4F1EA', padding: '6px 10px', borderRadius: 0,
+    color: 'var(--color-text)', padding: '6px 10px', borderRadius: 0,
   },
-  labelStyle: { color: 'rgba(184,152,72,0.85)', fontSize: '0.55rem', letterSpacing: '0.1em', marginBottom: 2 },
-  itemStyle: { color: '#F4F1EA', padding: 0 },
+  labelStyle: { color: 'rgba(var(--color-accent-rgb),0.85)', fontSize: '0.55rem', letterSpacing: '0.1em', marginBottom: 2 },
+  itemStyle: { color: 'var(--color-text)', padding: 0 },
   cursor: { fill: ACCENT_LOW },
 }
 
@@ -37,12 +37,12 @@ function ChartCard({ title, children, style }) {
   return (
     <div style={{
       padding: '16px 18px',
-      border: '1px solid rgba(184,152,72,0.1)',
-      background: 'rgba(184,152,72,0.02)',
+      border: '1px solid rgba(var(--color-accent-rgb),0.1)',
+      background: 'rgba(var(--color-accent-rgb),0.02)',
       minWidth: 0, overflow: 'hidden',
       ...style,
     }}>
-      <div style={{ fontSize: '0.48rem', letterSpacing: '0.2em', color: 'rgba(184,152,72,0.6)', marginBottom: 14 }}>
+      <div style={{ fontSize: '0.48rem', letterSpacing: '0.2em', color: 'rgba(var(--color-accent-rgb),0.6)', marginBottom: 14 }}>
         {title}
       </div>
       {children}
@@ -54,7 +54,7 @@ function Empty() {
   return (
     <div style={{
       height: 120, display: 'flex', alignItems: 'center', justifyContent: 'center',
-      color: 'rgba(244,241,234,0.2)', fontSize: '0.58rem', letterSpacing: '0.1em',
+      color: 'rgba(var(--color-text-rgb),0.2)', fontSize: '0.58rem', letterSpacing: '0.1em',
     }}>
       AÚN NO HAY DATOS
     </div>
@@ -103,13 +103,13 @@ function FunnelChart({ sessions }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
               <div style={{
                 fontSize: '0.5rem', letterSpacing: '0.12em',
-                color: isLast ? GREEN : 'rgba(244,241,234,0.45)',
+                color: isLast ? GREEN : 'rgba(var(--color-text-rgb),0.45)',
                 width: 130, flexShrink: 0,
               }}>
                 {step.label}
               </div>
               <div style={{
-                flex: 1, height: 18, background: 'rgba(184,152,72,0.06)',
+                flex: 1, height: 18, background: 'rgba(var(--color-accent-rgb),0.06)',
                 position: 'relative', overflow: 'hidden',
               }}>
                 <div style={{
@@ -119,7 +119,7 @@ function FunnelChart({ sessions }) {
                     ? 'rgba(91,168,120,0.45)'
                     : i === 0
                       ? ACCENT
-                      : `rgba(184,152,72,${0.65 - i * 0.08})`,
+                      : `rgba(var(--color-accent-rgb),${0.65 - i * 0.08})`,
                   transition: 'width 0.6s ease',
                 }} />
                 <div style={{
@@ -128,13 +128,13 @@ function FunnelChart({ sessions }) {
                   paddingLeft: 8,
                 }}>
                   <span style={{
-                    fontSize: '0.55rem', color: 'rgba(244,241,234,0.85)',
+                    fontSize: '0.55rem', color: 'rgba(var(--color-text-rgb),0.85)',
                     fontWeight: 500, letterSpacing: '0.04em',
                   }}>
                     {step.count}
                   </span>
                   <span style={{
-                    fontSize: '0.48rem', color: 'rgba(244,241,234,0.4)',
+                    fontSize: '0.48rem', color: 'rgba(var(--color-text-rgb),0.4)',
                     marginLeft: 6, letterSpacing: '0.06em',
                   }}>
                     {step.pct}%
@@ -157,14 +157,14 @@ function FunnelChart({ sessions }) {
       {biggestDrop && (
         <div style={{
           marginTop: 10, paddingTop: 10,
-          borderTop: '1px solid rgba(184,152,72,0.08)',
+          borderTop: '1px solid rgba(var(--color-accent-rgb),0.08)',
           fontSize: '0.55rem', letterSpacing: '0.04em',
-          color: 'rgba(244,241,234,0.55)', lineHeight: 1.5,
+          color: 'rgba(var(--color-text-rgb),0.55)', lineHeight: 1.5,
         }}>
           La mayor pérdida está entre{' '}
-          <span style={{ color: 'rgba(244,241,234,0.85)' }}>{biggestDrop.prev.label.toLowerCase()}</span>
+          <span style={{ color: 'rgba(var(--color-text-rgb),0.85)' }}>{biggestDrop.prev.label.toLowerCase()}</span>
           {' '}y{' '}
-          <span style={{ color: 'rgba(244,241,234,0.85)' }}>{biggestDrop.label.toLowerCase()}</span>
+          <span style={{ color: 'rgba(var(--color-text-rgb),0.85)' }}>{biggestDrop.label.toLowerCase()}</span>
           {' '}(<span style={{ color: RED }}>−{biggestDrop.drop}%</span>).
         </div>
       )}
@@ -234,7 +234,7 @@ function TimePerPage({ sessions }) {
         />
         <Bar dataKey="avg" radius={[0,1,1,0]}>
           {data.map((_, i) => (
-            <Cell key={i} fill={`rgba(184,152,72,${0.8 - i * 0.07})`} />
+            <Cell key={i} fill={`rgba(var(--color-accent-rgb),${0.8 - i * 0.07})`} />
           ))}
         </Bar>
       </BarChart>
@@ -268,12 +268,12 @@ function MaterialsChart({ sessions }) {
   if (!hasAny) return (
     <div style={{
       padding: '4px 0 0', fontSize: '0.58rem', letterSpacing: '0.04em',
-      color: 'rgba(244,241,234,0.45)', lineHeight: 1.5,
+      color: 'rgba(var(--color-text-rgb),0.45)', lineHeight: 1.5,
     }}>
       Sin selecciones todavía.
       <span style={{
         display: 'block', marginTop: 3,
-        fontSize: '0.5rem', color: 'rgba(244,241,234,0.3)',
+        fontSize: '0.5rem', color: 'rgba(var(--color-text-rgb),0.3)',
         letterSpacing: '0.06em',
       }}>
         Aparecerán cuando los visitantes usen el configurador.
@@ -298,7 +298,7 @@ function MaterialsChart({ sessions }) {
               {cfg.label}
             </div>
             {items.length === 0 ? (
-              <div style={{ fontSize: '0.55rem', color: 'rgba(244,241,234,0.2)' }}>—</div>
+              <div style={{ fontSize: '0.55rem', color: 'rgba(var(--color-text-rgb),0.2)' }}>—</div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {items.map((item, i) => {
@@ -306,14 +306,14 @@ function MaterialsChart({ sessions }) {
                   return (
                     <div key={item.name}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 3 }}>
-                        <span style={{ fontSize: '0.55rem', color: 'rgba(244,241,234,0.65)' }}>
+                        <span style={{ fontSize: '0.55rem', color: 'rgba(var(--color-text-rgb),0.65)' }}>
                           {item.name}
                         </span>
                         <span style={{ fontSize: '0.55rem', color: cfg.color, opacity: 0.85 }}>
                           {item.count}
                         </span>
                       </div>
-                      <div style={{ height: 3, background: 'rgba(184,152,72,0.08)' }}>
+                      <div style={{ height: 3, background: 'rgba(var(--color-accent-rgb),0.08)' }}>
                         <div style={{
                           height: '100%',
                           width: `${(item.count / maxCount) * 100}%`,
@@ -389,7 +389,7 @@ function RoomsAndGallery({ sessions }) {
               <Tooltip {...tooltipProps} cursor={{ fill: ACCENT_LOW }} />
               <Bar dataKey="count">
                 {rooms.map((_, i) => (
-                  <Cell key={i} fill={`rgba(184,152,72,${0.85 - i * 0.12})`} />
+                  <Cell key={i} fill={`rgba(var(--color-accent-rgb),${0.85 - i * 0.12})`} />
                 ))}
               </Bar>
             </BarChart>
@@ -425,7 +425,7 @@ const SEGMENT_META = [
   {
     key:   'curiosos',
     label: 'CURIOSAS',
-    color: 'rgba(244,241,234,0.55)',
+    color: 'rgba(var(--color-text-rgb),0.55)',
     copy:  'Llegaron, miraron algo y se fueron.',
   },
   {
@@ -458,8 +458,8 @@ function BehaviorSegments({ sessions }) {
         return (
           <div key={s.key} style={{
             padding: '14px 16px',
-            border: '1px solid rgba(184,152,72,0.1)',
-            background: 'rgba(184,152,72,0.02)',
+            border: '1px solid rgba(var(--color-accent-rgb),0.1)',
+            background: 'rgba(var(--color-accent-rgb),0.02)',
           }}>
             <div style={{
               fontSize: '0.5rem', letterSpacing: '0.18em',
@@ -470,20 +470,20 @@ function BehaviorSegments({ sessions }) {
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 8 }}>
               <span style={{
                 fontSize: '1.4rem', fontWeight: 300,
-                color: 'rgba(244,241,234,0.9)', letterSpacing: '-0.01em',
+                color: 'rgba(var(--color-text-rgb),0.9)', letterSpacing: '-0.01em',
               }}>
                 {count}
               </span>
               <span style={{
                 fontSize: '0.58rem', letterSpacing: '0.08em',
-                color: 'rgba(244,241,234,0.4)',
+                color: 'rgba(var(--color-text-rgb),0.4)',
               }}>
                 {pct}%
               </span>
             </div>
             <div style={{
               fontSize: '0.55rem', letterSpacing: '0.04em',
-              color: 'rgba(244,241,234,0.5)', lineHeight: 1.5,
+              color: 'rgba(var(--color-text-rgb),0.5)', lineHeight: 1.5,
             }}>
               {s.copy}
             </div>
@@ -522,7 +522,7 @@ function FrictionPoints({ sessions }) {
     return (
       <div style={{
         padding: '14px 4px', fontSize: '0.6rem', letterSpacing: '0.04em',
-        color: 'rgba(244,241,234,0.4)', lineHeight: 1.6,
+        color: 'rgba(var(--color-text-rgb),0.4)', lineHeight: 1.6,
       }}>
         Aún no hay caídas relevantes en el recorrido.
       </div>
@@ -544,30 +544,30 @@ function FrictionPoints({ sessions }) {
               <div key={`${p.from}-${p.to}`} style={{
                 display: 'flex', alignItems: 'center', gap: 12,
                 padding: '10px 12px',
-                background: i === 0 ? 'rgba(210,90,90,0.05)' : 'rgba(184,152,72,0.02)',
-                border: `1px solid ${i === 0 ? 'rgba(210,90,90,0.2)' : 'rgba(184,152,72,0.08)'}`,
+                background: i === 0 ? 'rgba(210,90,90,0.05)' : 'rgba(var(--color-accent-rgb),0.02)',
+                border: `1px solid ${i === 0 ? 'rgba(210,90,90,0.2)' : 'rgba(var(--color-accent-rgb),0.08)'}`,
               }}>
                 <div style={{
                   width: 22, height: 22, flexShrink: 0,
-                  border: `1px solid ${i === 0 ? RED : 'rgba(184,152,72,0.25)'}`,
+                  border: `1px solid ${i === 0 ? RED : 'rgba(var(--color-accent-rgb),0.25)'}`,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   fontSize: '0.55rem', letterSpacing: '0.04em',
-                  color: i === 0 ? RED : 'rgba(244,241,234,0.55)',
+                  color: i === 0 ? RED : 'rgba(var(--color-text-rgb),0.55)',
                 }}>
                   {i + 1}
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{
                     fontSize: '0.58rem', letterSpacing: '0.04em',
-                    color: 'rgba(244,241,234,0.75)', lineHeight: 1.5,
+                    color: 'rgba(var(--color-text-rgb),0.75)', lineHeight: 1.5,
                   }}>
-                    <span style={{ color: 'rgba(244,241,234,0.5)' }}>{p.from.toLowerCase()}</span>
+                    <span style={{ color: 'rgba(var(--color-text-rgb),0.5)' }}>{p.from.toLowerCase()}</span>
                     {' → '}
                     <span>{p.to.toLowerCase()}</span>
                   </div>
                   <div style={{
                     fontSize: '0.5rem', letterSpacing: '0.08em',
-                    color: 'rgba(244,241,234,0.35)', marginTop: 3,
+                    color: 'rgba(var(--color-text-rgb),0.35)', marginTop: 3,
                   }}>
                     {p.fromCount} → {p.toCount}
                   </div>
@@ -604,7 +604,7 @@ function FrictionPoints({ sessions }) {
                 <div style={{
                   flex: 1,
                   fontSize: '0.58rem', letterSpacing: '0.04em',
-                  color: 'rgba(244,241,234,0.75)', lineHeight: 1.5,
+                  color: 'rgba(var(--color-text-rgb),0.75)', lineHeight: 1.5,
                 }}>
                   {d.label}
                 </div>
@@ -658,7 +658,7 @@ function SessionsTrend({ sessions }) {
             axisLine={{ stroke: GRID }} interval={Math.max(0, Math.floor(data.length / 6) - 1)} />
           <YAxis stroke={TEXT_DIM} tick={{ fontSize: 10, fill: TEXT_DIM }} tickLine={false}
             axisLine={false} width={22} allowDecimals={false} />
-          <Tooltip {...tooltipProps} cursor={{ stroke: 'rgba(184,152,72,0.3)', strokeDasharray: '3 3' }} />
+          <Tooltip {...tooltipProps} cursor={{ stroke: 'rgba(var(--color-accent-rgb),0.3)', strokeDasharray: '3 3' }} />
           <Line type="monotone" dataKey="count" stroke={COLD} strokeWidth={1.5}
             dot={false} activeDot={{ r: 3, fill: COLD, strokeWidth: 0 }} />
         </LineChart>
@@ -701,8 +701,8 @@ function ExplorationActions({ sessions }) {
         return (
           <div key={s.key} style={{
             padding: '14px 16px',
-            border: '1px solid rgba(184,152,72,0.1)',
-            background: 'rgba(184,152,72,0.02)',
+            border: '1px solid rgba(var(--color-accent-rgb),0.1)',
+            background: 'rgba(var(--color-accent-rgb),0.02)',
           }}>
             <div style={{
               fontSize: '0.5rem', letterSpacing: '0.18em',
@@ -713,20 +713,20 @@ function ExplorationActions({ sessions }) {
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 8 }}>
               <span style={{
                 fontSize: '1.4rem', fontWeight: 300,
-                color: 'rgba(244,241,234,0.9)', letterSpacing: '-0.01em',
+                color: 'rgba(var(--color-text-rgb),0.9)', letterSpacing: '-0.01em',
               }}>
                 {count}
               </span>
               <span style={{
                 fontSize: '0.58rem', letterSpacing: '0.08em',
-                color: 'rgba(244,241,234,0.4)',
+                color: 'rgba(var(--color-text-rgb),0.4)',
               }}>
                 {pct}%
               </span>
             </div>
             <div style={{
               fontSize: '0.55rem', letterSpacing: '0.04em',
-              color: 'rgba(244,241,234,0.5)', lineHeight: 1.5,
+              color: 'rgba(var(--color-text-rgb),0.5)', lineHeight: 1.5,
             }}>
               {s.copy}
             </div>

@@ -40,7 +40,7 @@ export default function VideoPlayer({ src, poster }) {
       <div
         className="absolute inset-0 flex flex-col justify-end p-3 sm:p-6 transition-opacity duration-500"
         style={{
-          background: 'linear-gradient(to top, rgba(26,33,48,0.6) 0%, transparent 50%)',
+          background: 'linear-gradient(to top, rgba(var(--color-overlay-rgb),0.6) 0%, transparent 50%)',
           opacity: playing ? 0 : 1,
         }}
       >
@@ -73,7 +73,7 @@ export default function VideoPlayer({ src, poster }) {
       {playing && (
         <div
           className="absolute bottom-0 left-0 right-0 flex items-center justify-between px-3 sm:px-6 py-3 sm:py-4 opacity-0 hover:opacity-100 transition-opacity duration-300"
-          style={{ background: 'linear-gradient(to top, rgba(26,33,48,0.5) 0%, transparent)' }}
+          style={{ background: 'linear-gradient(to top, rgba(var(--color-overlay-rgb),0.5) 0%, transparent)' }}
         >
           <button onClick={togglePlay} data-cursor="hover" className="p-2">
             <Pause size={16} color="var(--color-text)" strokeWidth={1.5} />

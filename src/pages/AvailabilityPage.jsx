@@ -9,9 +9,9 @@ import { useCompare } from '../context/CompareContext'
 import { useSession } from '../context/SessionContext'
 
 const STATUS_CONFIG = {
-  available: { es: 'Disponible', en: 'Available', color: 'var(--color-accent)',  bg: 'rgba(184,152,72,0.12)' },
+  available: { es: 'Disponible', en: 'Available', color: 'var(--color-accent)',  bg: 'rgba(var(--color-accent-rgb),0.12)' },
   reserved:  { es: 'Reservada',  en: 'Reserved',  color: 'rgba(255,200,80,0.9)', bg: 'rgba(255,200,80,0.10)' },
-  sold:      { es: 'Vendida',    en: 'Sold',       color: 'rgba(244,241,234,0.3)',bg: 'rgba(244,241,234,0.05)'},
+  sold:      { es: 'Vendida',    en: 'Sold',       color: 'rgba(var(--color-text-rgb),0.3)',bg: 'rgba(var(--color-text-rgb),0.05)'},
 }
 
 const SORT_OPTIONS = [
@@ -31,10 +31,10 @@ const DEFAULT_FILTERS = {
   has_terrace: false,
 }
 
-const labelStyle = { fontSize: '0.5rem', letterSpacing: '0.15em', color: 'rgba(184,152,72,0.5)' }
+const labelStyle = { fontSize: '0.5rem', letterSpacing: '0.15em', color: 'rgba(var(--color-accent-rgb),0.5)' }
 const inputStyle = {
   fontSize: '0.72rem', color: 'var(--color-text)', backgroundColor: 'transparent',
-  border: 'none', borderBottom: '1px solid rgba(184,152,72,0.2)', outline: 'none',
+  border: 'none', borderBottom: '1px solid rgba(var(--color-accent-rgb),0.2)', outline: 'none',
   width: '90px', paddingBottom: '2px', fontFamily: 'inherit',
 }
 
@@ -105,9 +105,9 @@ export default function AvailabilityPage() {
   function chipStyle(active) {
     return {
       fontSize: '0.65rem', border: '1px solid',
-      borderColor:     active ? 'var(--color-accent)' : 'rgba(184,152,72,0.18)',
-      color:           active ? 'var(--color-accent)' : 'rgba(244,241,234,0.7)',
-      backgroundColor: active ? 'rgba(184,152,72,0.07)' : 'transparent',
+      borderColor:     active ? 'var(--color-accent)' : 'rgba(var(--color-accent-rgb),0.18)',
+      color:           active ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.7)',
+      backgroundColor: active ? 'rgba(var(--color-accent-rgb),0.07)' : 'transparent',
       minWidth: 32,
     }
   }
@@ -167,7 +167,7 @@ export default function AvailabilityPage() {
             <div className="flex items-center gap-2">
               <input type="text" inputMode="numeric" placeholder={priceRange.min.toLocaleString('es-ES')} value={filters.priceMin}
                 onChange={e => setFilter('priceMin', e.target.value)} style={inputStyle} />
-              <span className="label-luxury" style={{ fontSize: '0.45rem', color: 'rgba(184,152,72,0.3)' }}>—</span>
+              <span className="label-luxury" style={{ fontSize: '0.45rem', color: 'rgba(var(--color-accent-rgb),0.3)' }}>—</span>
               <input type="text" inputMode="numeric" placeholder={priceRange.max.toLocaleString('es-ES')} value={filters.priceMax}
                 onChange={e => setFilter('priceMax', e.target.value)} style={inputStyle} />
             </div>
@@ -190,7 +190,7 @@ export default function AvailabilityPage() {
             <div className="flex items-center gap-2">
               <input type="text" inputMode="numeric" placeholder={String(surfaceRange.min)} value={filters.surfaceMin}
                 onChange={e => setFilter('surfaceMin', e.target.value)} style={inputStyle} />
-              <span className="label-luxury" style={{ fontSize: '0.45rem', color: 'rgba(184,152,72,0.3)' }}>—</span>
+              <span className="label-luxury" style={{ fontSize: '0.45rem', color: 'rgba(var(--color-accent-rgb),0.3)' }}>—</span>
               <input type="text" inputMode="numeric" placeholder={String(surfaceRange.max)} value={filters.surfaceMax}
                 onChange={e => setFilter('surfaceMax', e.target.value)} style={inputStyle} />
             </div>
@@ -220,8 +220,8 @@ export default function AvailabilityPage() {
       <div>
         {/* Column headers */}
         <div className="hidden sm:grid label-luxury px-4 pb-2"
-          style={{ ...cols, fontSize: '0.58rem', color: 'rgba(184,152,72,0.65)', letterSpacing: '0.15em' }}>
-          <span style={{ color: 'rgba(184,152,72,0.85)' }}>{lang === 'es' ? 'COMPARAR' : 'COMPARE'}</span>
+          style={{ ...cols, fontSize: '0.58rem', color: 'rgba(var(--color-accent-rgb),0.65)', letterSpacing: '0.15em' }}>
+          <span style={{ color: 'rgba(var(--color-accent-rgb),0.85)' }}>{lang === 'es' ? 'COMPARAR' : 'COMPARE'}</span>
           <span>{lang === 'es' ? 'VIVIENDA' : 'UNIT'}</span>
           <span>{lang === 'es' ? 'TIPOLOGÍA' : 'TYPE'}</span>
           <span>{lang === 'es' ? 'PLANTA' : 'FLOOR'}</span>
@@ -231,7 +231,7 @@ export default function AvailabilityPage() {
           <span>{lang === 'es' ? 'PRECIO' : 'PRICE'}</span>
           <span>{lang === 'es' ? 'ESTADO' : 'STATUS'}</span>
         </div>
-        <div className="h-px mb-1" style={{ backgroundColor: 'rgba(184,152,72,0.1)' }} />
+        <div className="h-px mb-1" style={{ backgroundColor: 'rgba(var(--color-accent-rgb),0.1)' }} />
 
         <AnimatePresence mode="popLayout">
           {filtered.map((unit, i) => {
@@ -244,7 +244,7 @@ export default function AvailabilityPage() {
                 initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }} transition={{ duration: 0.2, delay: Math.min(i * 0.03, 0.2) }}
                 style={{
-                  borderBottom: '1px solid rgba(184,152,72,0.07)',
+                  borderBottom: '1px solid rgba(var(--color-accent-rgb),0.07)',
                   borderLeft: `2px solid ${isExpanded ? 'var(--color-accent)' : 'transparent'}`,
                   transition: 'border-color 0.2s',
                 }}>
@@ -253,9 +253,9 @@ export default function AvailabilityPage() {
                 <div
                   role="button" tabIndex={0}
                   className="hidden sm:grid w-full text-left items-center px-4 py-3 transition-colors duration-200 cursor-pointer"
-                  style={{ ...cols, backgroundColor: isExpanded ? 'rgba(184,152,72,0.05)' : 'transparent' }}
+                  style={{ ...cols, backgroundColor: isExpanded ? 'rgba(var(--color-accent-rgb),0.05)' : 'transparent' }}
                   onClick={() => setExpandedId(isExpanded ? null : unit.id)}
-                  onMouseEnter={e => { if (!isExpanded) e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.03)' }}
+                  onMouseEnter={e => { if (!isExpanded) e.currentTarget.style.backgroundColor = 'rgba(var(--color-accent-rgb),0.03)' }}
                   onMouseLeave={e => { if (!isExpanded) e.currentTarget.style.backgroundColor = 'transparent' }}>
                   {/* Compare toggle */}
                   <button
@@ -265,27 +265,27 @@ export default function AvailabilityPage() {
                     className="flex items-center justify-center transition-all duration-200"
                     style={{
                       width: 26, height: 26, flexShrink: 0,
-                      border: `1px solid ${isIn(unit.id) ? 'var(--color-accent)' : 'rgba(184,152,72,0.45)'}`,
-                      backgroundColor: isIn(unit.id) ? 'rgba(184,152,72,0.15)' : 'rgba(184,152,72,0.06)',
+                      border: `1px solid ${isIn(unit.id) ? 'var(--color-accent)' : 'rgba(var(--color-accent-rgb),0.45)'}`,
+                      backgroundColor: isIn(unit.id) ? 'rgba(var(--color-accent-rgb),0.15)' : 'rgba(var(--color-accent-rgb),0.06)',
                       opacity: !isIn(unit.id) && !canAdd(unit.id) ? 0.25 : 1,
                     }}
-                    onMouseEnter={e => { if (!isIn(unit.id) && canAdd(unit.id)) { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.12)' } }}
-                    onMouseLeave={e => { if (!isIn(unit.id)) { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.45)'; e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.06)' } }}>
+                    onMouseEnter={e => { if (!isIn(unit.id) && canAdd(unit.id)) { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.backgroundColor = 'rgba(var(--color-accent-rgb),0.12)' } }}
+                    onMouseLeave={e => { if (!isIn(unit.id)) { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.45)'; e.currentTarget.style.backgroundColor = 'rgba(var(--color-accent-rgb),0.06)' } }}>
                     {isIn(unit.id)
                       ? <Check size={11} style={{ color: 'var(--color-accent)' }} />
-                      : <span style={{ fontSize: '0.8rem', color: 'rgba(184,152,72,0.7)', lineHeight: 1 }}>+</span>
+                      : <span style={{ fontSize: '0.8rem', color: 'rgba(var(--color-accent-rgb),0.7)', lineHeight: 1 }}>+</span>
                     }
                   </button>
                   <span className="display-heading text-text" style={{ fontSize: '0.82rem', letterSpacing: '0.06em' }}>
                     {unit.name}
                     {unit.featured && <span className="ml-1.5 label-luxury" style={{ fontSize: '0.38rem', color: 'var(--color-accent)', verticalAlign: 'middle' }}>★</span>}
                   </span>
-                  <span className="label-luxury" style={{ fontSize: '0.65rem', color: 'rgba(244,241,234,0.78)' }}>{unit.typology}</span>
-                  <span className="label-luxury" style={{ fontSize: '0.65rem', color: 'rgba(244,241,234,0.78)' }}>{unit.floor}ª</span>
-                  <span className="label-luxury" style={{ fontSize: '0.65rem', color: 'rgba(244,241,234,0.78)' }}>{unit.bedrooms}</span>
-                  <span className="label-luxury" style={{ fontSize: '0.65rem', color: 'rgba(244,241,234,0.78)' }}>{unit.surface} m²</span>
-                  <span className="label-luxury" style={{ fontSize: '0.65rem', color: 'rgba(244,241,234,0.78)' }}>{unit.orientation}</span>
-                  <span className="label-luxury" style={{ fontSize: '0.72rem', color: unit.status === 'sold' ? 'rgba(244,241,234,0.2)' : 'var(--color-text)' }}>
+                  <span className="label-luxury" style={{ fontSize: '0.65rem', color: 'rgba(var(--color-text-rgb),0.78)' }}>{unit.typology}</span>
+                  <span className="label-luxury" style={{ fontSize: '0.65rem', color: 'rgba(var(--color-text-rgb),0.78)' }}>{unit.floor}ª</span>
+                  <span className="label-luxury" style={{ fontSize: '0.65rem', color: 'rgba(var(--color-text-rgb),0.78)' }}>{unit.bedrooms}</span>
+                  <span className="label-luxury" style={{ fontSize: '0.65rem', color: 'rgba(var(--color-text-rgb),0.78)' }}>{unit.surface} m²</span>
+                  <span className="label-luxury" style={{ fontSize: '0.65rem', color: 'rgba(var(--color-text-rgb),0.78)' }}>{unit.orientation}</span>
+                  <span className="label-luxury" style={{ fontSize: '0.72rem', color: unit.status === 'sold' ? 'rgba(var(--color-text-rgb),0.2)' : 'var(--color-text)' }}>
                     {unit.status === 'sold' ? '—' : unit.price.toLocaleString('es-ES') + ' €'}
                   </span>
                   <div className="flex items-center gap-2">
@@ -293,7 +293,7 @@ export default function AvailabilityPage() {
                       style={{ fontSize: '0.62rem', color: st.color, backgroundColor: st.bg, border: `1px solid ${st.color}` }}>
                       {lang === 'es' ? st.es : st.en}
                     </span>
-                    <span className="label-luxury ml-auto" style={{ fontSize: '0.55rem', color: 'rgba(184,152,72,0.4)', transition: 'transform 0.2s', transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)', display: 'inline-block' }}>
+                    <span className="label-luxury ml-auto" style={{ fontSize: '0.55rem', color: 'rgba(var(--color-accent-rgb),0.4)', transition: 'transform 0.2s', transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)', display: 'inline-block' }}>
                       ↓
                     </span>
                   </div>
@@ -303,7 +303,7 @@ export default function AvailabilityPage() {
                 <div
                   role="button" tabIndex={0}
                   className="flex sm:hidden w-full items-center px-4 py-3 gap-3"
-                  style={{ backgroundColor: isExpanded ? 'rgba(184,152,72,0.05)' : 'transparent' }}
+                  style={{ backgroundColor: isExpanded ? 'rgba(var(--color-accent-rgb),0.05)' : 'transparent' }}
                   onClick={() => setExpandedId(isExpanded ? null : unit.id)}>
                   {/* Compare toggle */}
                   <button
@@ -313,13 +313,13 @@ export default function AvailabilityPage() {
                     className="flex items-center justify-center flex-shrink-0 transition-all duration-200"
                     style={{
                       width: 26, height: 26,
-                      border: `1px solid ${isIn(unit.id) ? 'var(--color-accent)' : 'rgba(184,152,72,0.35)'}`,
-                      backgroundColor: isIn(unit.id) ? 'rgba(184,152,72,0.15)' : 'rgba(184,152,72,0.04)',
+                      border: `1px solid ${isIn(unit.id) ? 'var(--color-accent)' : 'rgba(var(--color-accent-rgb),0.35)'}`,
+                      backgroundColor: isIn(unit.id) ? 'rgba(var(--color-accent-rgb),0.15)' : 'rgba(var(--color-accent-rgb),0.04)',
                       opacity: !isIn(unit.id) && !canAdd(unit.id) ? 0.25 : 1,
                     }}>
                     {isIn(unit.id)
                       ? <Check size={10} style={{ color: 'var(--color-accent)' }} />
-                      : <span style={{ fontSize: '0.75rem', color: 'rgba(184,152,72,0.6)', lineHeight: 1 }}>+</span>
+                      : <span style={{ fontSize: '0.75rem', color: 'rgba(var(--color-accent-rgb),0.6)', lineHeight: 1 }}>+</span>
                     }
                   </button>
                   <div className="flex flex-col gap-0.5 min-w-0 text-left flex-1">
@@ -329,14 +329,14 @@ export default function AvailabilityPage() {
                     </span>
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
-                    <span className="label-luxury" style={{ fontSize: '0.62rem', color: unit.status === 'sold' ? 'rgba(244,241,234,0.2)' : 'var(--color-text)' }}>
+                    <span className="label-luxury" style={{ fontSize: '0.62rem', color: unit.status === 'sold' ? 'rgba(var(--color-text-rgb),0.2)' : 'var(--color-text)' }}>
                       {unit.status === 'sold' ? '—' : unit.price.toLocaleString('es-ES') + ' €'}
                     </span>
                     <span className="label-luxury px-2 py-0.5"
                       style={{ fontSize: '0.44rem', color: st.color, backgroundColor: st.bg, border: `1px solid ${st.color}` }}>
                       {lang === 'es' ? st.es : st.en}
                     </span>
-                    <span className="label-luxury" style={{ fontSize: '0.55rem', color: 'rgba(184,152,72,0.4)', transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)', display: 'inline-block', transition: 'transform 0.2s' }}>↓</span>
+                    <span className="label-luxury" style={{ fontSize: '0.55rem', color: 'rgba(var(--color-accent-rgb),0.4)', transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)', display: 'inline-block', transition: 'transform 0.2s' }}>↓</span>
                   </div>
                 </div>
 
@@ -346,12 +346,12 @@ export default function AvailabilityPage() {
                     <motion.div
                       initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3, ease: 'easeInOut' }}
-                      style={{ overflow: 'hidden', borderTop: '1px solid rgba(184,152,72,0.1)' }}>
-                      <div className="flex flex-col sm:flex-row gap-0" style={{ backgroundColor: 'rgba(184,152,72,0.03)' }}>
+                      style={{ overflow: 'hidden', borderTop: '1px solid rgba(var(--color-accent-rgb),0.1)' }}>
+                      <div className="flex flex-col sm:flex-row gap-0" style={{ backgroundColor: 'rgba(var(--color-accent-rgb),0.03)' }}>
 
                         {/* Image */}
                         {unit.hero_image && (
-                          <div className="flex-shrink-0 overflow-hidden" style={{ width: '100%', maxWidth: 260, height: 180, backgroundColor: '#0d1117' }}>
+                          <div className="flex-shrink-0 overflow-hidden" style={{ width: '100%', maxWidth: 260, height: 180, backgroundColor: 'var(--color-bg-deep)' }}>
                             <img src={unit.hero_image} alt={unit.name}
                               className="w-full h-full object-cover"
                               style={{ opacity: unit.status === 'sold' ? 0.35 : 0.9 }} />
@@ -367,11 +367,11 @@ export default function AvailabilityPage() {
                                   {unit.name}
                                   {unit.featured && <span className="ml-2 label-luxury" style={{ fontSize: '0.42rem', color: 'var(--color-accent)' }}>★ {lang === 'es' ? 'DESTACADA' : 'FEATURED'}</span>}
                                 </p>
-                                <p className="label-luxury mt-0.5" style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.5)' }}>{unit.typology}</p>
+                                <p className="label-luxury mt-0.5" style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.5)' }}>{unit.typology}</p>
                               </div>
                               {unit.view_label && (
                                 <span className="label-luxury px-2 py-1 flex-shrink-0"
-                                  style={{ fontSize: '0.44rem', color: 'rgba(184,152,72,0.55)', border: '1px solid rgba(184,152,72,0.2)' }}>
+                                  style={{ fontSize: '0.44rem', color: 'rgba(var(--color-accent-rgb),0.55)', border: '1px solid rgba(var(--color-accent-rgb),0.2)' }}>
                                   {unit.view_label}
                                 </span>
                               )}
@@ -386,22 +386,22 @@ export default function AvailabilityPage() {
                                 { label: lang === 'es' ? 'Terraza'     : 'Terrace',     value: unit.terrace_area_m2 > 0 ? `${unit.terrace_area_m2} m²` : '—' },
                               ].map(d => (
                                 <div key={d.label}>
-                                  <p className="label-luxury" style={{ fontSize: '0.44rem', color: 'rgba(184,152,72,0.4)' }}>{d.label}</p>
+                                  <p className="label-luxury" style={{ fontSize: '0.44rem', color: 'rgba(var(--color-accent-rgb),0.4)' }}>{d.label}</p>
                                   <p className="label-luxury text-text/70" style={{ fontSize: '0.6rem' }}>{d.value}</p>
                                 </div>
                               ))}
                             </div>
 
                             {unit.short_description && (
-                              <p className="label-luxury" style={{ fontSize: '0.52rem', color: 'rgba(244,241,234,0.35)', lineHeight: 1.7 }}>
+                              <p className="label-luxury" style={{ fontSize: '0.52rem', color: 'rgba(var(--color-text-rgb),0.35)', lineHeight: 1.7 }}>
                                 {unit.short_description}
                               </p>
                             )}
                           </div>
 
-                          <div className="flex items-center justify-between gap-3 pt-3" style={{ borderTop: '1px solid rgba(184,152,72,0.1)' }}>
+                          <div className="flex items-center justify-between gap-3 pt-3" style={{ borderTop: '1px solid rgba(var(--color-accent-rgb),0.1)' }}>
                             <p className="display-heading"
-                              style={{ fontSize: '1rem', letterSpacing: '0.04em', color: unit.status === 'sold' ? 'rgba(244,241,234,0.2)' : 'var(--color-accent)' }}>
+                              style={{ fontSize: '1rem', letterSpacing: '0.04em', color: unit.status === 'sold' ? 'rgba(var(--color-text-rgb),0.2)' : 'var(--color-accent)' }}>
                               {unit.status === 'sold' ? '—' : unit.price.toLocaleString('es-ES') + ' €'}
                             </p>
                             <div className="flex items-center gap-2 flex-wrap justify-end">
@@ -411,13 +411,13 @@ export default function AvailabilityPage() {
                                   data-cursor="hover"
                                   className="label-luxury flex items-center gap-1.5 px-4 py-2.5 transition-all duration-200 min-h-[40px]"
                                   style={{
-                                    border: `1px solid ${isIn(unit.id) ? 'var(--color-accent)' : 'rgba(184,152,72,0.3)'}`,
-                                    color: isIn(unit.id) ? 'var(--color-accent)' : 'rgba(244,241,234,0.5)',
+                                    border: `1px solid ${isIn(unit.id) ? 'var(--color-accent)' : 'rgba(var(--color-accent-rgb),0.3)'}`,
+                                    color: isIn(unit.id) ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.5)',
                                     fontSize: '0.52rem',
-                                    backgroundColor: isIn(unit.id) ? 'rgba(184,152,72,0.08)' : 'transparent',
+                                    backgroundColor: isIn(unit.id) ? 'rgba(var(--color-accent-rgb),0.08)' : 'transparent',
                                   }}
                                   onMouseEnter={e => { if (!isIn(unit.id)) { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)' } }}
-                                  onMouseLeave={e => { if (!isIn(unit.id)) { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.3)'; e.currentTarget.style.color = 'rgba(244,241,234,0.5)' } }}>
+                                  onMouseLeave={e => { if (!isIn(unit.id)) { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.3)'; e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.5)' } }}>
                                   {isIn(unit.id)
                                     ? <><Check size={10} />{lang === 'es' ? 'En comparador' : 'In comparator'}</>
                                     : (lang === 'es' ? '+ Comparar' : '+ Compare')
@@ -428,7 +428,7 @@ export default function AvailabilityPage() {
                                 <button onClick={() => navigate(`/availability/${unit.slug}`)} data-cursor="hover"
                                   className="label-luxury flex items-center gap-2 px-5 py-2.5 transition-all duration-300 min-h-[40px]"
                                   style={{ border: '1px solid var(--color-accent)', color: 'var(--color-accent)', fontSize: '0.55rem' }}
-                                  onMouseEnter={e => e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.1)'}
+                                  onMouseEnter={e => e.currentTarget.style.backgroundColor = 'rgba(var(--color-accent-rgb),0.1)'}
                                   onMouseLeave={e => e.currentTarget.style.backgroundColor = 'transparent'}>
                                   {lang === 'es' ? 'Ver vivienda' : 'View unit'} →
                                 </button>
@@ -461,8 +461,8 @@ export default function AvailabilityPage() {
                 initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: 0.3, delay: Math.min(i * 0.05, 0.3) }}
-                style={{ border: '1px solid rgba(184,152,72,0.15)', backgroundColor: 'rgba(184,152,72,0.02)' }}>
-                <div className="relative overflow-hidden" style={{ height: 180, backgroundColor: '#0d1117' }}>
+                style={{ border: '1px solid rgba(var(--color-accent-rgb),0.15)', backgroundColor: 'rgba(var(--color-accent-rgb),0.02)' }}>
+                <div className="relative overflow-hidden" style={{ height: 180, backgroundColor: 'var(--color-bg-deep)' }}>
                   {unit.hero_image
                     ? <img src={unit.hero_image} alt={unit.name}
                         className="w-full h-full object-cover transition-transform duration-700"
@@ -470,7 +470,7 @@ export default function AvailabilityPage() {
                         onMouseEnter={e => { if (canExplore) e.currentTarget.style.transform = 'scale(1.04)' }}
                         onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'} />
                     : <div className="w-full h-full flex items-center justify-center">
-                        <span className="label-luxury" style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.2)' }}>—</span>
+                        <span className="label-luxury" style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.2)' }}>—</span>
                       </div>
                   }
                   <div className="absolute top-3 right-3">
@@ -492,11 +492,11 @@ export default function AvailabilityPage() {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <p className="display-heading text-text" style={{ fontSize: '1.05rem', letterSpacing: '0.08em' }}>{unit.name}</p>
-                      <p className="label-luxury mt-0.5" style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.5)' }}>{unit.typology}</p>
+                      <p className="label-luxury mt-0.5" style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.5)' }}>{unit.typology}</p>
                     </div>
                     {unit.view_label && (
                       <span className="label-luxury px-2 py-1 flex-shrink-0"
-                        style={{ fontSize: '0.44rem', color: 'rgba(184,152,72,0.55)', border: '1px solid rgba(184,152,72,0.18)' }}>
+                        style={{ fontSize: '0.44rem', color: 'rgba(var(--color-accent-rgb),0.55)', border: '1px solid rgba(var(--color-accent-rgb),0.18)' }}>
                         {unit.view_label}
                       </span>
                     )}
@@ -509,7 +509,7 @@ export default function AvailabilityPage() {
                       { label: lang === 'es' ? 'Orient.' : 'Orient.', value: unit.orientation    },
                     ].map(d => (
                       <div key={d.label}>
-                        <p className="label-luxury" style={{ fontSize: '0.42rem', color: 'rgba(184,152,72,0.4)' }}>{d.label}</p>
+                        <p className="label-luxury" style={{ fontSize: '0.42rem', color: 'rgba(var(--color-accent-rgb),0.4)' }}>{d.label}</p>
                         <p className="label-luxury text-text/70" style={{ fontSize: '0.56rem' }}>{d.value}</p>
                       </div>
                     ))}
@@ -521,31 +521,31 @@ export default function AvailabilityPage() {
                     data-cursor="hover"
                     className="self-start flex items-center gap-1.5 label-luxury px-3 py-2 transition-all duration-200"
                     style={{
-                      border: `1px solid ${isIn(unit.id) ? 'var(--color-accent)' : 'rgba(184,152,72,0.35)'}`,
-                      color: isIn(unit.id) ? 'var(--color-accent)' : 'rgba(244,241,234,0.6)',
-                      backgroundColor: isIn(unit.id) ? 'rgba(184,152,72,0.08)' : 'rgba(184,152,72,0.04)',
+                      border: `1px solid ${isIn(unit.id) ? 'var(--color-accent)' : 'rgba(var(--color-accent-rgb),0.35)'}`,
+                      color: isIn(unit.id) ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.6)',
+                      backgroundColor: isIn(unit.id) ? 'rgba(var(--color-accent-rgb),0.08)' : 'rgba(var(--color-accent-rgb),0.04)',
                       fontSize: '0.48rem',
                       opacity: !isIn(unit.id) && !canAdd(unit.id) ? 0.3 : 1,
                     }}
-                    onMouseEnter={e => { if (!isIn(unit.id) && canAdd(unit.id)) { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)'; e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.08)' } }}
-                    onMouseLeave={e => { if (!isIn(unit.id)) { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.35)'; e.currentTarget.style.color = 'rgba(244,241,234,0.6)'; e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.04)' } }}>
+                    onMouseEnter={e => { if (!isIn(unit.id) && canAdd(unit.id)) { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)'; e.currentTarget.style.backgroundColor = 'rgba(var(--color-accent-rgb),0.08)' } }}
+                    onMouseLeave={e => { if (!isIn(unit.id)) { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.35)'; e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.6)'; e.currentTarget.style.backgroundColor = 'rgba(var(--color-accent-rgb),0.04)' } }}>
                     {isIn(unit.id) && <Check size={9} style={{ color: 'var(--color-accent)' }} />}
                     {isIn(unit.id)
                       ? (lang === 'es' ? 'En comparador' : 'In comparator')
                       : (lang === 'es' ? '+ Comparar' : '+ Compare')
                     }
                   </button>
-                  <div className="flex items-center justify-between pt-2" style={{ borderTop: '1px solid rgba(184,152,72,0.1)' }}>
+                  <div className="flex items-center justify-between pt-2" style={{ borderTop: '1px solid rgba(var(--color-accent-rgb),0.1)' }}>
                     <p className="display-heading"
-                      style={{ fontSize: '0.9rem', letterSpacing: '0.04em', color: unit.status === 'sold' ? 'rgba(244,241,234,0.2)' : 'var(--color-accent)' }}>
+                      style={{ fontSize: '0.9rem', letterSpacing: '0.04em', color: unit.status === 'sold' ? 'rgba(var(--color-text-rgb),0.2)' : 'var(--color-accent)' }}>
                       {unit.status === 'sold' ? '—' : unit.price.toLocaleString('es-ES') + ' €'}
                     </p>
                     {canExplore && (
                       <button onClick={() => navigate(`/availability/${unit.slug}`)} data-cursor="hover"
                         className="label-luxury flex items-center gap-1.5 px-3 py-2 transition-all duration-300 min-h-[36px]"
-                        style={{ border: '1px solid rgba(184,152,72,0.3)', color: 'rgba(244,241,234,0.6)', fontSize: '0.52rem' }}
-                        onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)'; e.currentTarget.style.backgroundColor = 'rgba(184,152,72,0.06)' }}
-                        onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.3)'; e.currentTarget.style.color = 'rgba(244,241,234,0.6)'; e.currentTarget.style.backgroundColor = 'transparent' }}>
+                        style={{ border: '1px solid rgba(var(--color-accent-rgb),0.3)', color: 'rgba(var(--color-text-rgb),0.6)', fontSize: '0.52rem' }}
+                        onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)'; e.currentTarget.style.backgroundColor = 'rgba(var(--color-accent-rgb),0.06)' }}
+                        onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.3)'; e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.6)'; e.currentTarget.style.backgroundColor = 'transparent' }}>
                         {lang === 'es' ? 'Ver detalle' : 'View detail'} →
                       </button>
                     )}
@@ -565,12 +565,12 @@ export default function AvailabilityPage() {
 
         {/* ── Header ── */}
         <div className="flex-shrink-0 flex items-center justify-between px-6 sm:px-10 py-4"
-          style={{ borderBottom: '1px solid rgba(184,152,72,0.12)' }}>
+          style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.12)' }}>
           <button onClick={() => navigate('/proyecto')} data-cursor="hover"
             className="flex items-center gap-2 label-luxury transition-colors duration-300"
-            style={{ color: 'rgba(244,241,234,0.45)', fontSize: '0.6rem' }}
+            style={{ color: 'rgba(var(--color-text-rgb),0.45)', fontSize: '0.6rem' }}
             onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-            onMouseLeave={e => e.currentTarget.style.color = 'rgba(244,241,234,0.45)'}>
+            onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.45)'}>
             <ChevronLeft size={14} />
             {lang === 'es' ? 'Volver' : 'Back'}
           </button>
@@ -583,9 +583,9 @@ export default function AvailabilityPage() {
           </button>
           <button onClick={toggle} data-cursor="hover"
             className="flex items-center gap-2 label-luxury" style={{ fontSize: '0.6rem' }}>
-            <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>ES</span>
+            <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>ES</span>
             <span style={{ color: 'var(--color-accent)' }}>|</span>
-            <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>EN</span>
+            <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>EN</span>
           </button>
         </div>
 
@@ -596,14 +596,14 @@ export default function AvailabilityPage() {
               style={{ fontSize: 'clamp(1.1rem, 3vw, 1.6rem)', letterSpacing: '0.1em' }}>
               {lang === 'es' ? 'DISPONIBILIDAD' : 'AVAILABILITY'}
             </h2>
-            <p className="label-luxury mt-1" style={{ fontSize: '0.6rem', color: 'rgba(184,152,72,0.7)' }}>
+            <p className="label-luxury mt-1" style={{ fontSize: '0.6rem', color: 'rgba(var(--color-accent-rgb),0.7)' }}>
               {filtered.length} {lang === 'es' ? 'unidades encontradas' : 'units found'}
             </p>
           </motion.div>
 
           <div className="flex items-center gap-2">
             {/* View toggle */}
-            <div className="flex" style={{ border: '1px solid rgba(184,152,72,0.2)' }}>
+            <div className="flex" style={{ border: '1px solid rgba(var(--color-accent-rgb),0.2)' }}>
               {[
                 { mode: 'table', Icon: List },
                 { mode: 'grid',  Icon: LayoutGrid },
@@ -612,9 +612,9 @@ export default function AvailabilityPage() {
                   className="flex items-center justify-center transition-all duration-200"
                   style={{
                     width: 32, height: 32,
-                    backgroundColor: viewMode === mode ? 'rgba(184,152,72,0.12)' : 'transparent',
-                    color: viewMode === mode ? 'var(--color-accent)' : 'rgba(244,241,234,0.3)',
-                    borderRight: mode === 'table' ? '1px solid rgba(184,152,72,0.2)' : 'none',
+                    backgroundColor: viewMode === mode ? 'rgba(var(--color-accent-rgb),0.12)' : 'transparent',
+                    color: viewMode === mode ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.3)',
+                    borderRight: mode === 'table' ? '1px solid rgba(var(--color-accent-rgb),0.2)' : 'none',
                   }}>
                   <Icon size={13} />
                 </button>
@@ -625,8 +625,8 @@ export default function AvailabilityPage() {
             <button onClick={() => setFiltersOpen(o => !o)} data-cursor="hover"
               className="flex sm:hidden items-center gap-2 label-luxury px-3 py-2"
               style={{
-                border: `1px solid ${isFilterActive ? 'var(--color-accent)' : 'rgba(184,152,72,0.25)'}`,
-                color: isFilterActive ? 'var(--color-accent)' : 'rgba(244,241,234,0.5)',
+                border: `1px solid ${isFilterActive ? 'var(--color-accent)' : 'rgba(var(--color-accent-rgb),0.25)'}`,
+                color: isFilterActive ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.5)',
                 fontSize: '0.55rem',
               }}>
               <SlidersHorizontal size={12} />
@@ -637,16 +637,16 @@ export default function AvailabilityPage() {
 
         {/* ── Desktop filter bar ── */}
         <div className="hidden sm:flex flex-shrink-0 px-10 pb-4 gap-6 flex-wrap items-end"
-          style={{ borderBottom: '1px solid rgba(184,152,72,0.08)' }}>
+          style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.08)' }}>
           {FilterControls({})}
           <div className="flex flex-col gap-2 ml-auto">
             <span className="label-luxury" style={labelStyle}>{lang === 'es' ? 'ORDENAR' : 'SORT'}</span>
             <div className="flex gap-3 items-center">
               <select value={sortBy} onChange={e => setSortBy(e.target.value)}
                 className="label-luxury bg-transparent outline-none cursor-pointer"
-                style={{ fontSize: '0.52rem', color: 'rgba(244,241,234,0.6)', border: '1px solid rgba(184,152,72,0.2)', padding: '0.3rem 0.5rem' }}>
+                style={{ fontSize: '0.52rem', color: 'rgba(var(--color-text-rgb),0.6)', border: '1px solid rgba(var(--color-accent-rgb),0.2)', padding: '0.3rem 0.5rem' }}>
                 {SORT_OPTIONS.map(o => (
-                  <option key={o.value} value={o.value} style={{ backgroundColor: '#1a2130' }}>
+                  <option key={o.value} value={o.value} style={{ backgroundColor: 'var(--color-bg-deep)' }}>
                     {lang === 'es' ? o.es : o.en}
                   </option>
                 ))}
@@ -654,9 +654,9 @@ export default function AvailabilityPage() {
               {isFilterActive && (
                 <button onClick={resetFilters} data-cursor="hover"
                   className="flex items-center gap-1 label-luxury transition-colors duration-200"
-                  style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.5)' }}
+                  style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.5)' }}
                   onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-                  onMouseLeave={e => e.currentTarget.style.color = 'rgba(184,152,72,0.5)'}>
+                  onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-accent-rgb),0.5)'}>
                   <X size={10} />
                   {lang === 'es' ? 'Limpiar' : 'Clear'}
                 </button>
@@ -672,17 +672,17 @@ export default function AvailabilityPage() {
               initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }}
               className="flex-shrink-0 overflow-hidden sm:hidden"
-              style={{ borderBottom: '1px solid rgba(184,152,72,0.1)', backgroundColor: 'rgba(184,152,72,0.02)' }}>
+              style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.1)', backgroundColor: 'rgba(var(--color-accent-rgb),0.02)' }}>
               <div className="px-6 py-5 flex flex-col gap-5">
                 {FilterControls({ mobile: true })}
-                <div className="flex items-center gap-4 flex-wrap pt-1" style={{ borderTop: '1px solid rgba(184,152,72,0.08)' }}>
+                <div className="flex items-center gap-4 flex-wrap pt-1" style={{ borderTop: '1px solid rgba(var(--color-accent-rgb),0.08)' }}>
                   <div className="flex flex-col gap-2">
                     <span className="label-luxury" style={labelStyle}>{lang === 'es' ? 'ORDENAR' : 'SORT'}</span>
                     <select value={sortBy} onChange={e => setSortBy(e.target.value)}
                       className="label-luxury bg-transparent outline-none"
-                      style={{ fontSize: '0.55rem', color: 'rgba(244,241,234,0.6)', border: '1px solid rgba(184,152,72,0.2)', padding: '0.35rem 0.5rem' }}>
+                      style={{ fontSize: '0.55rem', color: 'rgba(var(--color-text-rgb),0.6)', border: '1px solid rgba(var(--color-accent-rgb),0.2)', padding: '0.35rem 0.5rem' }}>
                       {SORT_OPTIONS.map(o => (
-                        <option key={o.value} value={o.value} style={{ backgroundColor: '#1a2130' }}>
+                        <option key={o.value} value={o.value} style={{ backgroundColor: 'var(--color-bg-deep)' }}>
                           {lang === 'es' ? o.es : o.en}
                         </option>
                       ))}
@@ -691,7 +691,7 @@ export default function AvailabilityPage() {
                   {isFilterActive && (
                     <button onClick={resetFilters} data-cursor="hover"
                       className="flex items-center gap-1.5 label-luxury self-end pb-1"
-                      style={{ fontSize: '0.52rem', color: 'rgba(184,152,72,0.5)' }}>
+                      style={{ fontSize: '0.52rem', color: 'rgba(var(--color-accent-rgb),0.5)' }}>
                       <X size={11} />
                       {lang === 'es' ? 'Limpiar filtros' : 'Clear filters'}
                     </button>
@@ -704,13 +704,13 @@ export default function AvailabilityPage() {
 
         {/* ── Mobile compare hint ── */}
         <div className="flex sm:hidden items-center gap-3 px-6 py-2.5 flex-shrink-0"
-          style={{ borderBottom: '1px solid rgba(184,152,72,0.08)', backgroundColor: 'rgba(184,152,72,0.03)' }}>
+          style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.08)', backgroundColor: 'rgba(var(--color-accent-rgb),0.03)' }}>
           <span style={{
             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-            width: 18, height: 18, border: '1px solid rgba(184,152,72,0.35)',
-            fontSize: '0.65rem', color: 'rgba(184,152,72,0.6)', lineHeight: 1, flexShrink: 0,
+            width: 18, height: 18, border: '1px solid rgba(var(--color-accent-rgb),0.35)',
+            fontSize: '0.65rem', color: 'rgba(var(--color-accent-rgb),0.6)', lineHeight: 1, flexShrink: 0,
           }}>+</span>
-          <span className="label-luxury" style={{ fontSize: '0.52rem', color: 'rgba(184,152,72,0.6)', letterSpacing: '0.08em' }}>
+          <span className="label-luxury" style={{ fontSize: '0.52rem', color: 'rgba(var(--color-accent-rgb),0.6)', letterSpacing: '0.08em' }}>
             {compareIds.length > 0
               ? (lang === 'es' ? `${compareIds.length} seleccionada${compareIds.length > 1 ? 's' : ''} para comparar` : `${compareIds.length} selected to compare`)
               : (lang === 'es' ? 'Pulsa + para comparar viviendas' : 'Tap + to compare units')}
@@ -723,15 +723,15 @@ export default function AvailabilityPage() {
             viewMode === 'table' ? <TableView /> : <GridView />
           ) : (
             <div className="flex flex-col items-center justify-center py-20 gap-4">
-              <p className="label-luxury" style={{ color: 'rgba(184,152,72,0.35)', fontSize: '0.6rem' }}>
+              <p className="label-luxury" style={{ color: 'rgba(var(--color-accent-rgb),0.35)', fontSize: '0.6rem' }}>
                 {lang === 'es' ? 'No hay unidades con esos filtros' : 'No units match those filters'}
               </p>
               {isFilterActive && (
                 <button onClick={resetFilters} data-cursor="hover"
                   className="label-luxury px-5 py-2 transition-all duration-300"
-                  style={{ border: '1px solid rgba(184,152,72,0.3)', color: 'rgba(184,152,72,0.5)', fontSize: '0.55rem' }}
+                  style={{ border: '1px solid rgba(var(--color-accent-rgb),0.3)', color: 'rgba(var(--color-accent-rgb),0.5)', fontSize: '0.55rem' }}
                   onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)' }}
-                  onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.3)'; e.currentTarget.style.color = 'rgba(184,152,72,0.5)' }}>
+                  onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.3)'; e.currentTarget.style.color = 'rgba(var(--color-accent-rgb),0.5)' }}>
                   {lang === 'es' ? 'Limpiar filtros' : 'Clear filters'}
                 </button>
               )}
@@ -746,16 +746,16 @@ export default function AvailabilityPage() {
               initial={{ y: 60, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 60, opacity: 0 }}
               transition={{ duration: 0.25, ease: 'easeOut' }}
               className="flex-shrink-0 flex items-center justify-between gap-4 px-6 sm:px-10 py-3"
-              style={{ borderTop: '1px solid rgba(184,152,72,0.3)', backgroundColor: 'rgba(13,17,23,0.97)', backdropFilter: 'blur(12px)' }}>
+              style={{ borderTop: '1px solid rgba(var(--color-accent-rgb),0.3)', backgroundColor: 'rgba(var(--color-bg-deepest-rgb),0.97)', backdropFilter: 'blur(12px)' }}>
               <div className="flex items-center gap-3">
                 <button onClick={clearCompare} data-cursor="hover"
                   className="flex items-center gap-1.5 label-luxury transition-colors duration-200"
-                  style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.45)' }}
-                  onMouseEnter={e => e.currentTarget.style.color = 'rgba(244,241,234,0.6)'}
-                  onMouseLeave={e => e.currentTarget.style.color = 'rgba(184,152,72,0.45)'}>
+                  style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.45)' }}
+                  onMouseEnter={e => e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.6)'}
+                  onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-accent-rgb),0.45)'}>
                   <X size={10} />
                 </button>
-                <span className="label-luxury" style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.6)' }}>
+                <span className="label-luxury" style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.6)' }}>
                   {compareIds.length === 1
                     ? (lang === 'es' ? 'Selecciona 1 más para comparar' : 'Select 1 more to compare')
                     : `${compareIds.length} ${lang === 'es' ? 'unidades seleccionadas' : 'units selected'}`
@@ -768,10 +768,10 @@ export default function AvailabilityPage() {
                 data-cursor="hover"
                 className="label-luxury px-5 py-2.5 flex items-center gap-2 transition-all duration-200"
                 style={{
-                  backgroundColor: compareIds.length >= 2 ? 'var(--color-accent)' : 'rgba(184,152,72,0.12)',
-                  color: compareIds.length >= 2 ? 'var(--color-bg)' : 'rgba(184,152,72,0.4)',
+                  backgroundColor: compareIds.length >= 2 ? 'var(--color-accent)' : 'rgba(var(--color-accent-rgb),0.12)',
+                  color: compareIds.length >= 2 ? 'var(--color-bg)' : 'rgba(var(--color-accent-rgb),0.4)',
                   fontSize: '0.55rem', letterSpacing: '0.15em',
-                  border: `1px solid ${compareIds.length >= 2 ? 'transparent' : 'rgba(184,152,72,0.2)'}`,
+                  border: `1px solid ${compareIds.length >= 2 ? 'transparent' : 'rgba(var(--color-accent-rgb),0.2)'}`,
                   cursor: compareIds.length >= 2 ? 'pointer' : 'default',
                 }}
                 onMouseEnter={e => { if (compareIds.length >= 2) e.currentTarget.style.opacity = '0.88' }}

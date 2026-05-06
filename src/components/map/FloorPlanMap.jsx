@@ -27,7 +27,7 @@ export default function FloorPlanMap() {
             alt="Planta del proyecto"
             className="block max-h-[55vh] w-auto select-none"
             style={{
-              filter: 'drop-shadow(0 8px 32px rgba(26,23,20,0.12))',
+              filter: 'drop-shadow(0 8px 32px rgba(var(--color-bg-deepest-rgb),0.12))',
               maxWidth: '90vw',
             }}
             draggable={false}

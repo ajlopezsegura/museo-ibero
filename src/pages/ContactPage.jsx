@@ -29,7 +29,7 @@ const SUBMIT_LABEL = {
 function fieldStyle(hasError) {
   return {
     width: '100%', backgroundColor: 'transparent', border: 'none',
-    borderBottom: `1px solid ${hasError ? 'rgba(220,70,70,0.6)' : 'rgba(184,152,72,0.25)'}`,
+    borderBottom: `1px solid ${hasError ? 'rgba(220,70,70,0.6)' : 'rgba(var(--color-accent-rgb),0.25)'}`,
     color: 'var(--color-text)', fontSize: '0.78rem', padding: '8px 0 6px',
     outline: 'none', fontFamily: 'inherit', transition: 'border-color 0.2s',
   }
@@ -38,7 +38,7 @@ function fieldStyle(hasError) {
 function Field({ label, error, children }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="label-luxury" style={{ fontSize: '0.5rem', letterSpacing: '0.15em', color: 'rgba(184,152,72,0.5)' }}>
+      <span className="label-luxury" style={{ fontSize: '0.5rem', letterSpacing: '0.15em', color: 'rgba(var(--color-accent-rgb),0.5)' }}>
         {label}
       </span>
       {children}
@@ -177,12 +177,12 @@ export default function ContactPage() {
 
         {/* Header */}
         <div className="flex-shrink-0 flex items-center justify-between px-6 sm:px-10 py-4"
-          style={{ borderBottom: '1px solid rgba(184,152,72,0.12)' }}>
+          style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.12)' }}>
           <button onClick={() => navigate(backPath)} data-cursor="hover"
             className="flex items-center gap-2 label-luxury transition-colors duration-300"
-            style={{ color: 'rgba(244,241,234,0.45)', fontSize: '0.6rem' }}
+            style={{ color: 'rgba(var(--color-text-rgb),0.45)', fontSize: '0.6rem' }}
             onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-            onMouseLeave={e => e.currentTarget.style.color = 'rgba(244,241,234,0.45)'}>
+            onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.45)'}>
             <ChevronLeft size={14} />
             {lang === 'es' ? 'Volver' : 'Back'}
           </button>
@@ -191,9 +191,9 @@ export default function ContactPage() {
           </span>
           <button onClick={toggle} data-cursor="hover"
             className="flex items-center gap-2 label-luxury" style={{ fontSize: '0.6rem' }}>
-            <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>ES</span>
+            <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>ES</span>
             <span style={{ color: 'var(--color-accent)' }}>|</span>
-            <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>EN</span>
+            <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>EN</span>
           </button>
         </div>
 
@@ -219,7 +219,7 @@ export default function ContactPage() {
                         style={{ fontSize: 'clamp(0.9rem, 2vw, 1.2rem)', letterSpacing: '0.1em' }}>
                         {lang === 'es' ? 'SOLICITUD ENVIADA' : 'REQUEST SENT'}
                       </p>
-                      <p className="label-luxury mt-1" style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.5)' }}>
+                      <p className="label-luxury mt-1" style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.5)' }}>
                         {lang === 'es' ? 'Te contactaremos en breve' : "We'll be in touch shortly"}
                       </p>
                     </div>
@@ -233,16 +233,16 @@ export default function ContactPage() {
                   <div className="flex flex-col sm:flex-row gap-3 pt-2">
                     <button onClick={() => navigate(backPath)} data-cursor="hover"
                       className="flex-1 label-luxury py-3.5 flex items-center justify-center transition-all duration-300"
-                      style={{ border: '1px solid rgba(184,152,72,0.3)', color: 'rgba(184,152,72,0.6)', fontSize: '0.55rem' }}
+                      style={{ border: '1px solid rgba(var(--color-accent-rgb),0.3)', color: 'rgba(var(--color-accent-rgb),0.6)', fontSize: '0.55rem' }}
                       onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)' }}
-                      onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.3)'; e.currentTarget.style.color = 'rgba(184,152,72,0.6)' }}>
+                      onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.3)'; e.currentTarget.style.color = 'rgba(var(--color-accent-rgb),0.6)' }}>
                       ← {lang === 'es' ? 'Volver' : 'Go back'}
                     </button>
                     <button onClick={() => navigate('/availability')} data-cursor="hover"
                       className="flex-1 label-luxury py-3.5 flex items-center justify-center transition-all duration-300"
-                      style={{ border: '1px solid rgba(184,152,72,0.12)', color: 'rgba(244,241,234,0.3)', fontSize: '0.55rem' }}
-                      onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.3)'; e.currentTarget.style.color = 'rgba(244,241,234,0.6)' }}
-                      onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.12)'; e.currentTarget.style.color = 'rgba(244,241,234,0.3)' }}>
+                      style={{ border: '1px solid rgba(var(--color-accent-rgb),0.12)', color: 'rgba(var(--color-text-rgb),0.3)', fontSize: '0.55rem' }}
+                      onMouseEnter={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.3)'; e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.6)' }}
+                      onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.12)'; e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.3)' }}>
                       {lang === 'es' ? 'Ver más viviendas →' : 'Browse more units →'}
                     </button>
                   </div>
@@ -256,7 +256,7 @@ export default function ContactPage() {
                   {/* Intent */}
                   <div>
                     <p className="label-luxury mb-3"
-                      style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(184,152,72,0.5)' }}>
+                      style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(var(--color-accent-rgb),0.5)' }}>
                       {lang === 'es' ? 'TIPO DE CONSULTA' : 'ENQUIRY TYPE'}
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -264,9 +264,9 @@ export default function ContactPage() {
                         <button key={i.id} onClick={() => setIntent(i.id)} data-cursor="hover"
                           className="label-luxury px-3 py-3 text-left sm:text-center transition-all duration-200"
                           style={{
-                            border: `1px solid ${intent === i.id ? 'var(--color-accent)' : 'rgba(184,152,72,0.2)'}`,
-                            backgroundColor: intent === i.id ? 'rgba(184,152,72,0.07)' : 'transparent',
-                            color: intent === i.id ? 'var(--color-accent)' : 'rgba(244,241,234,0.45)',
+                            border: `1px solid ${intent === i.id ? 'var(--color-accent)' : 'rgba(var(--color-accent-rgb),0.2)'}`,
+                            backgroundColor: intent === i.id ? 'rgba(var(--color-accent-rgb),0.07)' : 'transparent',
+                            color: intent === i.id ? 'var(--color-accent)' : 'rgba(var(--color-text-rgb),0.45)',
                             fontSize: '0.52rem',
                           }}>
                           {lang === 'es' ? i.es : i.en}
@@ -321,7 +321,7 @@ export default function ContactPage() {
                         rows={3}
                         style={{
                           width: '100%', backgroundColor: 'transparent', resize: 'none', outline: 'none',
-                          border: '1px solid rgba(184,152,72,0.15)', color: 'var(--color-text)',
+                          border: '1px solid rgba(var(--color-accent-rgb),0.15)', color: 'var(--color-text)',
                           fontSize: '0.72rem', padding: '10px', lineHeight: 1.7, fontFamily: 'inherit',
                         }} />
                     </Field>
@@ -336,10 +336,10 @@ export default function ContactPage() {
                           }}
                           style={{ flexShrink: 0, marginTop: 2, width: 14, height: 14, accentColor: 'var(--color-accent)', cursor: 'pointer' }} />
                         <span className="font-sans font-light"
-                          style={{ fontSize: '0.72rem', color: 'rgba(244,241,234,0.45)', lineHeight: 1.6 }}>
+                          style={{ fontSize: '0.72rem', color: 'rgba(var(--color-text-rgb),0.45)', lineHeight: 1.6 }}>
                           {lang === 'es'
-                            ? <>He leído y acepto la{' '}<Link to="/privacy" className="underline" style={{ color: 'rgba(184,152,72,0.7)' }}>política de privacidad</Link></>
-                            : <>I have read and accept the{' '}<Link to="/privacy" className="underline" style={{ color: 'rgba(184,152,72,0.7)' }}>privacy policy</Link></>
+                            ? <>He leído y acepto la{' '}<Link to="/privacy" className="underline" style={{ color: 'rgba(var(--color-accent-rgb),0.7)' }}>política de privacidad</Link></>
+                            : <>I have read and accept the{' '}<Link to="/privacy" className="underline" style={{ color: 'rgba(var(--color-accent-rgb),0.7)' }}>privacy policy</Link></>
                           }
                         </span>
                       </label>
@@ -366,11 +366,11 @@ export default function ContactPage() {
 
                   {/* WhatsApp divider */}
                   <div className="flex items-center gap-4 py-2">
-                    <div style={{ flex: 1, height: 1, backgroundColor: 'rgba(184,152,72,0.12)' }} />
-                    <span className="label-luxury" style={{ fontSize: '0.44rem', color: 'rgba(184,152,72,0.35)', letterSpacing: '0.15em' }}>
+                    <div style={{ flex: 1, height: 1, backgroundColor: 'rgba(var(--color-accent-rgb),0.12)' }} />
+                    <span className="label-luxury" style={{ fontSize: '0.44rem', color: 'rgba(var(--color-accent-rgb),0.35)', letterSpacing: '0.15em' }}>
                       {lang === 'es' ? 'O CONTACTA DIRECTAMENTE' : 'OR CONTACT DIRECTLY'}
                     </span>
-                    <div style={{ flex: 1, height: 1, backgroundColor: 'rgba(184,152,72,0.12)' }} />
+                    <div style={{ flex: 1, height: 1, backgroundColor: 'rgba(var(--color-accent-rgb),0.12)' }} />
                   </div>
 
                   {/* WhatsApp button */}
@@ -388,7 +388,7 @@ export default function ContactPage() {
                     {lang === 'es' ? 'ABRIR WHATSAPP' : 'OPEN WHATSAPP'}
                   </a>
 
-                  <p className="label-luxury pb-6" style={{ fontSize: '0.45rem', color: 'rgba(184,152,72,0.32)', lineHeight: 1.95, textAlign: 'center' }}>
+                  <p className="label-luxury pb-6" style={{ fontSize: '0.45rem', color: 'rgba(var(--color-accent-rgb),0.32)', lineHeight: 1.95, textAlign: 'center' }}>
                     {lang === 'es'
                       ? 'Nuestro equipo se pondrá en contacto en un máximo de 24 horas.'
                       : 'Our team will contact you within 24 hours.'

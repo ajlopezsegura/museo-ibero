@@ -139,7 +139,7 @@ function InfoTab({ space, lang, t }) {
             {space.materials.map(mat => (
               <div key={mat.id} className="flex items-center gap-3">
                 <div className="rounded-full flex-shrink-0"
-                  style={{ width: 14, height: 14, backgroundColor: mat.swatch, border: '1px solid rgba(184,152,72,0.3)' }} />
+                  style={{ width: 14, height: 14, backgroundColor: mat.swatch, border: '1px solid rgba(var(--color-accent-rgb),0.3)' }} />
                 <span className="font-sans font-light text-text/70" style={{ fontSize: '0.9rem' }}>
                   {(lang === 'es' ? mat.label : mat.labelEN) ?? mat.label}
                 </span>

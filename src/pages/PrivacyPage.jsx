@@ -90,12 +90,12 @@ export default function PrivacyPage() {
 
         {/* ── Header ── */}
         <div className="flex-shrink-0 flex items-center justify-between px-6 sm:px-10 py-4"
-          style={{ borderBottom: '1px solid rgba(184,152,72,0.12)' }}>
+          style={{ borderBottom: '1px solid rgba(var(--color-accent-rgb),0.12)' }}>
           <button onClick={() => navigate(-1)} data-cursor="hover"
             className="flex items-center gap-2 label-luxury transition-colors duration-300"
-            style={{ color: 'rgba(244,241,234,0.45)', fontSize: '0.6rem' }}
+            style={{ color: 'rgba(var(--color-text-rgb),0.45)', fontSize: '0.6rem' }}
             onMouseEnter={e => e.currentTarget.style.color = 'var(--color-accent)'}
-            onMouseLeave={e => e.currentTarget.style.color = 'rgba(244,241,234,0.45)'}>
+            onMouseLeave={e => e.currentTarget.style.color = 'rgba(var(--color-text-rgb),0.45)'}>
             <ChevronLeft size={14} />
             {lang === 'es' ? 'Volver' : 'Back'}
           </button>
@@ -104,9 +104,9 @@ export default function PrivacyPage() {
           </span>
           <button onClick={toggle} data-cursor="hover"
             className="flex items-center gap-2 label-luxury" style={{ fontSize: '0.6rem' }}>
-            <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>ES</span>
+            <span style={{ color: lang === 'es' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>ES</span>
             <span style={{ color: 'var(--color-accent)' }}>|</span>
-            <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(244,241,234,0.35)' }}>EN</span>
+            <span style={{ color: lang === 'en' ? 'var(--color-text)' : 'rgba(var(--color-text-rgb),0.35)' }}>EN</span>
           </button>
         </div>
 
@@ -116,21 +116,21 @@ export default function PrivacyPage() {
 
             <div>
               <p className="label-luxury mb-2"
-                style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(184,152,72,0.5)' }}>
+                style={{ fontSize: '0.5rem', letterSpacing: '0.2em', color: 'rgba(var(--color-accent-rgb),0.5)' }}>
                 {lang === 'es' ? 'INFORMACIÓN LEGAL' : 'LEGAL INFORMATION'}
               </p>
               <h1 className="display-heading text-text"
                 style={{ fontSize: 'clamp(1.1rem,4vw,1.8rem)', letterSpacing: '0.1em' }}>
                 {lang === 'es' ? 'POLÍTICA DE PRIVACIDAD' : 'PRIVACY POLICY'}
               </h1>
-              <p className="label-luxury mt-2" style={{ fontSize: '0.5rem', color: 'rgba(184,152,72,0.4)' }}>
+              <p className="label-luxury mt-2" style={{ fontSize: '0.5rem', color: 'rgba(var(--color-accent-rgb),0.4)' }}>
                 {lang === 'es' ? `Última actualización: ${today}` : `Last updated: ${today}`}
               </p>
             </div>
 
             <div className="flex flex-col gap-6">
               {sections.map(s => (
-                <div key={s.title} style={{ borderTop: '1px solid rgba(184,152,72,0.08)', paddingTop: '1.25rem' }}>
+                <div key={s.title} style={{ borderTop: '1px solid rgba(var(--color-accent-rgb),0.08)', paddingTop: '1.25rem' }}>
                   <p className="label-luxury mb-3"
                     style={{ fontSize: '0.58rem', color: 'var(--color-accent)', letterSpacing: '0.1em' }}>
                     {s.title}
@@ -143,12 +143,12 @@ export default function PrivacyPage() {
               ))}
             </div>
 
-            <div className="pt-4" style={{ borderTop: '1px solid rgba(184,152,72,0.12)' }}>
+            <div className="pt-4" style={{ borderTop: '1px solid rgba(var(--color-accent-rgb),0.12)' }}>
               <button onClick={() => navigate(-1)} data-cursor="hover"
                 className="label-luxury px-6 py-3 transition-all duration-300"
-                style={{ border: '1px solid rgba(184,152,72,0.3)', color: 'rgba(184,152,72,0.6)', fontSize: '0.58rem' }}
+                style={{ border: '1px solid rgba(var(--color-accent-rgb),0.3)', color: 'rgba(var(--color-accent-rgb),0.6)', fontSize: '0.58rem' }}
                 onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)' }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(184,152,72,0.3)'; e.currentTarget.style.color = 'rgba(184,152,72,0.6)' }}>
+                onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(var(--color-accent-rgb),0.3)'; e.currentTarget.style.color = 'rgba(var(--color-accent-rgb),0.6)' }}>
                 {lang === 'es' ? '← Volver' : '← Back'}
               </button>
             </div>

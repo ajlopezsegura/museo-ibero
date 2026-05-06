@@ -37,7 +37,7 @@ export default function ImageGallery({ images }) {
         close={() => setOpen(false)}
         index={index}
         slides={slides}
-        styles={{ container: { backgroundColor: 'rgba(26,33,48,0.97)' } }}
+        styles={{ container: { backgroundColor: 'rgba(var(--color-bg-deep-rgb),0.97)' } }}
       />
     </>
   )
