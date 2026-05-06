@@ -1,0 +1,55 @@
+name: Claude Code
+
+# Dispara cuando alguien menciona @claude en issues, comentarios de PR o reviews.
+# Claude lee el contexto, hace los cambios y abre/actualiza un PR.
+#
+# Setup necesario (una sola vez):
+# 1. Instalar la GitHub App en este repo:
+#    https://github.com/apps/claude  →  Install  →  selecciona "museo-ibero"
+# 2. Conectar tu suscripción de Claude (sin API key de pago por uso):
+#    En tu Claude Code local ejecuta:  /install-github-app
+#    Eso crea automáticamente el secret CLAUDE_CODE_OAUTH_TOKEN en el repo.
+#
+#    Alternativa con API key (pay-per-use):
+#    Repo → Settings → Secrets and variables → Actions → New secret
+#    Nombre: ANTHROPIC_API_KEY  |  Valor: tu key de console.anthropic.com
+#    Y reemplaza abajo `claude_code_oauth_token` por `anthropic_api_key`.
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  pull_request_review:
+    types: [submitted]
+  issues:
+    types: [opened, assigned]
+
+jobs:
+  claude:
+    # Solo corre cuando el cuerpo del evento contiene @claude
+    if: |
+      (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
+      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
+
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    permissions:
+      contents: write          # crear ramas y commits
+      pull-requests: write     # abrir/actualizar PRs
+      issues: write            # comentar en issues
+      id-token: write          # OIDC para autenticación
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Run Claude Code
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
